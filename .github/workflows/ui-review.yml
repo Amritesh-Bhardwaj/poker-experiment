@@ -2,8 +2,9 @@
 # plays a few hands in headless Chromium at phone and desktop sizes, and checks every screen.
 # The report shows on the run's summary page, and the screenshots are attached to the run.
 #
-# Started by hand from the Actions tab, you can also save the screenshots and report into the
-# branch under docs/ui-review/<label>/.
+# To save the screenshots and report into a branch under docs/ui-review/<label>/, push a commit
+# to that branch whose message contains [ui-review:<label>], or start it by hand from the
+# Actions tab.
 name: UI review
 
 on:
@@ -15,6 +16,8 @@ on:
       - "public/**"
       - "review/**"
       - ".github/workflows/ui-review.yml"
+  push:
+    branches-ignore: [main]
   workflow_dispatch:
     inputs:
       label:
@@ -34,15 +37,26 @@ permissions:
 
 jobs:
   review:
+    # Pushes only run when the commit asks for a saved review; pull requests always run.
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[ui-review:')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      LABEL: ${{ inputs.label || 'pr' }}
+      INPUT_LABEL: ${{ inputs.label }}
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
       NEXT_PUBLIC_SERVER_URL: http://localhost:8787
       WRANGLER_SEND_METRICS: "false"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Pick a label for this run
+        run: |
+          label="$INPUT_LABEL"
+          if [ -z "$label" ]; then label=$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ui-review:\([A-Za-z0-9_-]*\)\].*/\1/p' | head -1); fi
+          label=$(printf '%s' "$label" | tr -cd 'A-Za-z0-9_-')
+          [ -n "$label" ] || label=pr
+          echo "LABEL=$label" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with:
@@ -91,7 +105,7 @@ jobs:
           retention-days: 14
 
       - name: Save the screenshots into the branch
-        if: github.event_name == 'workflow_dispatch' && inputs.commit_shots
+        if: (github.event_name == 'workflow_dispatch' && inputs.commit_shots) || github.event_name == 'push'
         run: |
           mkdir -p "docs/ui-review/$LABEL"
           rm -f "docs/ui-review/$LABEL"/*
@@ -100,4 +114,5 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add "docs/ui-review/$LABEL"
           git commit -m "UI review screenshots: $LABEL" || exit 0
-          git push
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
