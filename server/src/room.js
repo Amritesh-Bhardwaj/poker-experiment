@@ -1,16 +1,18 @@
 'use strict';
-// A room = one table plus the people watching it. Handles timers, bots, rebuys and
-// persistence. Sockets live in index.js; this file only calls `onChange` when state moves.
+// A room = one table plus the people watching it. Handles timers, bots and rebuys.
+// Sockets live in host.js; this file calls `onChange` when state moves and `onSave`
+// when something worth keeping across a restart changed (members, seats, chips).
 const crypto = require('crypto');
 const { Table } = require('./table');
 const equityBot = require('./bots/equity');
 const llmBot = require('./bots/llm');
-const db = require('./db');
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from({ length: 6 }, () => CODE_ALPHABET[crypto.randomInt(CODE_ALPHABET.length)]).join('');
 const newId = (prefix) => prefix + '_' + crypto.randomBytes(6).toString('hex');
 const newToken = () => crypto.randomBytes(24).toString('base64url');
+// Only a hash of each player's rejoin token is kept in storage.
+const hashToken = (token) => crypto.createHash('sha256').update(String(token)).digest('hex');
 
 const DEFAULT_SETTINGS = { startingStack: 1000, smallBlind: 5, bigBlind: 10, actionSeconds: 30, maxSeats: 9 };
 const BOT_NAMES = { equity: ['Odds Oracle', 'Calculator Cat', 'Monte', 'Equity Ed'], llm: ['gpt-oss', 'LLM Larry'] };
@@ -33,7 +35,7 @@ function cleanName(name) {
 }
 
 class Room {
-  constructor(code, settings, { onChange = () => {}, botDelayMs = [700, 1500], nextHandDelayMs = 4000 } = {}) {
+  constructor(code, settings, { onChange = () => {}, onSave = () => {}, botDelayMs = [700, 1500], nextHandDelayMs = 4000 } = {}) {
     this.code = code;
     this.settings = cleanSettings(settings);
     this.table = new Table({ smallBlind: this.settings.smallBlind, bigBlind: this.settings.bigBlind, maxSeats: this.settings.maxSeats });
@@ -41,6 +43,7 @@ class Room {
     this.hostId = null;
     this.running = false;
     this.onChange = onChange;
+    this.onSave = onSave;
     this.botDelayMs = botDelayMs;
     this.nextHandDelayMs = nextHandDelayMs;
     this.timer = null;
@@ -57,27 +60,80 @@ class Room {
   join(name, token) {
     this.touch();
     if (token) {
-      for (const m of this.members.values()) if (m.token === token) { m.name = cleanName(name || m.name); return m; }
+      const m = this.findByToken(token);
+      if (m) {
+        if (name) m.name = cleanName(name);
+        return { member: m, token };
+      }
     }
-    const m = { id: newId('p'), name: cleanName(name), token: newToken(), connected: 0, bank: null, isBot: false, missed: 0 };
+    const fresh = newToken();
+    const m = { id: newId('p'), name: cleanName(name), tokenHash: hashToken(fresh), connected: 0, bank: null, isBot: false, missed: 0 };
     this.members.set(m.id, m);
     if (!this.hostId) this.hostId = m.id;
-    db.savePlayer(this.code, m.id, m.token, m.name, this.settings.startingStack);
-    return m;
+    this.onSave(this);
+    return { member: m, token: fresh };
   }
 
-  // Restores a member from the database after a restart (chips kept, seat not).
-  restore(row, token) {
-    const m = { id: row.player_id, name: row.name, token, connected: 0, bank: row.chips, isBot: false, missed: 0 };
-    this.members.set(m.id, m);
-    if (!this.hostId) this.hostId = m.id;
-    return m;
+  findByToken(token) {
+    if (!token) return null;
+    const h = hashToken(token);
+    for (const m of this.members.values()) if (!m.isBot && m.tokenHash === h) return m;
+    return null;
+  }
+
+  humansConnected() {
+    for (const m of this.members.values()) if (!m.isBot && m.connected > 0) return true;
+    return false;
   }
 
   setConnected(playerId, delta) {
     const m = this.members.get(playerId);
     if (m) m.connected = Math.max(0, m.connected + delta);
     this.changed();
+    // Someone came back to an idle table: deal again if the host left it running.
+    if (delta > 0 && this.table.isHandOver() && !this.timer) this.schedule();
+  }
+
+  // ---------- saving and restoring ----------
+  // What survives a restart: settings, people, chips. A hand in progress is not kept;
+  // seats come back with the stacks they had after the last finished hand.
+  snapshot() {
+    const between = this.table.isHandOver();
+    if (between || !this.savedSeats) {
+      this.savedSeats = this.table.seats.map((s) =>
+        s && !s.leaving ? { id: s.id, name: s.name, stack: s.stack, isBot: !!s.isBot, botType: s.botType || null, sittingOut: !!s.sittingOut } : null,
+      );
+    }
+    return {
+      v: 1,
+      code: this.code,
+      settings: this.settings,
+      hostId: this.hostId,
+      running: this.running,
+      chat: this.chat.slice(-20),
+      button: this.table.button,
+      members: [...this.members.values()].map((m) => ({ id: m.id, name: m.name, tokenHash: m.tokenHash || null, isBot: m.isBot, botType: m.botType || null, bank: m.bank })),
+      seats: this.savedSeats,
+    };
+  }
+
+  static fromSnapshot(snap, options) {
+    const r = new Room(snap.code, snap.settings, options);
+    r.hostId = snap.hostId;
+    r.running = !!snap.running;
+    r.chat = Array.isArray(snap.chat) ? snap.chat : [];
+    for (const m of snap.members || []) {
+      r.members.set(m.id, { id: m.id, name: m.name, tokenHash: m.tokenHash, isBot: !!m.isBot, botType: m.botType || undefined, bank: m.bank, connected: m.isBot ? 1 : 0, missed: 0 });
+    }
+    (snap.seats || []).forEach((s, i) => {
+      if (s && r.members.has(s.id) && i < r.table.seats.length) {
+        r.table.sit(i, { id: s.id, name: s.name, stack: s.stack, isBot: s.isBot, botType: s.botType || undefined });
+        r.table.seats[i].sittingOut = !!s.sittingOut;
+      }
+    });
+    if (Number.isInteger(snap.button)) r.table.button = snap.button;
+    r.savedSeats = snap.seats || null;
+    return r;
   }
 
   isHost(playerId) { return playerId === this.hostId; }
@@ -93,6 +149,7 @@ class Room {
     this.table.sit(idx, { id: m.id, name: m.name, stack, isBot: m.isBot, botType: m.botType });
     m.bank = null;
     m.missed = 0;
+    this.onSave(this);
     this.changed();
     this.schedule();
   }
@@ -105,6 +162,7 @@ class Room {
     const inHand = this.table.hand && !this.table.isHandOver() && this.table.hand.players.has(seat);
     if (!inHand && m) m.bank = this.table.seats[seat].stack;
     this.table.leave(playerId);
+    this.onSave(this);
     this.changed();
     this.schedule();
   }
@@ -126,6 +184,7 @@ class Room {
     if (!s || !s.isBot) throw new Error('no AI in that seat');
     this.standUp(s.id);
     this.members.delete(s.id);
+    this.onSave(this);
     this.changed();
   }
 
@@ -136,6 +195,7 @@ class Room {
     const inHand = this.table.hand && !this.table.isHandOver() && this.table.hand.players.has(seat);
     if (inHand || s.stack > 0) throw new Error('you can rebuy once you are out of chips');
     s.stack = this.settings.startingStack;
+    this.onSave(this);
     this.changed();
     this.schedule();
   }
@@ -143,6 +203,7 @@ class Room {
   start(byId) {
     if (!this.isHost(byId)) throw new Error('only the host can start');
     this.running = true;
+    this.onSave(this);
     this.changed();
     this.schedule();
   }
@@ -150,6 +211,7 @@ class Room {
   pause(byId) {
     if (!this.isHost(byId)) throw new Error('only the host can pause');
     this.running = false; // the current hand finishes, no new hand is dealt
+    this.onSave(this);
     this.changed();
   }
 
@@ -180,13 +242,6 @@ class Room {
   handDone() {
     const h = this.table.hand;
     h.persisted = true;
-    const summary = {
-      result: h.result,
-      players: [...h.players].map(([seat, p]) => ({ seat, name: this.table.seats[seat] && this.table.seats[seat].name, total: p.total, folded: p.folded })),
-      log: h.log,
-    };
-    db.saveHand(this.code, h.id, h.board, summary);
-    for (const s of this.table.seats) if (s && !s.isBot) db.updateChips(this.code, s.id, s.stack);
     // Players who left mid-hand take their remaining chips back to the rail.
     this.table.seats.forEach((s, i) => {
       if (s && s.leaving) {
@@ -197,6 +252,7 @@ class Room {
     });
     // Bots rebuy automatically so the game can keep going.
     for (const s of this.table.seats) if (s && s.isBot && s.stack === 0) s.stack = this.settings.startingStack;
+    this.onSave(this);
   }
 
   clearTimer() {
@@ -225,10 +281,11 @@ class Room {
       }
       return;
     }
-    if (this.running && t.canStartHand()) {
+    // Nobody human is watching: stop dealing so an empty table costs nothing.
+    if (this.running && t.canStartHand() && this.humansConnected()) {
       const delay = t.hand ? this.nextHandDelayMs : 500;
       this.timer = setTimeout(() => {
-        if (key !== this.turnKey || !this.running || !t.canStartHand()) return;
+        if (key !== this.turnKey || !this.running || !t.canStartHand() || !this.humansConnected()) return;
         this.lastEquity = {};
         t.startHand();
         this.afterAction();
@@ -310,7 +367,7 @@ class Room {
       deadline: this.deadline,
       llmAvailable: llmBot.available(),
       llmStats: { decisions: llmBot.stats.llmDecisions, fallbacks: llmBot.stats.fallbacks, lastFallback: llmBot.stats.lastError },
-      persistence: db.enabled(),
+      persistence: true,
       members: [...this.members.values()].map((m) => ({ id: m.id, name: m.name, connected: m.connected > 0, isBot: m.isBot, seat: this.table.findSeat(m.id), bank: m.bank })),
       chat: this.chat.slice(-20),
     };
@@ -329,4 +386,4 @@ class Room {
   }
 }
 
-module.exports = { Room, newCode, newToken, cleanSettings, cleanName, DEFAULT_SETTINGS };
+module.exports = { Room, newCode, newToken, hashToken, cleanSettings, cleanName, DEFAULT_SETTINGS };

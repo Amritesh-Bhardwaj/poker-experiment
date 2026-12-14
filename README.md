@@ -3,12 +3,13 @@
 Play-money Texas Hold'em that friends join from a link, with AI players at the table. All chips are fake: nothing can be bought, sold or cashed out.
 
 ```
-Vercel  ── Next.js frontend: lobby, table, actions          (this folder)
-   │ WebSocket (Socket.IO)
-Render  ── Node + Express + Socket.IO game server            (server/)
-   │        poker engine, timers, AI seats
-Neon    ── Postgres, optional: chips and hand history        (DATABASE_URL)
+Vercel      ── Next.js frontend: lobby, table, actions             (this folder)
+   │ HTTPS to create a table, one WebSocket per table to play
+Cloudflare  ── Worker that routes to one Durable Object per table  (server/)
+               poker engine, timers, AI seats, built-in storage for people and chips
 ```
+
+Each table is its own [Durable Object](https://developers.cloudflare.com/durable-objects/), found by the table code, so everyone at a table talks to the same single copy of the game state. There is no separate database: the object's own storage keeps the settings, players, seats and chips after every hand.
 
 ## How a game night works
 
@@ -23,7 +24,9 @@ Refreshing the page or a dropped phone connection rejoins your seat (your identi
 
 - `evaluator.js`: best 5 of 7 cards with full kicker comparison, true ties, wheel straights, and two-trips full houses. Tested against [pokersolver](https://www.npmjs.com/package/pokersolver) on 20,000 random matchups.
 - `table.js`: no-limit Hold'em rules: heads-up blind order, minimum raise sizes, all-ins for less than a full raise (which don't reopen raising), side pots, uncalled bets returned, odd chips left of the button, running out the board when everyone is all-in.
-- `room.js`: rooms, seats, shot clock, rebuys, AI turns, persistence hooks.
+- `room.js`: rooms, seats, shot clock, rebuys, AI turns, and the snapshot that is saved between hands.
+- `host.js`: one table's connections and the JSON message protocol (join, sit, act, chat, ...). Runs the same in Node tests and on Cloudflare.
+- `worker.mjs`: the Cloudflare Worker and the `PokerTable` Durable Object that wraps `host.js`.
 - `bots/equity.js`: the default AI. Monte Carlo win probability against random hands, compared with pot odds, with some randomized bet sizing and occasional bluffs. Fast and free, and beatable.
 - `bots/llm.js`: the LLM seat. Sends the spot to an OpenAI-compatible API (default `openai/gpt-oss-20b` on Groq) and asks for a JSON action. Any timeout, rate limit, error or illegal answer falls back to the equity bot, and the table shows how many decisions the LLM really made versus fell back.
 
@@ -47,23 +50,31 @@ So the LLM seat is here as an experiment. Put it at the table next to the equity
 ## Run it locally
 
 ```bash
-# game server
-cd server && npm install && npm start      # http://localhost:4000
-npm test                                    # engine, evaluator, bots, and an end-to-end socket test
+# game server (runs in Cloudflare's own runtime on your machine, no account needed)
+cd server && npm install && npm run dev     # http://localhost:8787
+npm test                                    # engine, evaluator, bots, and the table protocol
+npm run smoke                               # with `npm run dev` running: 2 players + an AI over real WebSockets
 
 # frontend (new terminal, repo root)
 npm install && npm run dev                  # http://localhost:3000
 ```
 
-The frontend talks to `NEXT_PUBLIC_SERVER_URL` (default `http://localhost:4000`).
+The frontend talks to `NEXT_PUBLIC_SERVER_URL` (default `http://localhost:8787`).
 
 ## Deploy (free tiers)
 
-Vercel can hold WebSockets now, but each connection is tied to one function instance and room state has to live in an external store. A poker table needs one authoritative state, so the game server runs as a normal long-lived Node process.
+1. **Game server on Cloudflare.** Durable Objects are on the Workers Free plan (SQLite-backed ones only, which is what this uses): 100,000 requests a day, 13,000 GB-s of run time a day, 5 GB of storage. Incoming WebSocket messages count 20 to 1 as requests. ([pricing](https://developers.cloudflare.com/durable-objects/platform/pricing))
+   ```bash
+   cd server
+   npx wrangler login                              # opens Cloudflare in your browser
+   npx wrangler deploy                             # prints https://pocket-table.<your-subdomain>.workers.dev
+   ```
+2. **Frontend on Vercel**: import this repo, set `NEXT_PUBLIC_SERVER_URL` to that workers.dev address, deploy.
+3. **Lock the server to your site**: set `CLIENT_ORIGIN` in `server/wrangler.jsonc` to your Vercel address (e.g. `https://pocket-table.vercel.app`, comma-separate several) and run `npx wrangler deploy` again. Until then any website could open tables on your server.
+4. **LLM seat** (optional): `npx wrangler secret put LLM_API_KEY` and paste a Groq key. `LLM_BASE_URL` and `LLM_MODEL` (in `vars`) point it at any other OpenAI-compatible host.
 
-1. **Game server on Render** (free web service: 512 MB, sleeps after 15 minutes without traffic, about a minute to wake, 750 hours a month). In Render, choose **New > Blueprint** and pick this repo and branch: `render.yaml` sets it up in the Singapore region. Fill in `CLIENT_ORIGIN` with your Vercel URL.
-2. **Database on Neon** (optional; free plan: 1 GB per project, scales to zero after 5 minutes idle, doesn't expire). Create a project and put its connection string in `DATABASE_URL` on Render. Without it, rooms live in memory, which is fine for a game night. Render's own free Postgres is deleted 30 days after it's created, which is why it isn't used here.
-3. **Frontend on Vercel**: import this repo, set `NEXT_PUBLIC_SERVER_URL` to the Render URL (e.g. `https://pocket-table-server.onrender.com`), deploy.
-4. **LLM seat** (optional): put a Groq API key in `LLM_API_KEY` on Render. `LLM_BASE_URL` and `LLM_MODEL` point it at any other OpenAI-compatible host.
+How it behaves on the free plan:
 
-The first visit after the server has been asleep shows "Connecting to the game server" for up to a minute while Render wakes it.
+- A table stays in memory while anyone is connected, so turn timers and AI moves keep running. When everyone leaves, dealing stops and Cloudflare can unload it; the next visitor gets it back from storage with the seats and chips from the last finished hand.
+- A table nobody opens for 7 days is deleted.
+- Cloudflare creates each table near whoever opens it first. Its docs don't say whether that can be inside India.

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { call, getSocket, lastName, loadIdentity, saveIdentity } from "@/lib/socket";
+import { call, lastName, loadIdentity, openTable, saveIdentity } from "@/lib/socket";
 
 type Legal = {
   canFold: boolean;
@@ -95,7 +95,7 @@ export default function PokerTable({ code }: { code: string }) {
   const join = useCallback(
     async (displayName: string) => {
       const id = loadIdentity(code);
-      const res = await call("room:join", { code, name: displayName, token: id.token });
+      const res = await call("join", { name: displayName, token: id.token });
       if (!res.ok) return setError(res.error || "Could not join.");
       if (res.token) saveIdentity(code, res.token, displayName);
       setError("");
@@ -104,25 +104,17 @@ export default function PokerTable({ code }: { code: string }) {
   );
 
   useEffect(() => {
-    const s = getSocket();
-    const onState = (st: State) => setState(st);
-    const onConnect = () => {
-      setConnected(true);
-      const id = loadIdentity(code);
-      const n = id.name || lastName();
-      if (n) join(n);
-      else setNeedName(true);
-    };
-    const onDisconnect = () => setConnected(false);
-    s.on("state", onState);
-    s.on("connect", onConnect);
-    s.on("disconnect", onDisconnect);
-    if (s.connected) onConnect();
-    return () => {
-      s.off("state", onState);
-      s.off("connect", onConnect);
-      s.off("disconnect", onDisconnect);
-    };
+    return openTable<State>(code, {
+      onState: (st) => setState(st),
+      onStatus: (up) => {
+        setConnected(up);
+        if (!up) return;
+        const id = loadIdentity(code);
+        const n = id.name || lastName();
+        if (n) join(n);
+        else setNeedName(true);
+      },
+    });
   }, [code, join]);
 
   useEffect(() => {
@@ -181,7 +173,7 @@ export default function PokerTable({ code }: { code: string }) {
       <main className="lobby">
         <h1>Table {code}</h1>
         <p className="muted">
-          {connected ? "Joining…" : "Connecting to the game server. A free server that was asleep can take about a minute to wake up."}
+          {connected ? "Joining…" : "Connecting to the game server…"}
         </p>
         {error && (
           <p className="error">

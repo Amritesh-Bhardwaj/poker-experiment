@@ -1,0 +1,20 @@
+// Cloudflare config for the game server. Deploy with `npx wrangler deploy` from this folder.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pocket-table",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "TABLES", "class_name": "PokerTable" }]
+  },
+  // SQLite-backed Durable Objects are the kind the Workers Free plan allows.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerTable"] }],
+  "vars": {
+    // Comma-separated web origins allowed to connect, e.g. https://your-app.vercel.app
+    "CLIENT_ORIGIN": "*",
+    "LLM_MODEL": "openai/gpt-oss-20b"
+  },
+  // LLM_API_KEY is a secret: `npx wrangler secret put LLM_API_KEY`
+  "observability": { "enabled": true }
+}

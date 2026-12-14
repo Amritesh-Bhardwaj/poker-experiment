@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { call, lastName, saveIdentity } from "@/lib/socket";
+import { createTable, lastName, saveIdentity } from "@/lib/socket";
 
 export default function Lobby() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export default function Lobby() {
     const who = name || lastName() || "Host";
     setBusy(true);
     setError("");
-    const res = await call("room:create", { name: who, settings: { bigBlind, startingStack: stack } });
+    const res = await createTable(who, { bigBlind, startingStack: stack });
     setBusy(false);
     if (!res.ok || !res.code || !res.token) return setError(res.error || "Could not create a table.");
     saveIdentity(res.code, res.token, who);
@@ -54,7 +54,7 @@ export default function Lobby() {
           </label>
         </div>
         <button className="primary" disabled={busy} onClick={create}>
-          {busy ? "Starting the server…" : "Create table"}
+          {busy ? "Creating…" : "Create table"}
         </button>
       </section>
 

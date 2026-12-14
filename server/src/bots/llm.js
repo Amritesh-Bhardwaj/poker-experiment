@@ -4,11 +4,20 @@
 // fallback is counted so you can see how often the LLM actually played.
 const equityBot = require('./equity');
 
+// Settings come from configure(env) on Cloudflare (vars and secrets), or process.env in Node.
+let source = null;
+function configure(env) {
+  source = env || null;
+}
+const read = (key) => {
+  const v = source && source[key] != null ? source[key] : typeof process !== 'undefined' && process.env ? process.env[key] : undefined;
+  return v == null ? '' : String(v);
+};
 const config = () => ({
-  apiKey: process.env.LLM_API_KEY || '',
-  baseUrl: (process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, ''),
-  model: process.env.LLM_MODEL || 'openai/gpt-oss-20b',
-  timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 12000),
+  apiKey: read('LLM_API_KEY'),
+  baseUrl: (read('LLM_BASE_URL') || 'https://api.groq.com/openai/v1').replace(/\/$/, ''),
+  model: read('LLM_MODEL') || 'openai/gpt-oss-20b',
+  timeoutMs: Number(read('LLM_TIMEOUT_MS') || 12000),
 });
 
 const stats = { llmDecisions: 0, fallbacks: 0, lastError: null };
@@ -104,4 +113,4 @@ async function decide(spot) {
   }
 }
 
-module.exports = { decide, available, stats, describe, parse };
+module.exports = { decide, available, configure, stats, describe, parse };
