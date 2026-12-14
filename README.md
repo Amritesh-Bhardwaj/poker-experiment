@@ -13,22 +13,51 @@ Each table is its own [Durable Object](https://developers.cloudflare.com/durable
 
 ## How a game night works
 
-1. Open the site, type your name, press **Create table**. You get a 6-character code and a page like `/t/K7Q2MX`.
-2. Press **Copy invite link** and send it to friends. They open it, type a name and press **Sit here**.
+1. Open the site, type your name, pick **No-Limit**, **Pot-Limit** or **Fixed-Limit**, set the big blind and the buy-in range, and press **Create table**. You get a 6-character code and a page like `/t/K7Q2MX`.
+2. Press **Copy invite link** and send it to friends. They open it, type a name, press **Sit here** and choose how many play chips to buy in for.
 3. As host, add AI players (**Add AI** for the equity bot, **Add gpt-oss** for the LLM seat) and press **Start dealing**.
-4. Hands deal automatically. Each player gets a shot clock (30 s by default); two timeouts in a row sit you out until you press **I'm back**. Busted players can rebuy play chips.
+4. Hands deal automatically. Each player gets a shot clock (30 s by default); two timeouts in a row sit you out until you press **I'm back**. Busted players can rebuy play chips, and anyone can **Add chips** between hands up to the table maximum.
 
 Refreshing the page or a dropped phone connection rejoins your seat (your identity is kept in the browser).
 
 ## The game engine (`server/src`)
 
 - `evaluator.js`: best 5 of 7 cards with full kicker comparison, true ties, wheel straights, and two-trips full houses. Tested against [pokersolver](https://www.npmjs.com/package/pokersolver) on 20,000 random matchups.
-- `table.js`: no-limit Hold'em rules: heads-up blind order, minimum raise sizes, all-ins for less than a full raise (which don't reopen raising), side pots, uncalled bets returned, odd chips left of the button, running out the board when everyone is all-in.
+- `table.js`: Hold'em in three betting structures, following the [Poker TDA rules](https://www.pokertda.com/view-poker-tda-rules/) and [Robert's Rules of Poker](https://www.pagat.com/docs/RobsPkrRules11.pdf). See [Rules the game follows](#rules-the-game-follows).
 - `room.js`: rooms, seats, shot clock, rebuys, AI turns, and the snapshot that is saved between hands.
 - `host.js`: one table's connections and the JSON message protocol (join, sit, act, chat, ...). Runs the same in Node tests and on Cloudflare.
 - `worker.mjs`: the Cloudflare Worker and the `PokerTable` Durable Object that wraps `host.js`.
 - `bots/equity.js`: the default AI. Monte Carlo win probability against random hands, compared with pot odds, with some randomized bet sizing and occasional bluffs. Fast and free, and beatable.
 - `bots/llm.js`: the LLM seat. Sends the spot to an OpenAI-compatible API (default `openai/gpt-oss-20b` on Groq) and asks for a JSON action. Any timeout, rate limit, error or illegal answer falls back to the equity bot, and the table shows how many decisions the LLM really made versus fell back.
+
+## Rules the game follows
+
+**Betting structures** (chosen when the table is made):
+
+- **No-limit**: bet or raise up to your whole stack. A raise must be at least the largest bet or raise so far in the round (TDA 45-A). There is no cap on the number of raises (TDA 50).
+- **Pot-limit**: the most you can raise is the size of the pot after you call (TDA 56). Before the flop the blinds count as full even if a blind is short.
+- **Fixed-limit**: bets and raises are one small bet (the big blind) before the flop and on the flop, and one big bet (twice that) on the turn and river. Betting is **capped at a bet and three raises per round**; heads-up there is no cap (Robert's Rules, Limit Poker 5).
+
+**"Caps"** here means that fixed-limit raise cap. The table also caps buy-ins: each table has a minimum and maximum buy-in (at least 10 big blinds in big-bet games and 20 in limit, which is Robert's ten maximum bets).
+
+**Short all-ins**: in no-limit and pot-limit, an all-in for less than a full raise doesn't reopen the betting for players who already acted, even when several short all-ins add up, unless together they reach a full raise (TDA 49-A). In fixed-limit, an all-in of at least half a bet reopens it (Robert's Rules).
+
+**Button and blinds**: a dead button (TDA 34, 36-B), so nobody skips or repeats a big blind when players leave; heads-up the button posts the small blind and nobody posts the big blind twice in a row (TDA 36-C). New players and players back from sitting out wait for the big blind, or can choose to post a big blind and play the next hand.
+
+**Showdown**: the last player to bet or raise on the river shows first; with no river bet, the first player left of the button (TDA 18-A). Others show only if they can win or tie a pot they're in, and muck otherwise. When a player is all-in and betting is over, every hand is shown (TDA 17). After the hand, anyone who was dealt in can press **Show my cards**. Uncalled bets go back, side pots are split correctly, and odd chips go to the first winner left of the button (TDA 21).
+
+**Table stakes**: chips can only be added between hands, never during one, and only up to the maximum buy-in. A player who leaves and comes back to the same table returns with the chips they left with, so nobody can win big, leave and come back short.
+
+## Card art
+
+The cards are ready-made open-source art: the faces are Byron Knoll's public-domain [vector-playing-cards](https://github.com/notpeter/vector-playing-cards), and the back is from [SVG-cards](https://github.com/htdebeer/SVG-cards) (LGPL-2.1). Sources, authors and licenses are in [`public/cards/CREDITS.md`](public/cards/CREDITS.md).
+
+## Tests
+
+```bash
+npm test                    # front end: helpers and components, checked against the real game server state
+cd server && npm test       # engine rules, evaluator, bots, rooms and the table protocol
+```
 
 ## Why the default AI is not an LLM
 
@@ -57,6 +86,7 @@ npm run smoke                               # with `npm run dev` running: 2 play
 
 # frontend (new terminal, repo root)
 npm install && npm run dev                  # http://localhost:3000
+npm test                                    # front-end tests (Vitest)
 ```
 
 The frontend talks to `NEXT_PUBLIC_SERVER_URL` (default `http://localhost:8787`).
