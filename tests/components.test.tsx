@@ -5,6 +5,7 @@ import ActionBar from "@/components/ActionBar";
 import BuyInForm from "@/components/BuyInForm";
 import Card from "@/components/Card";
 import Seat from "@/components/Seat";
+import HostControls from "@/components/HostControls";
 import type { HandView, Legal, SeatView, TableState } from "@/lib/types";
 
 const require = createRequire(import.meta.url);
@@ -117,15 +118,15 @@ describe("Seat", () => {
     postBB: false, inHand: true, folded: false, allIn: false, streetBet: 0, cards: ["??", "??"],
   };
   const props = {
-    isMe: false, acting: false, isButton: false, blind: null, timeLeft: null, handName: null, winner: false,
-    mucked: false, winningCards: new Set<string>(), canRemove: false, onRemove: noop,
+    isMe: false, acting: false, blind: null, timeLeft: null, handName: null, winner: false,
+    mucked: false, winningCards: new Set<string>(),
   } as const;
 
-  it("shows name, stack, dealer button, blind and two face-down cards", () => {
-    const out = html(<Seat seat={base} {...props} isButton blind="BB" />);
-    expect(out).toContain("Ana");
+  it("shows name, stack, an avatar with initials, blind and two face-down cards", () => {
+    const out = html(<Seat seat={{ ...base, name: "Ana Lima" }} {...props} blind="BB" />);
+    expect(out).toContain("Ana Lima");
     expect(out).toContain("1,234");
-    expect(out).toContain('title="Dealer button"');
+    expect(out).toContain(">AL<");
     expect(out).toContain(">BB<");
     expect(count(out, /back\.webp/g)).toBe(2);
   });
@@ -140,13 +141,33 @@ describe("Seat", () => {
     const out = html(<Seat seat={{ ...base, cards: ["Ah", "Ad"] }} {...props} winner handName="Three of a Kind" acting timeLeft={0.5} />);
     expect(out).toContain("Three of a Kind");
     expect(out).toContain("winner");
-    expect(out).toContain("width:50%");
+    // The clock runs as a ring around the avatar.
+    expect(out).toContain('role="timer"');
+    expect(out).toContain("--left:50%");
   });
 
-  it("labels AI players and lets the host remove them", () => {
-    const out = html(<Seat seat={{ ...base, isBot: true, botType: "llm" }} {...props} canRemove />);
+  it("marks a clock that is nearly out", () => {
+    expect(html(<Seat seat={base} {...props} acting timeLeft={0.1} />)).toContain("hurry");
+    expect(html(<Seat seat={base} {...props} acting timeLeft={0.6} />)).not.toContain("hurry");
+  });
+
+  it("labels AI players with a robot avatar and no remove button on the felt", () => {
+    const out = html(<Seat seat={{ ...base, isBot: true, botType: "llm" }} {...props} />);
     expect(out).toContain(">LLM<");
-    expect(out).toContain(">Remove<");
+    expect(out).toContain("<svg");
+    expect(out).not.toContain("Remove");
+  });
+
+  it("shows what the player just did this round", () => {
+    expect(html(<Seat seat={base} {...props} lastAction="Raise" />)).toContain(">Raise<");
+    // A status such as folded wins over the last action.
+    const folded = html(<Seat seat={{ ...base, folded: true }} {...props} lastAction="Fold" />);
+    expect(count(folded, />Fold(ed)?</g)).toBe(1);
+  });
+
+  it("draws your own cards larger than other players'", () => {
+    expect(html(<Seat seat={{ ...base, cards: ["Ah", "Kd"] }} {...props} isMe />)).toContain("card-md");
+    expect(html(<Seat seat={{ ...base, cards: ["Ah", "Kd"] }} {...props} />)).toContain("card-sm");
   });
 });
 
@@ -166,5 +187,35 @@ describe("BuyInForm", () => {
     const out = html(<BuyInForm title="Sit" min={2500} max={2500} initial={2500} confirmLabel="Sit down with" onConfirm={noop} />);
     expect(out).not.toContain('type="range"');
     expect(out).toContain("2500 chips");
+  });
+});
+
+describe("HostControls", () => {
+  const bot: NonNullable<SeatView> = {
+    seat: 1, id: "b1", name: "Odds Oracle", stack: 1000, isBot: true, botType: "equity", sittingOut: false, waitBB: false,
+    postBB: false, inHand: false, folded: false, allIn: false, streetBet: 0, cards: null,
+  };
+  const props = { seatedCount: 2, seats: [null, bot], llmAvailable: false, send: noop };
+
+  it("puts setup buttons in the open before dealing starts", () => {
+    const out = html(<HostControls {...props} running={false} />);
+    expect(out).toContain(">Start dealing<");
+    expect(out).toContain(">Add AI player<");
+    expect(out).toContain("Add gpt-oss (no key yet)");
+    expect(out).toContain(">Remove Odds Oracle<");
+  });
+
+  it("can't start dealing with one player", () => {
+    const out = html(<HostControls {...props} seatedCount={1} running={false} />);
+    expect(out).toMatch(/<button class="primary" disabled="">Start dealing/);
+    expect(out).toContain("Dealing starts with two players.");
+  });
+
+  it("keeps the table clear while a game runs, with players in a menu", () => {
+    const out = html(<HostControls {...props} running />);
+    expect(out).toContain(">Pause after this hand<");
+    expect(out).not.toContain("Start dealing");
+    expect(out).toContain("<details");
+    expect(out).toContain(">Remove Odds Oracle<");
   });
 });

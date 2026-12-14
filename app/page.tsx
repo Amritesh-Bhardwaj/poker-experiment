@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createTable, lastName, saveIdentity } from "@/lib/socket";
 import { STRUCTURE_LABELS, lobbyDefaults, stakesLabel } from "@/lib/poker-ui";
+import Card from "@/components/Card";
+import { Avatar } from "@/components/Seat";
 import type { Structure } from "@/lib/types";
 
 const STRUCTURE_HELP: Record<Structure, string> = {
@@ -57,69 +59,102 @@ export default function Lobby() {
 
   return (
     <main className="lobby">
-      <h1>Pocket Table</h1>
-      <p className="muted">Play-money Texas Hold&apos;em with friends and an AI. Make a table, share the link, play.</p>
+      <section className="hero">
+        <div>
+          <h1>
+            Pocket <span className="gold">Table</span>
+          </h1>
+          <p>Play-money Texas Hold&apos;em with friends and AI players. Make a table, share the link, and you&apos;re dealing in seconds.</p>
+          <ul className="perks">
+            <li>No sign-up</li>
+            <li>Up to 9 seats</li>
+            <li>No-Limit, Pot-Limit and Fixed-Limit</li>
+            <li>AI opponents</li>
+          </ul>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="felt">
+            <div className="felt-line" />
+          </div>
+          <div className="hero-cards">
+            {["As", "Kd", "Qh", "Jc", "Ts"].map((c) => (
+              <Card key={c} code={c} />
+            ))}
+          </div>
+          <div className="hero-chips">
+            <Avatar name="Ana" isBot={false} timeLeft={null} />
+            <Avatar name="Odds Oracle" isBot timeLeft={null} />
+            <Avatar name="Sam Ortiz" isBot={false} timeLeft={null} />
+          </div>
+        </div>
+      </section>
 
-      <label>
-        Your name
-        <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
-      </label>
+      <div className="lobby-grid">
+        <section className="panel">
+          <h2>Start a table</h2>
+          <label>
+            Your name
+            <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+          </label>
+          <div className="segmented" role="radiogroup" aria-label="Betting structure">
+            {(Object.keys(STRUCTURE_LABELS) as Structure[]).map((s) => (
+              <button key={s} role="radio" aria-checked={structure === s} className={structure === s ? "active" : ""} onClick={() => pick(s, bigBlind)}>
+                {STRUCTURE_LABELS[s]}
+              </button>
+            ))}
+          </div>
+          <p className="muted small">{STRUCTURE_HELP[structure]}</p>
+          <div className="row">
+            <label>
+              Big blind
+              <input type="number" min={2} value={bigBlind} onChange={(e) => pick(structure, Math.max(2, Math.floor(Number(e.target.value) || 2)))} />
+            </label>
+            <label>
+              Seats
+              <select value={maxSeats} onChange={(e) => setMaxSeats(Number(e.target.value))}>
+                {[2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="row">
+            <label>
+              Minimum buy-in
+              <input type="number" min={buyIn.floor} value={buyIn.min} onChange={(e) => setBuyIn({ ...buyIn, min: Number(e.target.value) })} />
+            </label>
+            <label>
+              Maximum buy-in
+              <input type="number" min={buyIn.min} value={buyIn.max} onChange={(e) => setBuyIn({ ...buyIn, max: Number(e.target.value) })} />
+            </label>
+          </div>
+          <p className="muted small">
+            {stakesLabel(structure, Math.max(1, Math.floor(bigBlind / 2)), bigBlind)}. Players buy in for {buyIn.min} to {buyIn.max} play chips; the
+            smallest allowed minimum is {buyIn.floor}.
+          </p>
+          <button className="primary big" disabled={busy} onClick={create}>
+            {busy ? "Creating…" : "Create table"}
+          </button>
+        </section>
 
-      <section className="panel">
-        <h2>New table</h2>
-        <div className="segmented" role="radiogroup" aria-label="Betting structure">
-          {(Object.keys(STRUCTURE_LABELS) as Structure[]).map((s) => (
-            <button key={s} role="radio" aria-checked={structure === s} className={structure === s ? "active" : ""} onClick={() => pick(s, bigBlind)}>
-              {STRUCTURE_LABELS[s]}
-            </button>
-          ))}
-        </div>
-        <p className="muted small">{STRUCTURE_HELP[structure]}</p>
-        <div className="row">
-          <label>
-            Big blind
-            <input type="number" min={2} value={bigBlind} onChange={(e) => pick(structure, Math.max(2, Math.floor(Number(e.target.value) || 2)))} />
-          </label>
-          <label>
-            Seats
-            <select value={maxSeats} onChange={(e) => setMaxSeats(Number(e.target.value))}>
-              {[2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="row">
-          <label>
-            Minimum buy-in
-            <input type="number" min={buyIn.floor} value={buyIn.min} onChange={(e) => setBuyIn({ ...buyIn, min: Number(e.target.value) })} />
-          </label>
-          <label>
-            Maximum buy-in
-            <input type="number" min={buyIn.min} value={buyIn.max} onChange={(e) => setBuyIn({ ...buyIn, max: Number(e.target.value) })} />
-          </label>
-        </div>
-        <p className="muted small">
-          {stakesLabel(structure, Math.max(1, Math.floor(bigBlind / 2)), bigBlind)}. Players buy in for {buyIn.min} to {buyIn.max} play chips; the
-          smallest allowed minimum is {buyIn.floor}.
+        <section className="panel">
+          <h2>Join a friend</h2>
+          <p className="muted small">Got a link? Just open it. Got a code? Type it here.</p>
+          <div className="row">
+            <input value={code} maxLength={8} onChange={(e) => setCode(e.target.value)} placeholder="Code, e.g. K7Q2MX" aria-label="Table code" />
+            <button onClick={join}>Join</button>
+          </div>
+        </section>
+      </div>
+
+      {error && (
+        <p className="error" role="alert">
+          {error}
         </p>
-        <button className="primary" disabled={busy} onClick={create}>
-          {busy ? "Creating…" : "Create table"}
-        </button>
-      </section>
-
-      <section className="panel">
-        <h2>Join a table</h2>
-        <div className="row">
-          <input value={code} maxLength={8} onChange={(e) => setCode(e.target.value)} placeholder="Code, e.g. K7Q2MX" aria-label="Table code" />
-          <button onClick={join}>Join</button>
-        </div>
-      </section>
-
-      {error && <p className="error">{error}</p>}
-      <p className="muted small">All chips are play money. Nothing here can be bought, sold or cashed out.</p>
+      )}
+      <p className="muted small fineprint">All chips are play money. Nothing here can be bought, sold or cashed out.</p>
     </main>
   );
 }

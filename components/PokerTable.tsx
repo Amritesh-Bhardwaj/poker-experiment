@@ -1,12 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { call, lastName, loadIdentity, openTable, saveIdentity } from "@/lib/socket";
 import type { TableState } from "@/lib/types";
-import { buyInChoice, logLine, seatPositions, stakesLabel, waitingNote } from "@/lib/poker-ui";
-import Card, { CardSlot } from "./Card";
+import {
+  buyInChoice,
+  chipCount,
+  lastActions,
+  logLine,
+  potBreakdown,
+  seatPositions,
+  soundCues,
+  stakesLabel,
+  towardCentre,
+  waitingNote,
+} from "@/lib/poker-ui";
+import { play, setSoundOn, soundOn } from "@/lib/sound";
+import Card from "./Card";
 import Seat from "./Seat";
+import HostControls from "./HostControls";
 import ActionBar from "./ActionBar";
 import BuyInForm from "./BuyInForm";
 
@@ -21,6 +34,11 @@ export default function PokerTable({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   const [pickedSeat, setPickedSeat] = useState<number | null>(null);
   const [addingChips, setAddingChips] = useState(false);
+  const [sound, setSound] = useState(() => soundOn());
+  const [panel, setPanel] = useState<"log" | "chat">("log");
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [streetMark, setStreetMark] = useState({ key: "", start: 0 });
+  const prevRef = useRef<TableState | null>(null);
 
   const join = useCallback(
     async (displayName: string) => {
@@ -63,9 +81,23 @@ export default function PokerTable({ code }: { code: string }) {
   const mySeat = state?.mySeat ?? -1;
   const positions = useMemo(() => seatPositions(seatCount, mySeat), [seatCount, mySeat]);
 
+  // Play a sound for what just happened at the table.
+  useEffect(() => {
+    if (!state) return;
+    const seats = state.seats.map((x) => (x ? { streetBet: x.streetBet, folded: x.folded } : null));
+    const prev = prevRef.current;
+    const cues = soundCues(prev ? { hand: prev.hand, seats } : null, { hand: state.hand, seats }, state.mySeat ?? -1);
+    prevRef.current = state;
+    if (prev) play(cues);
+  }, [state]);
+
+  // Remember where the current betting round starts in the hand log, for the seat labels.
+  const roundKey = state?.hand ? `${state.hand.id}-${state.hand.board.length}` : "";
+  if (state?.hand && streetMark.key !== roundKey) setStreetMark({ key: roundKey, start: state.hand.log.length });
+
   if (needName && !state?.you) {
     return (
-      <main className="lobby">
+      <main className="lobby narrow">
         <h1>Join table {code}</h1>
         <label>
           Your name
@@ -87,7 +119,7 @@ export default function PokerTable({ code }: { code: string }) {
 
   if (!state) {
     return (
-      <main className="lobby">
+      <main className="lobby narrow">
         <h1>Table {code}</h1>
         <p className="muted">{connected ? "Joining…" : "Connecting to the game server…"}</p>
         {error && (
@@ -135,112 +167,208 @@ export default function PokerTable({ code }: { code: string }) {
     if (await send("seat:take", { seat, buyIn })) setPickedSeat(null);
   };
 
+  const pot = potBreakdown(hand, state.seats.map((x) => ({ streetBet: handLive ? x?.streetBet || 0 : 0 })));
+  const actionsNow = handLive && hand ? lastActions(hand.log, streetMark.key === roundKey ? streetMark.start : hand.log.length) : {};
+  const myClock = myTurn ? clockLeft : null;
+
+  const toggleSound = () => {
+    setSoundOn(!sound);
+    setSound(!sound);
+  };
+
+  const sidePanel = (
+    <>
+      <div className="tabs" role="tablist" aria-label="Hand log and chat">
+        <button role="tab" aria-selected={panel === "log"} className={panel === "log" ? "active" : ""} onClick={() => setPanel("log")}>
+          Hand {hand?.id ?? "-"}
+        </button>
+        <button role="tab" aria-selected={panel === "chat"} className={panel === "chat" ? "active" : ""} onClick={() => setPanel("chat")}>
+          Chat{room.chat.length ? ` (${room.chat.length})` : ""}
+        </button>
+      </div>
+      {panel === "log" ? (
+        <div className="log" role="tabpanel">
+          <h3 className="sr-only" data-testid="hand-number">
+            Hand {hand?.id ?? "-"}
+          </h3>
+          {!hand && <p className="muted small">The hand history shows here once dealing starts.</p>}
+          {hand?.log.map((e, i) => (
+            <div key={i} className="small log-line">
+              {logLine(e, nameOf)}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="chat" role="tabpanel">
+          <div className="chat-lines">
+            {!room.chat.length && <p className="muted small">No messages yet. Say hello.</p>}
+            {room.chat.map((m, i) => (
+              <div key={i} className="small">
+                <strong>{m.name}:</strong> {m.text}
+              </div>
+            ))}
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (chatText.trim()) send("chat", { text: chatText });
+              setChatText("");
+            }}
+          >
+            <input value={chatText} maxLength={200} onChange={(e) => setChatText(e.target.value)} placeholder="Say something" aria-label="Chat message" />
+          </form>
+        </div>
+      )}
+    </>
+  );
+
   return (
-    <main className="game">
+    <main className={`game${myTurn ? " my-turn" : ""}`}>
       <header className="topbar">
-        <Link href="/" className="brand">
-          Pocket Table
+        <Link href="/" className="brand" aria-label="Pocket Table lobby">
+          <span className="brand-mark" aria-hidden="true">
+            ♠
+          </span>
+          <span className="brand-name">Pocket Table</span>
         </Link>
         <span className="game-name">{stakesLabel(state.structure, state.smallBlind, state.bigBlind)}</span>
-        {state.structure === "fl" && state.raiseCap ? <span className="muted small">Bet and {state.raiseCap - 1} raises per round</span> : null}
-        <span className="muted small">
+        {state.structure === "fl" && state.raiseCap ? <span className="muted small hide-phone">Bet and {state.raiseCap - 1} raises per round</span> : null}
+        <span className="muted small hide-phone">
           Buy-in {settings.minBuyIn}–{settings.maxBuyIn}
         </span>
         <span className="spacer" />
-        <span className="code">Table {room.code}</span>
         <button
+          className="icon-btn invite"
           onClick={async () => {
             await navigator.clipboard.writeText(window.location.href);
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
         >
-          {copied ? "Link copied" : "Copy invite link"}
+          {copied ? "Link copied" : <>Invite <span className="code">{room.code}</span></>}
         </button>
-        <span className={`dot${connected ? " on" : ""}`} title={connected ? "Connected" : "Reconnecting"} />
+        <button className="icon-btn" aria-pressed={sound} onClick={toggleSound} aria-label={sound ? "Sound on" : "Sound off"} title={sound ? "Sound on" : "Sound off"}>
+          {sound ? "🔊" : "🔇"}
+        </button>
+        <button className="icon-btn show-phone" aria-expanded={panelOpen} onClick={() => setPanelOpen(!panelOpen)}>
+          {panelOpen ? "Close" : "Log & chat"}
+        </button>
+        <span className={`dot${connected ? " on" : ""}`} role="img" aria-label={connected ? "Connected" : "Reconnecting"} />
       </header>
 
-      <section className="felt-wrap">
-        <div className="felt">
-          <div className="felt-logo" aria-hidden="true">
-            Pocket Table
-          </div>
-          <div className="center">
-            <div className="pot">
-              {hand ? (
-                <>
-                  Pot <strong>{hand.pot.toLocaleString("en-US")}</strong>
-                </>
-              ) : room.running ? (
-                "Waiting for players"
-              ) : (
-                "Waiting for the host to start"
+      <div className="stage">
+        <section className="felt-wrap" aria-label="Table">
+          <div className="felt">
+            <div className="felt-line" aria-hidden="true" />
+            <div className="felt-logo" aria-hidden="true">
+              Pocket Table
+            </div>
+            <div className="center">
+              <div className={`pot${hand ? "" : " idle"}`} data-testid="pot" key={hand ? `pot-${pot.total}` : "idle"}>
+                {hand ? (
+                  <>
+                    {pot.gathered > 0 && <ChipStack amount={pot.gathered} bigBlind={state.bigBlind} />}
+                    <span>
+                      Pot <strong>{pot.total.toLocaleString("en-US")}</strong>
+                    </span>
+                  </>
+                ) : room.running ? (
+                  "Waiting for players"
+                ) : isHost ? (
+                  seatedCount < 2 ? "Add a player, then start dealing" : "Ready when you are"
+                ) : (
+                  "Waiting for the host to start"
+                )}
+              </div>
+              <div className="board" data-testid="board">
+                {hand?.board.map((c) => <Card key={c} code={c} highlight={winningCards.has(c)} />)}
+              </div>
+              {result && (
+                <div className="result" role="status">
+                  {result.pots.map((p, i) => (
+                    <div key={i}>
+                      {result.pots.length > 1 ? (i === 0 ? "Main pot: " : `Side pot ${i}: `) : ""}
+                      <strong>{p.winners.map(nameOf).join(" & ")}</strong> {p.winners.length > 1 ? "split" : "wins"} {p.amount}
+                      {result.showdown && result.hands[p.winners[0]] ? ` with ${result.hands[p.winners[0]].name}` : ""}
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
-            <div className="board">
-              {hand?.board.map((c) => <Card key={c} code={c} highlight={winningCards.has(c)} />)}
-              {hand && Array.from({ length: 5 - hand.board.length }).map((_, i) => <CardSlot key={i} />)}
-            </div>
-            {result && (
-              <div className="result" role="status">
-                {result.pots.map((p, i) => (
-                  <div key={i}>
-                    {result.pots.length > 1 ? (i === 0 ? "Main pot: " : `Side pot ${i}: `) : ""}
-                    <strong>{p.winners.map(nameOf).join(" & ")}</strong> {p.winners.length > 1 ? "split" : "wins"} {p.amount}
-                    {result.showdown && result.hands[p.winners[0]] ? ` with ${result.hands[p.winners[0]].name}` : ""}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
 
-          {state.seats.map((s, i) => {
-            const pos = positions[i];
-            const acting = handLive && hand!.toAct === i;
-            const style = { left: `${pos.left}%`, top: `${pos.top}%` };
-            if (!s) {
+            {state.button >= 0 && state.seats[state.button] && positions[state.button] && (
+              <span className="dealer" title="Dealer button" style={spot(towardCentre(positions[state.button], 0.66, 7))}>
+                D
+              </span>
+            )}
+
+            {state.seats.map((s, i) => {
+              const pos = positions[i];
+              const acting = handLive && hand!.toAct === i;
+              if (!s) {
+                return (
+                  <div key={i} className="seat-spot empty" style={spot(pos)}>
+                    {!me ? (
+                      <button onClick={() => setPickedSeat(i)} className={`sit${pickedSeat === i ? " active" : ""}`} aria-label={`Sit here, seat ${i + 1}`}>
+                        <span className="sit-ring" aria-hidden="true">
+                          +
+                        </span>
+                        Sit here
+                      </button>
+                    ) : (
+                      <span className="open-seat" aria-hidden="true" />
+                    )}
+                  </div>
+                );
+              }
+              const betAt = towardCentre(pos, 0.56);
+              const award = result?.awards?.[i] ?? 0;
               return (
-                <div key={i} className="seat-spot empty" style={style}>
-                  {!me && (
-                    <button onClick={() => setPickedSeat(i)} className={`sit${pickedSeat === i ? " active" : ""}`}>
-                      Sit here
-                    </button>
+                <div key={i}>
+                  <div className="seat-spot" style={spot(pos)}>
+                    <Seat
+                      seat={s}
+                      isMe={i === mySeat}
+                      acting={acting}
+                      blind={hand && handLive ? (hand.sbSeat === i ? "SB" : hand.bbSeat === i ? "BB" : null) : null}
+                      timeLeft={acting ? clockLeft : null}
+                      handName={result?.hands[i]?.name ?? null}
+                      winner={winners.has(i)}
+                      mucked={mucked.has(i)}
+                      winningCards={winningCards}
+                      lastAction={actionsNow[i] ?? null}
+                    />
+                    {award > 0 && (
+                      <span className="award" key={`award-${hand?.id}`}>
+                        +{award.toLocaleString("en-US")}
+                      </span>
+                    )}
+                  </div>
+                  {s.streetBet > 0 && handLive && (
+                    <div
+                      className="bet"
+                      key={`bet-${hand?.id}-${hand?.board.length}`}
+                      style={{ ...spot(betAt), "--dx": `${pos.left - betAt.left}`, "--dy": `${pos.top - betAt.top}` } as CSSProperties}
+                    >
+                      <ChipStack amount={s.streetBet} bigBlind={state.bigBlind} />
+                      <span>{s.streetBet.toLocaleString("en-US")}</span>
+                    </div>
                   )}
                 </div>
               );
-            }
-            const betStyle = { left: `${50 + (pos.left - 50) * 0.58}%`, top: `${50 + (pos.top - 50) * 0.55}%` };
-            return (
-              <div key={i}>
-                <div className="seat-spot" style={style}>
-                  <Seat
-                    seat={s}
-                    isMe={i === mySeat}
-                    acting={acting}
-                    isButton={state.button === i}
-                    blind={hand && handLive ? (hand.sbSeat === i ? "SB" : hand.bbSeat === i ? "BB" : null) : null}
-                    timeLeft={acting ? clockLeft : null}
-                    handName={result?.hands[i]?.name ?? null}
-                    winner={winners.has(i)}
-                    mucked={mucked.has(i)}
-                    winningCards={winningCards}
-                    canRemove={isHost && s.isBot}
-                    onRemove={() => send("bot:remove", { seat: i })}
-                  />
-                </div>
-                {s.streetBet > 0 && handLive && (
-                  <div className="bet" style={betStyle}>
-                    <span className="chip-icon" aria-hidden="true" />
-                    {s.streetBet}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+            })}
+          </div>
+        </section>
 
-      <section className="controls">
+        <aside className={`side${panelOpen ? " open" : ""}`}>{sidePanel}</aside>
+      </div>
+
+      <section className="dock" aria-label="Controls">
+        {myClock !== null && (
+          <span className={`dock-clock${myClock < 0.25 ? " hurry" : ""}`} aria-hidden="true">
+            <span style={{ width: `${Math.round(myClock * 100)}%` }} />
+          </span>
+        )}
         {myTurn && legal && hand ? (
           <div className="turn">
             <div className="turn-head">
@@ -250,7 +378,7 @@ export default function PokerTable({ code }: { code: string }) {
             <ActionBar legal={legal} hand={hand} onAct={(type, amount) => send("action", { type, amount })} />
           </div>
         ) : (
-          <div className="muted">
+          <div className="status-line">
             {waitingNote({
               handLive,
               toActName: handLive && hand!.toAct >= 0 ? nameOf(hand!.toAct) : null,
@@ -283,29 +411,6 @@ export default function PokerTable({ code }: { code: string }) {
           />
         )}
 
-        {me && (
-          <div className="mine">
-            {me.waitBB && !me.sittingOut && (
-              <label className="toggle">
-                <input type="checkbox" checked={me.postBB} onChange={(e) => send("seat:post", { on: e.target.checked })} />
-                Post a big blind to play next hand
-              </label>
-            )}
-            {canShow && <button onClick={() => send("cards:show")}>Show my cards</button>}
-            {me.stack > 0 && me.stack < settings.maxBuyIn && betweenHands && !addingChips && (
-              <button onClick={() => setAddingChips(true)}>Add chips</button>
-            )}
-            {me.sittingOut ? (
-              <button className="primary" onClick={() => send("seat:back")}>
-                I&apos;m back
-              </button>
-            ) : (
-              <button onClick={() => send("seat:out")}>Sit out</button>
-            )}
-            <button onClick={() => send("seat:leave")}>Leave seat</button>
-          </div>
-        )}
-
         {me && me.stack === 0 && betweenHands && (
           <BuyInForm
             title="Buy in again"
@@ -331,65 +436,60 @@ export default function PokerTable({ code }: { code: string }) {
           />
         )}
 
-        {isHost && (
-          <div className="host">
-            <span className="muted small">Host</span>
-            {room.running ? (
-              <button onClick={() => send("game:pause")}>Pause after this hand</button>
-            ) : (
-              <button className="primary" disabled={seatedCount < 2} onClick={() => send("game:start")}>
-                Start dealing
-              </button>
-            )}
-            <button onClick={() => send("bot:add", { type: "equity" })}>Add AI (equity bot)</button>
-            <button
-              onClick={() => send("bot:add", { type: "llm" })}
-              title={room.llmAvailable ? "Uses the server's LLM key" : "No LLM key on the server: this seat will play as the equity bot"}
-            >
-              Add gpt-oss{room.llmAvailable ? "" : " (no key yet)"}
-            </button>
-            {room.llmStats.decisions + room.llmStats.fallbacks > 0 && (
-              <span className="muted small">
-                LLM decided {room.llmStats.decisions}, fell back {room.llmStats.fallbacks}
-                {room.llmStats.lastFallback ? ` (last: ${room.llmStats.lastFallback})` : ""}
-              </span>
-            )}
-          </div>
-        )}
+        <div className="dock-row">
+          {me && (
+            <div className="mine">
+              {me.waitBB && !me.sittingOut && (
+                <label className="toggle">
+                  <input type="checkbox" checked={me.postBB} onChange={(e) => send("seat:post", { on: e.target.checked })} />
+                  Post a big blind to play next hand
+                </label>
+              )}
+              {canShow && <button onClick={() => send("cards:show")}>Show my cards</button>}
+              {me.stack > 0 && me.stack < settings.maxBuyIn && betweenHands && !addingChips && <button onClick={() => setAddingChips(true)}>Add chips</button>}
+              {me.sittingOut ? (
+                <button className="primary" onClick={() => send("seat:back")}>
+                  I&apos;m back
+                </button>
+              ) : (
+                <button onClick={() => send("seat:out")}>Sit out</button>
+              )}
+              <button onClick={() => send("seat:leave")}>Leave seat</button>
+            </div>
+          )}
+          {isHost && (
+            <HostControls
+              running={room.running}
+              seatedCount={seatedCount}
+              seats={state.seats}
+              llmAvailable={room.llmAvailable}
+              llmStats={room.llmStats}
+              send={send}
+            />
+          )}
+        </div>
         {error && (
           <p className="error" role="alert">
             {error}
           </p>
         )}
       </section>
-
-      <section className="side">
-        <div className="log">
-          <h3>Hand {hand?.id ?? "-"}</h3>
-          {hand?.log.map((e, i) => (
-            <div key={i} className="small">
-              {logLine(e, nameOf)}
-            </div>
-          ))}
-        </div>
-        <div className="chat">
-          <h3>Chat</h3>
-          {room.chat.map((m, i) => (
-            <div key={i} className="small">
-              <strong>{m.name}:</strong> {m.text}
-            </div>
-          ))}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (chatText.trim()) send("chat", { text: chatText });
-              setChatText("");
-            }}
-          >
-            <input value={chatText} maxLength={200} onChange={(e) => setChatText(e.target.value)} placeholder="Say something" aria-label="Chat message" />
-          </form>
-        </div>
-      </section>
     </main>
+  );
+}
+
+function spot(p: { left: number; top: number }): CSSProperties {
+  return { left: `${p.left}%`, top: `${p.top}%` };
+}
+
+// A small stack of play chips; bigger bets get a taller stack.
+function ChipStack({ amount, bigBlind }: { amount: number; bigBlind: number }) {
+  const n = chipCount(amount, bigBlind);
+  return (
+    <span className="chips" aria-hidden="true">
+      {Array.from({ length: n }, (_, k) => (
+        <span key={k} className={`chip c${k % 3}`} style={{ bottom: `${k * 3}px` }} />
+      ))}
+    </span>
   );
 }
