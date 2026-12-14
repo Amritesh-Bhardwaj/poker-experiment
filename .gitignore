@@ -44,3 +44,6 @@ next-env.d.ts
 # Cloudflare local state
 .wrangler/
 .dev.vars*
+
+# UI review bot output
+/review-output/
