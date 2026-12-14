@@ -1,0 +1,1700 @@
+{
+  "label": "before",
+  "baseUrl": "http://localhost:3000",
+  "average": 59,
+  "runs": [
+    {
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "phone",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "phone-01-lobby.png",
+          "score": 52,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "440x39px, smaller than 44x44px",
+              "selector": "input"
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "131x37px, smaller than 44x44px",
+              "selector": "button.active \"No-Limit\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "131x37px, smaller than 44x44px",
+              "selector": "button \"Pot-Limit\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "131x37px, smaller than 44x44px",
+              "selector": "button \"Fixed-Limit\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "213x39px, smaller than 44x44px",
+              "selector": "input"
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "183x38px, smaller than 44x44px",
+              "selector": "select \"2 3 4 5 6 7 8 9\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "213x39px, smaller than 44x44px",
+              "selector": "input"
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "213x39px, smaller than 44x44px",
+              "selector": "input"
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "406x39px, smaller than 44x44px",
+              "selector": "button.primary \"Create table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "213x39px, smaller than 44x44px",
+              "selector": "input \"Table code\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "183x39px, smaller than 44x44px",
+              "selector": "button \"Join\""
+            },
+            {
+              "check": "overflow",
+              "severity": "medium",
+              "message": "Sticks out of its container section.panel \"New table No-Limit Pot-Limit Fixed-Limit\" by 13px",
+              "selector": "input"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "phone-02-table-empty.png",
+          "score": 44,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "126x39px, smaller than 44x44px",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overflow",
+              "severity": "medium",
+              "message": "Sticks out of its container section.felt-wrap \"POCKET TABLE Waiting for the host to sta\" by 4px",
+              "selector": "button.sit \"Sit here\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "phone-03-buy-in.png",
+          "score": 32,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit.active \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "100x39px, smaller than 44x44px",
+              "selector": "input.amount \"Buy in at seat 1 chips\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button.primary \"Sit down with 1000\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "75x39px, smaller than 44x44px",
+              "selector": "button \"Cancel\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "126x39px, smaller than 44x44px",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overflow",
+              "severity": "medium",
+              "message": "Sticks out of its container section.felt-wrap \"POCKET TABLE Waiting for the host to sta\" by 4px",
+              "selector": "button.sit \"Sit here\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "phone-04-seated.png",
+          "score": 44,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "126x39px, smaller than 44x44px",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "phone-05-my-turn-preflop.png",
+          "score": 0,
+          "cls": 0.045,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "52x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "100x39px, smaller than 44x44px",
+              "selector": "input.amount \"Raise to\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "30% of the smaller one is covered by div.bet \"5\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "30% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "26% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "24% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "24% of the smaller one is covered by div.bet \"10\"",
+              "selector": "div.nameplate \"Calculator Cat AI 990\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "above-the-fold",
+              "severity": "high",
+              "message": "The action controls end at 882px but the window is 844px tall, so the player has to scroll to act",
+              "selector": "div.actions \"Your action\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "phone-06-my-turn-flop.png",
+          "score": 2,
+          "cls": 0.03,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "52x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "100x39px, smaller than 44x44px",
+              "selector": "input.amount \"Raise to\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "30% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "26% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "above-the-fold",
+              "severity": "high",
+              "message": "The action controls end at 859px but the window is 844px tall, so the player has to scroll to act",
+              "selector": "div.actions \"Your action\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "phone-07-my-turn-turn.png",
+          "score": 2,
+          "cls": 0.024,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "52x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "100x39px, smaller than 44x44px",
+              "selector": "input.amount \"Raise to\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "30% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "26% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "above-the-fold",
+              "severity": "high",
+              "message": "The action controls end at 859px but the window is 844px tall, so the player has to scroll to act",
+              "selector": "div.actions \"Your action\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "phone-08-my-turn-river.png",
+          "score": 2,
+          "cls": 0.024,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "52x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "100x39px, smaller than 44x44px",
+              "selector": "input.amount \"Raise to\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "30% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "26% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "above-the-fold",
+              "severity": "high",
+              "message": "The action controls end at 859px but the window is 844px tall, so the player has to scroll to act",
+              "selector": "div.actions \"Your action\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "phone-09-hand-result-1.png",
+          "score": 36,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "30% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "26% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Ace of diamonds\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "phone-10-raise-sizing.png",
+          "score": 0,
+          "cls": 0.026,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "54x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x28px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "52x28px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "100x39px, smaller than 44x44px",
+              "selector": "input.amount \"Raise to\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "32% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "27% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "24% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "24% of the smaller one is covered by div.bet \"10\"",
+              "selector": "div.nameplate \"Calculator Cat AI 980\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "above-the-fold",
+              "severity": "high",
+              "message": "The action controls end at 859px but the window is 844px tall, so the player has to scroll to act",
+              "selector": "div.actions \"Your action\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "phone-11-hand-result-2.png",
+          "score": 32,
+          "cls": 0.007,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "112x24px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "129x39px, smaller than 44x44px",
+              "selector": "button \"Copy invite link\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x23px, smaller than 44x44px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "130x39px, smaller than 44x44px",
+              "selector": "button \"Show my cards\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "72x39px, smaller than 44x44px",
+              "selector": "button \"Sit out\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "101x39px, smaller than 44x44px",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "169x39px, smaller than 44x44px",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "148x39px, smaller than 44x44px",
+              "selector": "button \"Add AI (equity bot)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "193x39px, smaller than 44x44px",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "348x39px, smaller than 44x44px",
+              "selector": "input \"Chat message\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "32% of the smaller one is covered by button.tiny \"Remove\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "27% of the smaller one is covered by [data-testid=seat-2]",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "offscreen",
+              "severity": "high",
+              "message": "Partly outside the window (left -10, right 94)",
+              "selector": "[data-testid=seat-2]"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table REENGT",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false,
+        "hasTouch": false,
+        "deviceScaleFactor": 1
+      },
+      "shots": [
+        {
+          "viewport": "desktop",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "desktop-01-lobby.png",
+          "score": 96,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "overflow",
+              "severity": "medium",
+              "message": "Sticks out of its container section.panel \"New table No-Limit Pot-Limit Fixed-Limit\" by 13px",
+              "selector": "input"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "desktop-02-table-empty.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "desktop",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "desktop-03-buy-in.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "desktop",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "desktop-04-seated.png",
+          "score": 94,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "desktop-05-my-turn-preflop.png",
+          "score": 94,
+          "cls": 0.049,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "desktop-06-my-turn-flop.png",
+          "score": 94,
+          "cls": 0.094,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "desktop-07-my-turn-turn.png",
+          "score": 94,
+          "cls": 0.045,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "desktop-08-my-turn-river.png",
+          "score": 94,
+          "cls": 0.044,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "desktop-09-hand-result-1.png",
+          "score": 94,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "desktop-10-raise-sizing.png",
+          "score": 94,
+          "cls": 0.054,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "desktop-11-hand-result-2.png",
+          "score": 90,
+          "cls": 0.236,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.87:1, needs 4.5:1",
+              "selector": "span.badge \"AI\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "58x23px, smaller than 24x24px",
+              "selector": "button.tiny \"Remove\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.236 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table TD8HPL",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    }
+  ]
+}
