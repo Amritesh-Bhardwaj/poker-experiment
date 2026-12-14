@@ -15,7 +15,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerTable"] }],
   "vars": {
     // Comma-separated web origins allowed to connect, e.g. https://your-app.vercel.app
-    "CLIENT_ORIGIN": "*",
+    "CLIENT_ORIGIN": "https://poker-experiment.vercel.app",
     "LLM_MODEL": "openai/gpt-oss-20b"
   },
   // LLM_API_KEY is a secret: `npx wrangler secret put LLM_API_KEY`
