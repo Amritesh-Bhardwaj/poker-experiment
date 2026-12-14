@@ -69,7 +69,9 @@ The frontend talks to `NEXT_PUBLIC_SERVER_URL` (default `http://localhost:8787`)
    npx wrangler login                              # opens Cloudflare in your browser
    npx wrangler deploy                             # prints https://poker-experiment.<your-subdomain>.workers.dev
    ```
-   Or connect the repo in the Cloudflare dashboard (Workers Builds) instead: Worker name `poker-experiment`, root directory `server`, build command `npm run build`, deploy command `npx wrangler deploy`, and the branch you want live. Every push to that branch then deploys.
+   Or connect the repo in the Cloudflare dashboard (Workers Builds) instead: Worker name `poker-experiment`, build command `npm run build`, deploy command `npx wrangler deploy`, and the branch you want live. Root directory can be left empty (the root `wrangler.jsonc` deploys the server) or set to `server`. Every push to that branch then deploys.
+
+   Or let GitHub Actions deploy it: `.github/workflows/deploy-game-server.yml` runs the server tests and deploys on every push to `main` (and by hand from the Actions tab). Add two repository secrets under Settings > Secrets and variables > Actions: `CLOUDFLARE_API_TOKEN` (an API token from the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`.
 2. **Frontend on Vercel**: import this repo, set `NEXT_PUBLIC_SERVER_URL` to that workers.dev address, deploy.
 3. **Lock the server to your site**: set `CLIENT_ORIGIN` in `server/wrangler.jsonc` to your Vercel address (e.g. `https://pocket-table.vercel.app`, comma-separate several) and run `npx wrangler deploy` again. Until then any website could open tables on your server.
 4. **LLM seat** (optional): `npx wrangler secret put LLM_API_KEY` and paste a Groq key. `LLM_BASE_URL` and `LLM_MODEL` (in `vars`) point it at any other OpenAI-compatible host.
