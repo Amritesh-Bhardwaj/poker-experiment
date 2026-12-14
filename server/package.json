@@ -9,6 +9,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "echo \"No build step: wrangler bundles src/worker.mjs when it deploys\"",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "node --test test/*.test.js",
