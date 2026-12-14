@@ -80,7 +80,7 @@ h3 { font-weight: 600; font-size: 14px; }
 .perks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
 .perks li { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
 .hero-art { position: relative; aspect-ratio: 16 / 10; }
-.hero-art .felt { position: absolute; inset: 0; width: 100%; }
+.hero-art .felt { position: absolute; inset: 0; width: 100% !important; height: 100%; aspect-ratio: auto !important; }
 .hero-cards { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); display: flex; gap: 6px; }
 .hero-cards .card { width: clamp(38px, 6vw, 62px); animation: hero-deal 0.6s var(--ease-out) both; }
 .hero-cards .card:nth-child(2) { animation-delay: 0.08s; }
@@ -343,7 +343,7 @@ h3 { font-weight: 600; font-size: 14px; }
 .hero-copy > p { margin-top: 0; }
 .hero-art { margin-top: 40px; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)); animation: float 6s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-8px); } }
-.hero-pot { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); width: 60px; height: 34px; }
+.hero-pot { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); width: 60px; height: 34px; }
 .hero-pot .chip { width: 30px; height: 16px; }
 .hero-pot .chip:nth-child(1) { left: 0; bottom: 0; }
 .hero-pot .chip:nth-child(2) { left: 16px; bottom: 6px; }
@@ -404,9 +404,16 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
 .buyin > strong::before { content: ""; width: 18px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 2px 0 #8a6214; }
 
 /* ---------- Tablets and phones ---------- */
+/* Anything driven by touch gets finger-sized controls. */
+@media (pointer: coarse) {
+  .chip-btn, .tabs button { min-height: 44px; }
+}
+
 /* Tablet, landscape, and small laptops: narrower side panel. */
 @media (max-width: 1180px) and (min-width: 861px) {
   .stage { grid-template-columns: minmax(0, 1fr) 250px; }
+  .chip-btn, .tabs button { min-height: 44px; }
+  .felt { --dealer-share: 0.6; --dealer-nudge: 10; }
   .action-buttons button { min-width: 100px; }
 }
 
@@ -432,7 +439,7 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .hero-art { margin-top: 0; order: -1; max-width: 320px; }
   .hero h1 { font-size: 40px; }
   .invite .code { display: none; }
-  .felt { --w: min(84cqw, 58cqh); aspect-ratio: 5 / 7.4; --bet-share: 0.5; --dealer-share: 0.6; --dealer-nudge: 10; }
+  .felt { --w: min(84cqw, 58cqh); aspect-ratio: 5 / 7.4; --bet-share: 0.4; --dealer-share: 0.6; --dealer-nudge: 10; }
   .felt-logo { top: 18%; }
   .felt-emblem { top: 80%; }
   .game { --card-md: clamp(30px, 11cqw, 56px); --card-sm: clamp(22px, 7.5cqw, 36px); }
@@ -458,7 +465,7 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .avatar, .pod .nameplate { --size: 54px; }
   .nameplate { min-width: 96px; font-size: 13px; }
   .name { max-width: 96px; }
-  .felt { --w: min(78cqw, 56cqh); }
+  .felt { --w: min(80cqw, 62cqh); }
 }
 
 /* Phones turned sideways: the table takes the left, the controls a column on the right. */
@@ -474,7 +481,7 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .side.open { display: flex; }
   .show-phone { display: inline-flex; }
   .hide-phone, .brand-name, .invite .code { display: none; }
-  .felt { --w: min(90cqw, 150cqh); aspect-ratio: 16 / 9; --bet-share: 0.56; --dealer-share: 0.66; --dealer-nudge: 7; }
+  .felt { --w: min(76cqw, 128cqh); aspect-ratio: 16 / 9; --bet-share: 0.5; --dealer-share: 0.6; --dealer-nudge: 10; }
   .pod { flex-direction: row; }
   .nameplate { margin-left: calc(var(--size, 36px) * -0.35); margin-top: 0; border-radius: 0 10px 10px 0; align-items: flex-start; text-align: left; padding: 3px 8px 3px 14px; min-width: 64px; font-size: 11px; }
   .avatar, .pod .nameplate { --size: 30px; }
@@ -482,7 +489,7 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .actions { grid-template-columns: 1fr; }
   .action-buttons button { flex: 1; min-width: 0; min-height: 46px; font-size: 14px; padding: 8px 6px; }
   .presets { flex-wrap: nowrap; }
-  .chip-btn { flex: 1; min-height: 40px; padding: 4px 2px; font-size: 12px; }
+  .chip-btn { flex: 1; min-height: 44px; padding: 4px 2px; font-size: 12px; }
   .hand-now .muted, .meter { display: none; }
   .mine, .host { gap: 6px; }
   .tags { margin-top: 2px; }
