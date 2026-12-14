@@ -1,7 +1,8 @@
-// Cloudflare config for the game server. Deploy with `npx wrangler deploy` from this folder.
+// Cloudflare config for the game server. Deploy with `npx wrangler deploy` from this folder,
+// or let Cloudflare's Git builds do it (root directory: server). The name must match the Worker.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pocket-table",
+  "name": "poker-experiment",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],

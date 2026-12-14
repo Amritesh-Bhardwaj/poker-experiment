@@ -1,7 +1,7 @@
 "use client";
 
 // Talks to the game server on Cloudflare: HTTP to create a table, one WebSocket per table to play.
-// Set NEXT_PUBLIC_SERVER_URL in Vercel to the Worker's address, e.g. https://pocket-table.<you>.workers.dev
+// Set NEXT_PUBLIC_SERVER_URL in Vercel to the Worker's address, e.g. https://poker-experiment.<you>.workers.dev
 export const SERVER_URL = (process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8787").replace(/\/$/, "");
 const WS_URL = SERVER_URL.replace(/^http/, "ws");
 

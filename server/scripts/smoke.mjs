@@ -1,5 +1,5 @@
 // End-to-end check against a running server: `npm run dev` in one terminal, then
-// `npm run smoke` (or `node scripts/smoke.mjs https://pocket-table.<you>.workers.dev`).
+// `npm run smoke` (or `node scripts/smoke.mjs https://poker-experiment.<you>.workers.dev`).
 // Creates a table, joins two players over real WebSockets, adds an AI and plays 3 hands.
 // If CLIENT_ORIGIN is locked to your site, pass it: SMOKE_ORIGIN=https://your-app.vercel.app
 const base = (process.argv[2] || 'http://localhost:8787').replace(/\/$/, '');
