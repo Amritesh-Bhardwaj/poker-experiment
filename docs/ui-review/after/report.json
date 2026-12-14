@@ -1,0 +1,1585 @@
+{
+  "label": "after",
+  "baseUrl": "http://localhost:3000",
+  "average": 64,
+  "runs": [
+    {
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "phone",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "phone-01-lobby.png",
+          "score": 90,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.00:1, needs 3:1 (background is a gradient, approximate)",
+              "selector": "span.gold \"Table\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "phone-02-table-empty.png",
+          "score": 91,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "phone-03-buy-in.png",
+          "score": 91,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "phone-04-seated.png",
+          "score": 67,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "67% of the smaller one is covered by button",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "16% of the smaller one is covered by button",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "overflow",
+              "severity": "medium",
+              "message": "Sticks out of its container section.dock \"Controls\" by 77px",
+              "selector": "button"
+            },
+            {
+              "check": "overflow",
+              "severity": "medium",
+              "message": "Sticks out of its container section.dock \"Controls\" by 77px",
+              "selector": "button"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "phone-05-my-turn-preflop.png",
+          "score": 0,
+          "cls": 0.141,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Call 10\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "50x36px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "63x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "49x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "61x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "img.card.card-md \"7 of spades\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "50% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "18% of the smaller one is covered by button",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by button",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "59% of the smaller one is covered by button",
+              "selector": "button.act-call \"Call 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "73% of the smaller one is covered by button",
+              "selector": "input \"Raise amount\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.141 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "phone-06-my-turn-flop.png",
+          "score": 7,
+          "cls": 0.141,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "50x36px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "63x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "49x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "61x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "img.card.card-md \"7 of spades\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "34% of the smaller one is covered by span.tag.action \"Check\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "28% of the smaller one is covered by span.tag.action \"Check\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "31% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "47% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button.primary.act-raise \"Bet 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "73% of the smaller one is covered by button",
+              "selector": "input \"Raise amount\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.141 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "phone-07-my-turn-turn.png",
+          "score": 7,
+          "cls": 0.141,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "50x36px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "63x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "49x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "61x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "img.card.card-md \"7 of spades\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "34% of the smaller one is covered by span.tag.action \"Check\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "28% of the smaller one is covered by span.tag.action \"Check\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "31% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "47% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button.primary.act-raise \"Bet 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "73% of the smaller one is covered by button",
+              "selector": "input \"Raise amount\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.141 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "phone-08-my-turn-river.png",
+          "score": 7,
+          "cls": 0.141,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "50x36px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "63x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "49x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "61x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "img.card.card-md \"7 of spades\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "34% of the smaller one is covered by span.tag.action \"Check\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "28% of the smaller one is covered by span.tag.action \"Check\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "31% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "47% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button.primary.act-raise \"Bet 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "73% of the smaller one is covered by button",
+              "selector": "input \"Raise amount\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.141 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "phone-09-hand-result-1.png",
+          "score": 49,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.41:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.award \"+30\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by button",
+              "selector": "[data-testid=seat-0]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by button",
+              "selector": "div.nameplate \"Bot phone 1,020\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by button",
+              "selector": "span.tag.win \"Pair\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by button",
+              "selector": "span.tag \"Pair\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "phone-10-raise-sizing.png",
+          "score": 0,
+          "cls": 0.141,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "50x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "63x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "49x36px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "61x36px, smaller than 44x44px",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "img.card.card-md \"3 of clubs\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "29% of the smaller one is covered by span.tag.action \"Call\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by span.tag.action \"Call\"",
+              "selector": "img.card.card-sm \"Face-down card\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "50% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "31% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "47% of the smaller one is covered by button",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button.primary.act-raise \"Raise to 30\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn.active \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "15% of the smaller one is covered by button",
+              "selector": "button.chip-btn \"All-in\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "73% of the smaller one is covered by button",
+              "selector": "input \"Raise amount\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.141 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "phone-11-hand-result-2.png",
+          "score": 29,
+          "cls": 0.424,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.41:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.award \"+60\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "30x44px, smaller than 44x44px",
+              "selector": "a.brand \"Pocket Table lobby\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "42x44px, smaller than 44x44px",
+              "selector": "button.icon-btn \"Sound on\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "86% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by button",
+              "selector": "[data-testid=seat-0]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by button",
+              "selector": "div.nameplate \"Bot phone 1,050\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by button",
+              "selector": "span.tag.win \"Two Pair\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by button",
+              "selector": "span.tag \"Folded\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "20% of the smaller one is covered by button",
+              "selector": "button \"Leave seat\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "high",
+              "message": "Layout shift score 0.424 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table TWTWSC",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false,
+        "hasTouch": false,
+        "deviceScaleFactor": 1
+      },
+      "shots": [
+        {
+          "viewport": "desktop",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "desktop-01-lobby.png",
+          "score": 90,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.00:1, needs 3:1 (background is a gradient, approximate)",
+              "selector": "span.gold \"Table\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "desktop-02-table-empty.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "desktop-03-buy-in.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "desktop-04-seated.png",
+          "score": 93,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by button",
+              "selector": "button \"Add gpt-oss (no key yet)\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "desktop-05-my-turn-preflop.png",
+          "score": 84,
+          "cls": 0.052,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Call 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot desktop\"",
+              "selector": "span.name \"Bot desktop\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "desktop-06-my-turn-flop.png",
+          "score": 84,
+          "cls": 0.052,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Call 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot desktop\"",
+              "selector": "span.name \"Bot desktop\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "desktop-07-my-turn-turn.png",
+          "score": 84,
+          "cls": 0.052,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Call 50\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot desktop\"",
+              "selector": "span.name \"Bot desktop\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "desktop-08-my-turn-river.png",
+          "score": 84,
+          "cls": 0.052,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.danger.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Call 80\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot desktop\"",
+              "selector": "span.name \"Bot desktop\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "desktop-09-hand-result-1.png",
+          "score": 89,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.41:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.award \"+310\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "desktop-10-raise-sizing.png",
+          "score": 88,
+          "cls": 0.052,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.16:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot desktop\"",
+              "selector": "span.name \"Bot desktop\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "desktop-11-hand-result-2.png",
+          "score": 85,
+          "cls": 0.155,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.41:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.award \"+60\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by button",
+              "selector": "button \"Pause after this hand\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.155 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table 4KPLEK",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    }
+  ]
+}
