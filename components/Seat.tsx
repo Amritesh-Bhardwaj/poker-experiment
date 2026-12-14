@@ -14,6 +14,7 @@ type Props = {
   mucked: boolean;
   winningCards: Set<string>;
   lastAction?: string | null; // what this player just did this round
+  myMade?: Set<string>; // your own cards that make your current hand (your seat only)
 };
 
 function botLabel(botType: string | null) {
@@ -53,7 +54,7 @@ function BotGlyph() {
   );
 }
 
-export default function Seat({ seat: s, isMe, acting, blind, timeLeft, handName, winner, mucked, winningCards, lastAction }: Props) {
+export default function Seat({ seat: s, isMe, acting, blind, timeLeft, handName, winner, mucked, winningCards, lastAction, myMade }: Props) {
   const status = s.sittingOut ? "Sitting out" : s.waitBB && !s.inHand ? (s.postBB ? "Posts next hand" : "Waiting for big blind") : s.allIn ? "All-in" : s.folded ? "Folded" : null;
   return (
     <div
@@ -62,7 +63,7 @@ export default function Seat({ seat: s, isMe, acting, blind, timeLeft, handName,
     >
       <div className="hole">
         {s.cards?.map((c, k) => (
-          <Card key={`${k}-${c}`} code={c} size={isMe ? "md" : "sm"} highlight={winningCards.has(c)} />
+          <Card key={`${k}-${c}`} code={c} size={isMe ? "md" : "sm"} highlight={winningCards.has(c)} mine={!!myMade?.has(c)} />
         ))}
       </div>
       <div className="pod">

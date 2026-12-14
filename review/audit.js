@@ -67,7 +67,12 @@
     const label = el.getAttribute("aria-label");
     const text = (el.innerText || el.getAttribute("alt") || "").trim().replace(/\s+/g, " ").slice(0, 40);
     const cls = typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "";
-    return `${el.tagName.toLowerCase()}${cls}${label ? ` "${label}"` : text ? ` "${text}"` : ""}`;
+    if (label || text) return `${el.tagName.toLowerCase()}${cls} "${label || text}"`;
+    // Nothing readable: say where it sits, so the report can still point at it.
+    const parent = el.parentElement;
+    const where = parent ? (parent.getAttribute("data-testid") || (typeof parent.className === "string" ? parent.className.trim().split(/\s+/)[0] : "") || parent.tagName.toLowerCase()) : "";
+    const html = el.outerHTML.replace(/\s+/g, " ").slice(0, 60);
+    return `${el.tagName.toLowerCase()}${cls} in ${where} (${html})`;
   }
 
   const intersect = (a, b) => {

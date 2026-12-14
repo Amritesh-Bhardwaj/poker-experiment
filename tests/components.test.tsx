@@ -6,6 +6,7 @@ import BuyInForm from "@/components/BuyInForm";
 import Card from "@/components/Card";
 import Seat from "@/components/Seat";
 import HostControls from "@/components/HostControls";
+import HandGuide from "@/components/HandGuide";
 import type { HandView, Legal, SeatView, TableState } from "@/lib/types";
 
 const require = createRequire(import.meta.url);
@@ -109,6 +110,40 @@ describe("Card", () => {
   });
   it("marks cards in the winning hand", () => {
     expect(html(<Card code="Kd" highlight />)).toContain("card-win");
+  });
+  it("lights up your own cards that make your hand", () => {
+    expect(html(<Card code="Kd" mine />)).toContain("card-mine");
+    expect(html(<Card code="Kd" />)).not.toContain("card-mine");
+  });
+  it("shows the winner glow, not both, when a card is in the winning hand too", () => {
+    const out = html(<Card code="Kd" mine highlight />);
+    expect(out).toContain("card-win");
+    expect(out).not.toContain("card-mine");
+  });
+});
+
+describe("HandGuide", () => {
+  const pair = { category: 1, name: "Pair", detail: "Pair of Aces", best: ["As", "Ad", "Kc", "9h", "4s"], made: ["As", "Ad"] };
+  it("names your best hand and fills the meter up to its rank", () => {
+    const out = html(<HandGuide hand={pair} />);
+    expect(out).toContain("Your hand");
+    expect(out).toContain("Pair of Aces");
+    expect(out.match(/class="on"/g)?.length).toBe(2);
+  });
+  it("lists every ranking best first and marks the one you hold", () => {
+    const out = html(<HandGuide hand={pair} />);
+    const royal = out.indexOf("Straight Flush");
+    const high = out.indexOf("High Card");
+    expect(royal).toBeGreaterThan(-1);
+    expect(high).toBeGreaterThan(royal);
+    expect(out).toMatch(/<li class="current"><span class="rank-name">Pair<\/span>/);
+    expect(out).toContain("Only you can see your hand here.");
+  });
+  it("shows only the rankings when you have no cards", () => {
+    const out = html(<HandGuide hand={null} />);
+    expect(out).toContain("Hand rankings");
+    expect(out).not.toContain("Your hand");
+    expect(out).not.toContain('class="current"');
   });
 });
 

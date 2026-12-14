@@ -224,3 +224,16 @@ export function lastActions(log: LogEntry[], from: number): Record<number, strin
   }
   return out;
 }
+
+// The nine kinds of poker hand, weakest first, with a short example of each.
+export const HAND_RANKS: { name: string; example: string }[] = [
+  { name: "High Card", example: "Nothing paired, e.g. A K 9 6 3" },
+  { name: "Pair", example: "Two of a rank, e.g. 8 8" },
+  { name: "Two Pair", example: "Two different pairs, e.g. J J 4 4" },
+  { name: "Three of a Kind", example: "Three of a rank, e.g. 7 7 7" },
+  { name: "Straight", example: "Five in a row, e.g. 5 6 7 8 9" },
+  { name: "Flush", example: "Five of one suit" },
+  { name: "Full House", example: "Three of a kind and a pair" },
+  { name: "Four of a Kind", example: "Four of a rank, e.g. Q Q Q Q" },
+  { name: "Straight Flush", example: "Five in a row, all one suit" },
+];

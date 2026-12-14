@@ -1,4 +1,4 @@
-// Review bot: drives the site in headless Chromium at a phone size and a desktop size, plays a few
+// Review bot: drives the site in headless Chromium at phone, tablet and desktop sizes (upright and sideways), plays a few
 // hands against the built-in AI seats, takes a screenshot of every screen, runs the checks in
 // audit.js on each one, and writes review-output/<label>/report.md plus report.json.
 //
@@ -18,6 +18,9 @@ const HANDS = Number(process.env.REVIEW_HANDS || 3);
 
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  { name: "phone-landscape", width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  { name: "tablet", width: 768, height: 1024, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  { name: "tablet-landscape", width: 1024, height: 768, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false, deviceScaleFactor: 1 },
 ];
 
@@ -29,7 +32,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function capture(page, vp, shots, name, note) {
   await page.addScriptTag({ path: path.join(here, "audit.js") });
   await sleep(150);
-  const findings = await page.evaluate((o) => window.__review.audit(o), { phone: vp.name === "phone" });
+  const findings = await page.evaluate((o) => window.__review.audit(o), { phone: vp.hasTouch });
   const cls = await page.evaluate(() => {
     const v = window.__reviewCLS || 0;
     window.__reviewCLS = 0;

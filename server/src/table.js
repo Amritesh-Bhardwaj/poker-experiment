@@ -8,6 +8,7 @@
 // for the big blind). Rule numbers are noted next to the code that applies them.
 const { fullDeck, shuffle, cryptoRandom } = require('./cards');
 const { evaluate } = require('./evaluator');
+const { describeHand } = require('./handguide');
 
 const STREETS = ['preflop', 'flop', 'turn', 'river'];
 const STRUCTURES = ['nl', 'pl', 'fl'];
@@ -679,6 +680,13 @@ class Table {
   }
 
   // ---------- views ----------
+  ownHand(seat) {
+    const h = this.hand;
+    const hp = seat >= 0 && h ? h.players.get(seat) : null;
+    if (!hp || hp.holeCards.length < 2) return null;
+    return describeHand(hp.holeCards, h.board);
+  }
+
   // State as seen by one player: only their own hole cards, plus hands that were shown.
   view(viewerId) {
     const h = this.hand;
@@ -735,6 +743,8 @@ class Table {
           }
         : null,
       legal: viewerSeat >= 0 ? this.legalActions(viewerSeat) : null,
+      // The viewer's own best hand, for the hand-strength guide. Never anyone else's.
+      myHand: this.ownHand(viewerSeat),
     };
   }
 }

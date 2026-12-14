@@ -13,13 +13,13 @@ import {
   seatPositions,
   soundCues,
   stakesLabel,
-  towardCentre,
   waitingNote,
 } from "@/lib/poker-ui";
 import { play, setSoundOn, soundOn } from "@/lib/sound";
 import Card from "./Card";
 import Seat from "./Seat";
 import HostControls from "./HostControls";
+import HandGuide from "./HandGuide";
 import ActionBar from "./ActionBar";
 import BuyInForm from "./BuyInForm";
 
@@ -170,6 +170,7 @@ export default function PokerTable({ code }: { code: string }) {
   const pot = potBreakdown(hand, state.seats.map((x) => ({ streetBet: handLive ? x?.streetBet || 0 : 0 })));
   const actionsNow = handLive && hand ? lastActions(hand.log, streetMark.key === roundKey ? streetMark.start : hand.log.length) : {};
   const myClock = myTurn ? clockLeft : null;
+  const myMade = new Set<string>(!result && state.myHand ? state.myHand.made : []);
 
   const toggleSound = () => {
     setSoundOn(!sound);
@@ -263,6 +264,9 @@ export default function PokerTable({ code }: { code: string }) {
             <div className="felt-logo" aria-hidden="true">
               Pocket Table
             </div>
+            <div className="felt-emblem" aria-hidden="true">
+              ♠ ♥ ♣ ♦
+            </div>
             <div className="center">
               <div className={`pot${hand ? "" : " idle"}`} data-testid="pot" key={hand ? `pot-${pot.total}` : "idle"}>
                 {hand ? (
@@ -281,7 +285,7 @@ export default function PokerTable({ code }: { code: string }) {
                 )}
               </div>
               <div className="board" data-testid="board">
-                {hand?.board.map((c) => <Card key={c} code={c} highlight={winningCards.has(c)} />)}
+                {hand?.board.map((c) => <Card key={c} code={c} highlight={winningCards.has(c)} mine={myMade.has(c)} />)}
               </div>
               {result && (
                 <div className="result" role="status">
@@ -297,7 +301,7 @@ export default function PokerTable({ code }: { code: string }) {
             </div>
 
             {state.button >= 0 && state.seats[state.button] && positions[state.button] && (
-              <span className="dealer" title="Dealer button" style={spot(towardCentre(positions[state.button], 0.66, 7))}>
+              <span className="dealer" title="Dealer button" style={dealerStyle(positions[state.button])}>
                 D
               </span>
             )}
@@ -321,7 +325,6 @@ export default function PokerTable({ code }: { code: string }) {
                   </div>
                 );
               }
-              const betAt = towardCentre(pos, 0.56);
               const award = result?.awards?.[i] ?? 0;
               return (
                 <div key={i}>
@@ -337,6 +340,7 @@ export default function PokerTable({ code }: { code: string }) {
                       mucked={mucked.has(i)}
                       winningCards={winningCards}
                       lastAction={actionsNow[i] ?? null}
+                      myMade={i === mySeat ? myMade : undefined}
                     />
                     {award > 0 && (
                       <span className="award" key={`award-${hand?.id}`}>
@@ -348,7 +352,7 @@ export default function PokerTable({ code }: { code: string }) {
                     <div
                       className="bet"
                       key={`bet-${hand?.id}-${hand?.board.length}`}
-                      style={{ ...spot(betAt), "--dx": `${pos.left - betAt.left}`, "--dy": `${pos.top - betAt.top}` } as CSSProperties}
+                      style={{ "--sx": pos.left, "--sy": pos.top } as CSSProperties}
                     >
                       <ChipStack amount={s.streetBet} bigBlind={state.bigBlind} />
                       <span>{s.streetBet.toLocaleString("en-US")}</span>
@@ -369,27 +373,28 @@ export default function PokerTable({ code }: { code: string }) {
             <span style={{ width: `${Math.round(myClock * 100)}%` }} />
           </span>
         )}
-        {myTurn && legal && hand ? (
-          <div className="turn">
-            <div className="turn-head">
+        <div className="dock-top">
+          {myTurn ? (
+            <span className="your-turn">
               <strong>Your turn</strong>
               {secondsLeft !== null && <span className="muted small">{secondsLeft}s</span>}
-            </div>
-            <ActionBar legal={legal} hand={hand} onAct={(type, amount) => send("action", { type, amount })} />
-          </div>
-        ) : (
-          <div className="status-line">
-            {waitingNote({
-              handLive,
-              toActName: handLive && hand!.toAct >= 0 ? nameOf(hand!.toAct) : null,
-              seated: !!me,
-              waitBB: !!me?.waitBB,
-              postBB: !!me?.postBB,
-              sittingOut: !!me?.sittingOut,
-              running: room.running,
-            })}
-          </div>
-        )}
+            </span>
+          ) : (
+            <span className="status-line">
+              {waitingNote({
+                handLive,
+                toActName: handLive && hand!.toAct >= 0 ? nameOf(hand!.toAct) : null,
+                seated: !!me,
+                waitBB: !!me?.waitBB,
+                postBB: !!me?.postBB,
+                sittingOut: !!me?.sittingOut,
+                running: room.running,
+              })}
+            </span>
+          )}
+          {me && <HandGuide hand={state.myHand} />}
+        </div>
+        {myTurn && legal && hand && <ActionBar legal={legal} hand={hand} onAct={(type, amount) => send("action", { type, amount })} />}
 
         {!me && pickedSeat !== null && !state.seats[pickedSeat] && (
           <BuyInForm
@@ -436,7 +441,7 @@ export default function PokerTable({ code }: { code: string }) {
           />
         )}
 
-        <div className="dock-row">
+        <div className={`dock-row${myTurn ? " hidden-on-turn" : ""}`}>
           {me && (
             <div className="mine">
               {me.waitBB && !me.sittingOut && (
@@ -476,6 +481,15 @@ export default function PokerTable({ code }: { code: string }) {
       </section>
     </main>
   );
+}
+
+// The dealer button sits between the dealer's seat and the middle, nudged along the rail so it
+// clears that seat's bet. The share towards the middle is set in CSS per screen size.
+function dealerStyle(p: { left: number; top: number }): CSSProperties {
+  const dx = p.top - 50;
+  const dy = -(p.left - 50);
+  const len = Math.hypot(dx, dy) || 1;
+  return { "--sx": p.left, "--sy": p.top, "--nx": Math.round((dx / len) * 100) / 100, "--ny": Math.round((dy / len) * 100) / 100 } as CSSProperties;
 }
 
 function spot(p: { left: number; top: number }): CSSProperties {

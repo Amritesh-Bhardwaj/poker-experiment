@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cardName, cardSrc, isHidden } from "@/lib/poker-ui";
 
 // One playing card drawn from the open-source art in public/cards (see CREDITS.md there).
-export default function Card({ code, size = "md", highlight = false }: { code: string; size?: "sm" | "md"; highlight?: boolean }) {
+export default function Card({ code, size = "md", highlight = false, mine = false }: { code: string; size?: "sm" | "md"; highlight?: boolean; mine?: boolean }) {
   const hidden = isHidden(code);
   return (
     <Image
@@ -13,7 +13,7 @@ export default function Card({ code, size = "md", highlight = false }: { code: s
       height={349}
       unoptimized
       draggable={false}
-      className={`card card-${size}${hidden ? " card-back" : ""}${highlight ? " card-win" : ""}`}
+      className={`card card-${size}${hidden ? " card-back" : ""}${highlight ? " card-win" : ""}${mine && !highlight ? " card-mine" : ""}`}
     />
   );
 }
