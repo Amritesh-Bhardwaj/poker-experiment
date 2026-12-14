@@ -419,7 +419,10 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
 
 /* Phones and tablets held upright. */
 @media (max-width: 860px) {
-  :root { --dock: 176px; }
+  /* The dock keeps one height whether or not it's your turn, so the table never jumps. */
+  :root { --dock: 232px; }
+  .game { grid-template-rows: var(--topbar) minmax(0, 1fr) var(--dock); }
+  .settings summary > span:first-child { white-space: nowrap; }
   .hero, .lobby-grid { grid-template-columns: 1fr; }
   .hero { gap: 16px; }
   .hero-art { max-width: 520px; width: 100%; margin: 0 auto; }
@@ -436,10 +439,10 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .modes { gap: 8px; }
   .mode { padding: 10px; min-height: 76px; }
   .mode-help { font-size: 11.5px; }
-  .hero-art { margin-top: 0; order: -1; max-width: 320px; }
+  .hero-art { margin-top: 0; order: -1; max-width: 280px; }
   .hero h1 { font-size: 40px; }
   .invite .code { display: none; }
-  .felt { --w: min(84cqw, 58cqh); aspect-ratio: 5 / 7.4; --bet-share: 0.4; --dealer-share: 0.6; --dealer-nudge: 10; }
+  .felt { --w: min(84cqw, 58cqh); aspect-ratio: 5 / 7.4; --bet-share: 0.64; --dealer-share: 0.6; --dealer-nudge: 10; }
   .felt-logo { top: 18%; }
   .felt-emblem { top: 80%; }
   .game { --card-md: clamp(30px, 11cqw, 56px); --card-sm: clamp(22px, 7.5cqw, 36px); }
@@ -473,7 +476,7 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   :root { --topbar: 44px; }
   .topbar .btn-text { display: none; }
   .game { min-height: 0; }
-  .game { grid-template-columns: minmax(0, 1fr) min(330px, 42vw); grid-template-rows: var(--topbar) minmax(0, 1fr); }
+  .game { grid-template-columns: minmax(0, 1fr) min(310px, 38vw); grid-template-rows: var(--topbar) minmax(0, 1fr); }
   .topbar { grid-column: 1 / -1; }
   .stage { grid-column: 1; grid-row: 2; grid-template-columns: 1fr; position: relative; }
   .dock { grid-column: 2; grid-row: 2; max-height: none; border-top: none; border-left: 1px solid rgba(255, 255, 255, 0.08); justify-content: flex-start; }
@@ -481,7 +484,10 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .side.open { display: flex; }
   .show-phone { display: inline-flex; }
   .hide-phone, .brand-name, .invite .code { display: none; }
-  .felt { --w: min(76cqw, 128cqh); aspect-ratio: 16 / 9; --bet-share: 0.5; --dealer-share: 0.6; --dealer-nudge: 10; }
+  .felt { --w: min(80cqw, 130cqh); aspect-ratio: 16 / 9; --bet-share: 0.6; --dealer-share: 0.46; --dealer-nudge: 12; }
+  .name { max-width: 58px; }
+  .nameplate .badge { display: none; }
+  .nameplate { min-width: 0; }
   .pod { flex-direction: row; }
   .nameplate { margin-left: calc(var(--size, 36px) * -0.35); margin-top: 0; border-radius: 0 10px 10px 0; align-items: flex-start; text-align: left; padding: 3px 8px 3px 14px; min-width: 64px; font-size: 11px; }
   .avatar, .pod .nameplate { --size: 30px; }
