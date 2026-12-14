@@ -29,7 +29,7 @@ function available() {
 
 function describe(spot) {
   const lines = [
-    `Game: No-limit Texas Hold'em, play money. Blinds ${spot.bigBlind / 2}/${spot.bigBlind}.`,
+    `Game: ${{ pl: 'Pot-limit', fl: 'Fixed-limit' }[spot.structure] || 'No-limit'} Texas Hold'em, play money. Blinds ${spot.bigBlind / 2}/${spot.bigBlind}.`,
     `Street: ${spot.street}. Your hole cards: ${spot.hole.join(' ')}. Board: ${spot.board.join(' ') || '(none)'}.`,
     `Pot: ${spot.pot}. To call: ${spot.toCall}. Your stack: ${spot.stack}. Opponents still in the hand: ${spot.opponents}.`,
     `Position: ${spot.position}.`,
@@ -39,7 +39,11 @@ function describe(spot) {
         spot.legal.canCheck ? 'check' : null,
         spot.legal.toCall > 0 ? `call ${spot.legal.toCall}` : null,
         spot.legal.toCall > 0 ? 'fold' : null,
-        spot.legal.canRaise ? `raise to an amount between ${spot.legal.minRaiseTo} and ${spot.legal.maxRaiseTo} (total for this street)` : null,
+        spot.legal.canRaise
+          ? spot.legal.minRaiseTo === spot.legal.maxRaiseTo
+            ? `raise to exactly ${spot.legal.minRaiseTo} (total for this street)`
+            : `raise to an amount between ${spot.legal.minRaiseTo} and ${spot.legal.maxRaiseTo} (total for this street)`
+          : null,
       ]
         .filter(Boolean)
         .join('; ') + '.',

@@ -170,3 +170,23 @@ test('unknown tables, bad frames and flooding are refused', async () => {
   assert.equal((await s.call('ping')).ok, true, 'pings are never throttled');
   host.room.destroy();
 });
+
+test('buy-ins, sitting out, posting and showing cards work over the host protocol', async () => {
+  const host = new TableHost({ storage: memoryStore(), roomOptions: { botDelayMs: [100000, 100000], nextHandDelayMs: 100000 } });
+  const made = await host.create('PLMNBV', { structure: 'fl', bigBlind: 10, minBuyIn: 200, maxBuyIn: 800 }, 'Host');
+  const a = new FakeSocket(host);
+  await a.call('join', { token: made.token });
+  assert.equal(a.state.structure, 'fl');
+  assert.equal(a.state.room.settings.maxBuyIn, 800);
+  assert.equal((await a.call('seat:take', { payload: { seat: 0, buyIn: 5000 } })).ok, true);
+  assert.equal(a.state.seats[0].stack, 800, 'buy-in capped at the maximum');
+  assert.match((await a.call('chips:add', { payload: { amount: 10 } })).error, /maximum buy-in/);
+  assert.match((await a.call('seat:post')).error, /already in the game/);
+  assert.equal((await a.call('seat:out')).ok, true);
+  assert.equal(a.state.seats[0].sittingOut, true);
+  assert.equal((await a.call('seat:back')).ok, true);
+  assert.equal(a.state.seats[0].sittingOut, false);
+  assert.match((await a.call('cards:show')).error, /nothing to show/);
+  await a.close();
+  host.room.destroy();
+});

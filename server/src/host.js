@@ -6,8 +6,9 @@
 //   client -> server  { id, type, payload }           e.g. { id: 3, type: "action", payload: { type: "call" } }
 //   server -> client  { re: id, ok, error?, ... }     the answer to request `id`
 //   server -> client  { type: "state", state }        pushed whenever the table changes
-// Request types: join, seat:take, seat:leave, seat:back, bot:add, bot:remove, game:start,
-// game:pause, action, rebuy, chat, ping.
+// Request types: join, seat:take {seat, buyIn}, seat:leave, seat:out, seat:back, seat:post {on},
+// chips:add {amount}, rebuy {amount}, cards:show, bot:add, bot:remove, game:start, game:pause,
+// action {type, amount}, chat, ping.
 const { Room, cleanSettings } = require('./room');
 
 const SNAPSHOT_KEY = 'room';
@@ -113,25 +114,19 @@ class TableHost {
       const id = meta.playerId;
       if (!id) return reply({ ok: false, error: 'join the table first' });
       switch (msg.type) {
-        case 'seat:take': r.sit(id, Number.isInteger(p.seat) ? p.seat : undefined); break;
+        case 'seat:take': r.sit(id, Number.isInteger(p.seat) ? p.seat : undefined, p.buyIn); break;
         case 'seat:leave': r.standUp(id); break;
-        case 'seat:back': {
-          const s = r.table.seats[r.table.findSeat(id)];
-          if (s) {
-            s.sittingOut = false;
-            const m = r.members.get(id);
-            if (m) m.missed = 0;
-            r.changed();
-            r.schedule();
-          }
-          break;
-        }
+        case 'seat:out': r.sitOutSelf(id); break;
+        case 'seat:back': r.sitBack(id); break;
+        case 'seat:post': r.setPostBB(id, p.on !== false); break;
+        case 'chips:add': r.addChips(id, p.amount); break;
+        case 'cards:show': r.showCards(id); break;
         case 'bot:add': r.addBot(id, p.type); break;
         case 'bot:remove': r.removeBot(id, Number(p.seat)); break;
         case 'game:start': r.start(id); break;
         case 'game:pause': r.pause(id); break;
         case 'action': r.act(id, { type: p.type, amount: p.amount }); break;
-        case 'rebuy': r.rebuy(id); break;
+        case 'rebuy': r.rebuy(id, p.amount); break;
         case 'chat': r.say(id, p.text); break;
         default: return reply({ ok: false, error: 'unknown request' });
       }

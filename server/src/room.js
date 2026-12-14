@@ -3,7 +3,7 @@
 // Sockets live in host.js; this file calls `onChange` when state moves and `onSave`
 // when something worth keeping across a restart changed (members, seats, chips).
 const crypto = require('crypto');
-const { Table } = require('./table');
+const { Table, STRUCTURES } = require('./table');
 const equityBot = require('./bots/equity');
 const llmBot = require('./bots/llm');
 
@@ -14,14 +14,29 @@ const newToken = () => crypto.randomBytes(24).toString('base64url');
 // Only a hash of each player's rejoin token is kept in storage.
 const hashToken = (token) => crypto.createHash('sha256').update(String(token)).digest('hex');
 
-const DEFAULT_SETTINGS = { startingStack: 1000, smallBlind: 5, bigBlind: 10, actionSeconds: 30, maxSeats: 9 };
+// Buy-ins are measured in big blinds. Robert's Rules (The Buy-In 1) asks for at least ten
+// maximum bets in limit games, which is 20 big blinds; no-limit tables here allow 10.
+const DEFAULT_SETTINGS = { structure: 'nl', startingStack: 1000, minBuyIn: 400, maxBuyIn: 1000, smallBlind: 5, bigBlind: 10, actionSeconds: 30, maxSeats: 9 };
+const BUY_IN_FLOOR_BB = { nl: 10, pl: 10, fl: 20 };
+const DEFAULT_MIN_BUY_IN_BB = { nl: 40, pl: 40, fl: 20 };
+const MAX_CHIPS = 1_000_000;
 const BOT_NAMES = { equity: ['Odds Oracle', 'Calculator Cat', 'Monte', 'Equity Ed'], llm: ['gpt-oss', 'LLM Larry'] };
 
 function cleanSettings(input = {}) {
-  const n = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.floor(Number(v)))) : d);
+  const num = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+  const n = (v, lo, hi, d) => (num(v) ? Math.min(hi, Math.max(lo, Math.floor(Number(v)))) : d);
+  const structure = STRUCTURES.includes(input.structure) ? input.structure : DEFAULT_SETTINGS.structure;
   const bigBlind = n(input.bigBlind, 2, 1000, DEFAULT_SETTINGS.bigBlind);
+  const floor = BUY_IN_FLOOR_BB[structure] * bigBlind;
+  // Older tables only had a starting stack: it becomes the maximum buy-in if it's bigger.
+  const defaultMax = Math.max(100 * bigBlind, num(input.startingStack) ? Number(input.startingStack) : 0);
+  const maxBuyIn = n(input.maxBuyIn, floor, MAX_CHIPS, Math.min(MAX_CHIPS, defaultMax));
+  const minBuyIn = n(input.minBuyIn, floor, maxBuyIn, Math.min(maxBuyIn, DEFAULT_MIN_BUY_IN_BB[structure] * bigBlind));
   return {
-    startingStack: n(input.startingStack, bigBlind * 10, 1_000_000, Math.max(DEFAULT_SETTINGS.startingStack, bigBlind * 10)),
+    structure,
+    startingStack: n(input.startingStack, minBuyIn, maxBuyIn, maxBuyIn),
+    minBuyIn,
+    maxBuyIn,
     bigBlind,
     smallBlind: Math.max(1, Math.floor(bigBlind / 2)),
     actionSeconds: n(input.actionSeconds, 10, 120, DEFAULT_SETTINGS.actionSeconds),
@@ -38,7 +53,12 @@ class Room {
   constructor(code, settings, { onChange = () => {}, onSave = () => {}, botDelayMs = [700, 1500], nextHandDelayMs = 4000 } = {}) {
     this.code = code;
     this.settings = cleanSettings(settings);
-    this.table = new Table({ smallBlind: this.settings.smallBlind, bigBlind: this.settings.bigBlind, maxSeats: this.settings.maxSeats });
+    this.table = new Table({
+      smallBlind: this.settings.smallBlind,
+      bigBlind: this.settings.bigBlind,
+      maxSeats: this.settings.maxSeats,
+      structure: this.settings.structure,
+    });
     this.members = new Map(); // playerId -> member
     this.hostId = null;
     this.running = false;
@@ -101,7 +121,9 @@ class Room {
     const between = this.table.isHandOver();
     if (between || !this.savedSeats) {
       this.savedSeats = this.table.seats.map((s) =>
-        s && !s.leaving ? { id: s.id, name: s.name, stack: s.stack, isBot: !!s.isBot, botType: s.botType || null, sittingOut: !!s.sittingOut } : null,
+        s && !s.leaving
+          ? { id: s.id, name: s.name, stack: s.stack, isBot: !!s.isBot, botType: s.botType || null, sittingOut: !!s.sittingOut, waitBB: !!s.waitBB }
+          : null,
       );
     }
     return {
@@ -112,6 +134,9 @@ class Room {
       running: this.running,
       chat: this.chat.slice(-20),
       button: this.table.button,
+      sbPos: this.table.sbPos,
+      bbPos: this.table.bbPos,
+      handCount: this.table.handCount,
       members: [...this.members.values()].map((m) => ({ id: m.id, name: m.name, tokenHash: m.tokenHash || null, isBot: m.isBot, botType: m.botType || null, bank: m.bank })),
       seats: this.savedSeats,
     };
@@ -127,25 +152,37 @@ class Room {
     }
     (snap.seats || []).forEach((s, i) => {
       if (s && r.members.has(s.id) && i < r.table.seats.length) {
-        r.table.sit(i, { id: s.id, name: s.name, stack: s.stack, isBot: s.isBot, botType: s.botType || undefined });
+        r.table.sit(i, { id: s.id, name: s.name, stack: s.stack, isBot: s.isBot, botType: s.botType || undefined, waitBB: !!s.waitBB });
         r.table.seats[i].sittingOut = !!s.sittingOut;
       }
     });
     if (Number.isInteger(snap.button)) r.table.button = snap.button;
+    if (Number.isInteger(snap.sbPos)) r.table.sbPos = snap.sbPos;
+    if (Number.isInteger(snap.bbPos)) r.table.bbPos = snap.bbPos;
+    if (Number.isInteger(snap.handCount)) r.table.handCount = snap.handCount;
     r.savedSeats = snap.seats || null;
     return r;
   }
 
   isHost(playerId) { return playerId === this.hostId; }
 
-  sit(playerId, seat) {
+  // A buy-in between the table's minimum and maximum (play money, so it's free).
+  clampBuyIn(amount) {
+    const { minBuyIn, maxBuyIn, startingStack } = this.settings;
+    const n = Number.isFinite(Number(amount)) && amount !== null && amount !== '' ? Math.floor(Number(amount)) : startingStack;
+    return Math.min(maxBuyIn, Math.max(minBuyIn, n));
+  }
+
+  sit(playerId, seat, buyIn) {
     this.touch();
     const m = this.members.get(playerId);
     if (!m) throw new Error('not in room');
     if (this.table.findSeat(playerId) !== -1) throw new Error('already seated');
     const idx = Number.isInteger(seat) ? seat : this.table.firstEmptySeat();
     if (idx < 0) throw new Error('table is full');
-    const stack = m.bank != null && m.bank > 0 ? m.bank : this.settings.startingStack;
+    // Coming back to the same table, you bring back the chips you left with, so nobody can
+    // win big, leave and return with a small stack. Below the minimum you buy in again.
+    const stack = m.bank != null && m.bank >= this.settings.minBuyIn ? m.bank : m.isBot ? this.settings.startingStack : this.clampBuyIn(buyIn);
     this.table.sit(idx, { id: m.id, name: m.name, stack, isBot: m.isBot, botType: m.botType });
     m.bank = null;
     m.missed = 0;
@@ -188,16 +225,59 @@ class Room {
     this.changed();
   }
 
-  rebuy(playerId) {
+  // Table stakes: chips can only be added between hands (Robert's Rules, The Buy-In 2),
+  // up to the table's maximum buy-in. A busted player buys in again at least the minimum.
+  addChips(playerId, amount) {
     const seat = this.table.findSeat(playerId);
     if (seat === -1) throw new Error('not seated');
     const s = this.table.seats[seat];
     const inHand = this.table.hand && !this.table.isHandOver() && this.table.hand.players.has(seat);
-    if (inHand || s.stack > 0) throw new Error('you can rebuy once you are out of chips');
-    s.stack = this.settings.startingStack;
+    if (inHand) throw new Error('you can add chips between hands');
+    const { maxBuyIn } = this.settings;
+    if (s.stack >= maxBuyIn) throw new Error(`you already have the maximum buy-in (${maxBuyIn})`);
+    if (s.stack === 0) {
+      s.stack = this.clampBuyIn(amount);
+    } else {
+      const want = Number.isFinite(Number(amount)) && amount !== null && amount !== '' ? Math.floor(Number(amount)) : maxBuyIn - s.stack;
+      if (want <= 0) throw new Error('add a positive number of chips');
+      s.stack = Math.min(maxBuyIn, s.stack + want);
+    }
     this.onSave(this);
     this.changed();
     this.schedule();
+  }
+
+  rebuy(playerId, amount) {
+    const seat = this.table.findSeat(playerId);
+    if (seat === -1) throw new Error('not seated');
+    if (this.table.seats[seat].stack > 0) throw new Error('you can rebuy once you are out of chips');
+    this.addChips(playerId, amount);
+  }
+
+  sitOutSelf(playerId) {
+    this.table.sitOut(playerId);
+    this.onSave(this);
+    this.changed();
+  }
+
+  sitBack(playerId) {
+    this.table.sitIn(playerId);
+    const m = this.members.get(playerId);
+    if (m) m.missed = 0;
+    this.onSave(this);
+    this.changed();
+    this.schedule();
+  }
+
+  setPostBB(playerId, on) {
+    this.table.setPostBB(playerId, on);
+    this.changed();
+    this.schedule();
+  }
+
+  showCards(playerId) {
+    this.table.showCards(playerId);
+    this.changed();
   }
 
   start(byId) {
@@ -304,7 +384,7 @@ class Room {
     if (m) {
       m.missed += 1;
       // Two timeouts in a row: sit them out so the table doesn't crawl.
-      if (m.missed >= 2) s.sittingOut = true;
+      if (m.missed >= 2) t.sitOut(s.id);
     }
     this.afterAction();
   }
@@ -326,6 +406,7 @@ class Room {
       stack: t.seats[seat].stack,
       legal,
       bigBlind: t.bigBlind,
+      structure: t.structure,
       street: h.street,
       position: seat === t.button ? 'button' : seat === h.sbSeat ? 'small blind' : seat === h.bbSeat ? 'big blind' : 'not in the blinds',
       history: h.log.filter((e) => e.seat !== undefined).map((e) => `${name(e.seat)} ${e.action}${e.amount ? ' ' + e.amount : ''}`).join(', '),
