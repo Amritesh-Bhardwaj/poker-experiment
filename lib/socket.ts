@@ -124,7 +124,7 @@ export async function call(type: string, payload: Record<string, unknown> = {}):
   return sendRaw(c, type, payload);
 }
 
-export async function createTable(name: string, settings: Record<string, number>): Promise<Ack> {
+export async function createTable(name: string, settings: Record<string, number | string>): Promise<Ack> {
   try {
     const res = await fetch(`${SERVER_URL}/api/tables`, {
       method: "POST",
