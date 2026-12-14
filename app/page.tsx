@@ -57,24 +57,123 @@ export default function Lobby() {
     router.push(`/t/${c}`);
   }
 
+  const sb = Math.max(1, Math.floor(bigBlind / 2));
+  const summary = `${STRUCTURE_LABELS[structure]} ${sb}/${bigBlind} · ${maxSeats} seats · buy-in ${buyIn.min.toLocaleString("en-US")}–${buyIn.max.toLocaleString("en-US")}`;
+
   return (
-    <main className="lobby">
+    <main className="lobby home">
+      <div className="home-glow" aria-hidden="true" />
+      <header className="home-top">
+        <span className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            ♠
+          </span>
+          <span className="brand-name">Pocket Table</span>
+        </span>
+        <span className="play-money">Play money only</span>
+      </header>
+
       <section className="hero">
-        <div>
+        <div className="hero-copy">
           <h1>
             Pocket <span className="gold">Table</span>
           </h1>
-          <p>Play-money Texas Hold&apos;em with friends and AI players. Make a table, share the link, and you&apos;re dealing in seconds.</p>
-          <ul className="perks">
-            <li>No sign-up</li>
-            <li>Up to 9 seats</li>
-            <li>No-Limit, Pot-Limit and Fixed-Limit</li>
-            <li>AI opponents</li>
-          </ul>
+          <p>Texas Hold&apos;em with friends and AI players. Make a table, share the link, and you&apos;re dealing in seconds.</p>
+
+          <section className="panel play-card" aria-labelledby="start-title">
+            <h2 id="start-title">Start a table</h2>
+            <div className="who">
+              <Avatar name={name || "You"} isBot={false} timeLeft={null} />
+              <label>
+                Your name
+                <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+              </label>
+            </div>
+            <div className="modes" role="radiogroup" aria-label="Betting structure">
+              {(Object.keys(STRUCTURE_LABELS) as Structure[]).map((s) => (
+                <button key={s} role="radio" aria-checked={structure === s} className={`mode${structure === s ? " active" : ""}`} onClick={() => pick(s, bigBlind)}>
+                  <span className="mode-suit" aria-hidden="true">
+                    {MODE_SUIT[s]}
+                  </span>
+                  <span className="mode-name">{STRUCTURE_LABELS[s]}</span>
+                  <span className="mode-help">{MODE_SHORT[s]}</span>
+                </button>
+              ))}
+            </div>
+            <details className="settings">
+              <summary>
+                <span>Table settings</span>
+                <span className="settings-sum">{summary}</span>
+              </summary>
+              <div className="settings-body">
+                <p className="muted small">{STRUCTURE_HELP[structure]}</p>
+                <div className="row">
+                  <label>
+                    Big blind
+                    <input type="number" min={2} value={bigBlind} onChange={(e) => pick(structure, Math.max(2, Math.floor(Number(e.target.value) || 2)))} />
+                  </label>
+                  <label>
+                    Seats
+                    <select value={maxSeats} onChange={(e) => setMaxSeats(Number(e.target.value))}>
+                      {[2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="row">
+                  <label>
+                    Minimum buy-in
+                    <input type="number" min={buyIn.floor} value={buyIn.min} onChange={(e) => setBuyIn({ ...buyIn, min: Number(e.target.value) })} />
+                  </label>
+                  <label>
+                    Maximum buy-in
+                    <input type="number" min={buyIn.min} value={buyIn.max} onChange={(e) => setBuyIn({ ...buyIn, max: Number(e.target.value) })} />
+                  </label>
+                </div>
+                <p className="muted small">
+                  {stakesLabel(structure, sb, bigBlind)}. Players buy in for {buyIn.min} to {buyIn.max} play chips; the smallest allowed minimum is{" "}
+                  {buyIn.floor}.
+                </p>
+              </div>
+            </details>
+            <button className="primary big" disabled={busy} onClick={create}>
+              {busy ? "Creating…" : "Create table"}
+            </button>
+          </section>
+
+          <section className="panel join-card" aria-labelledby="join-title">
+            <h2 id="join-title">Join a friend</h2>
+            <form
+              className="row"
+              onSubmit={(e) => {
+                e.preventDefault();
+                join();
+              }}
+            >
+              <input value={code} maxLength={8} onChange={(e) => setCode(e.target.value)} placeholder="Table code, e.g. K7Q2MX" aria-label="Table code" />
+              <button type="submit">Join</button>
+            </form>
+            <p className="muted small">Got a link? Just open it.</p>
+          </section>
+
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
         </div>
+
         <div className="hero-art" aria-hidden="true">
           <div className="felt">
             <div className="felt-line" />
+          </div>
+          <div className="hero-pot">
+            <span className="chip c1" />
+            <span className="chip c2" />
+            <span className="chip c3" />
           </div>
           <div className="hero-cards">
             {["As", "Kd", "Qh", "Jc", "Ts"].map((c) => (
@@ -83,78 +182,31 @@ export default function Lobby() {
           </div>
           <div className="hero-chips">
             <Avatar name="Ana" isBot={false} timeLeft={null} />
-            <Avatar name="Odds Oracle" isBot timeLeft={null} />
+            <Avatar name="Odds Oracle" isBot timeLeft={0.6} />
             <Avatar name="Sam Ortiz" isBot={false} timeLeft={null} />
           </div>
         </div>
       </section>
 
-      <div className="lobby-grid">
-        <section className="panel">
-          <h2>Start a table</h2>
-          <label>
-            Your name
-            <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
-          </label>
-          <div className="segmented" role="radiogroup" aria-label="Betting structure">
-            {(Object.keys(STRUCTURE_LABELS) as Structure[]).map((s) => (
-              <button key={s} role="radio" aria-checked={structure === s} className={structure === s ? "active" : ""} onClick={() => pick(s, bigBlind)}>
-                {STRUCTURE_LABELS[s]}
-              </button>
-            ))}
-          </div>
-          <p className="muted small">{STRUCTURE_HELP[structure]}</p>
-          <div className="row">
-            <label>
-              Big blind
-              <input type="number" min={2} value={bigBlind} onChange={(e) => pick(structure, Math.max(2, Math.floor(Number(e.target.value) || 2)))} />
-            </label>
-            <label>
-              Seats
-              <select value={maxSeats} onChange={(e) => setMaxSeats(Number(e.target.value))}>
-                {[2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="row">
-            <label>
-              Minimum buy-in
-              <input type="number" min={buyIn.floor} value={buyIn.min} onChange={(e) => setBuyIn({ ...buyIn, min: Number(e.target.value) })} />
-            </label>
-            <label>
-              Maximum buy-in
-              <input type="number" min={buyIn.min} value={buyIn.max} onChange={(e) => setBuyIn({ ...buyIn, max: Number(e.target.value) })} />
-            </label>
-          </div>
-          <p className="muted small">
-            {stakesLabel(structure, Math.max(1, Math.floor(bigBlind / 2)), bigBlind)}. Players buy in for {buyIn.min} to {buyIn.max} play chips; the
-            smallest allowed minimum is {buyIn.floor}.
-          </p>
-          <button className="primary big" disabled={busy} onClick={create}>
-            {busy ? "Creating…" : "Create table"}
-          </button>
-        </section>
-
-        <section className="panel">
-          <h2>Join a friend</h2>
-          <p className="muted small">Got a link? Just open it. Got a code? Type it here.</p>
-          <div className="row">
-            <input value={code} maxLength={8} onChange={(e) => setCode(e.target.value)} placeholder="Code, e.g. K7Q2MX" aria-label="Table code" />
-            <button onClick={join}>Join</button>
-          </div>
-        </section>
-      </div>
-
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
+      <ul className="perks">
+        <li>
+          <span aria-hidden="true">⚡</span> No sign-up
+        </li>
+        <li>
+          <span aria-hidden="true">♣</span> Up to 9 seats
+        </li>
+        <li>
+          <span aria-hidden="true">♦</span> No-Limit, Pot-Limit and Fixed-Limit
+        </li>
+        <li>
+          <span aria-hidden="true">🤖</span> AI opponents
+        </li>
+      </ul>
       <p className="muted small fineprint">All chips are play money. Nothing here can be bought, sold or cashed out.</p>
     </main>
   );
 }
+
+const MODE_SUIT: Record<Structure, string> = { nl: "♠", pl: "♥", fl: "♦" };
+const MODE_SHORT: Record<Structure, string> = { nl: "Any bet size", pl: "Up to the pot", fl: "Fixed bets" };
+

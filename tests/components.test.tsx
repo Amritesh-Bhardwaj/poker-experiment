@@ -232,6 +232,15 @@ describe("HostControls", () => {
   };
   const props = { seatedCount: 2, seats: [null, bot], llmAvailable: false, send: noop };
 
+  it("keeps only the main setup buttons in the open and the rest in the More menu", () => {
+    const out = html(<HostControls {...props} running={false} />);
+    const menu = out.indexOf("<details");
+    expect(out.indexOf(">Start dealing<")).toBeLessThan(menu);
+    expect(out.indexOf(">Add AI player<")).toBeLessThan(menu);
+    expect(out.indexOf("Add gpt-oss")).toBeGreaterThan(menu);
+    expect(out).toContain(">More<");
+  });
+
   it("puts setup buttons in the open before dealing starts", () => {
     const out = html(<HostControls {...props} running={false} />);
     expect(out).toContain(">Start dealing<");

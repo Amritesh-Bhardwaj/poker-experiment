@@ -11,20 +11,18 @@ type Props = {
   send: (event: string, payload?: Record<string, unknown>) => void;
 };
 
-// What the host can do. Before dealing starts the setup buttons are out in the open; once the
-// game is running they fold into a menu so the table stays clear.
+// What the host can do. Before dealing starts, Start dealing and Add AI player are out in the
+// open and the rest sits in a menu; once the game is running everything folds into the menu.
 export default function HostControls({ running, seatedCount, seats, llmAvailable, llmStats, send }: Props) {
   const bots = seats.filter((s): s is NonNullable<SeatView> => !!s && s.isBot);
-  const addButtons = (
-    <>
-      <button onClick={() => send("bot:add", { type: "equity" })}>Add AI player</button>
-      <button
-        onClick={() => send("bot:add", { type: "llm" })}
-        title={llmAvailable ? "Uses the server's LLM key" : "No LLM key on the server: this seat will play as the equity bot"}
-      >
-        Add gpt-oss{llmAvailable ? "" : " (no key yet)"}
-      </button>
-    </>
+  const addAi = <button onClick={() => send("bot:add", { type: "equity" })}>Add AI player</button>;
+  const addLlm = (
+    <button
+      onClick={() => send("bot:add", { type: "llm" })}
+      title={llmAvailable ? "Uses the server's LLM key" : "No LLM key on the server: this seat will play as the equity bot"}
+    >
+      Add gpt-oss{llmAvailable ? "" : " (no key yet)"}
+    </button>
   );
   return (
     <div className="host" data-testid="host-controls">
@@ -35,13 +33,16 @@ export default function HostControls({ running, seatedCount, seats, llmAvailable
           <button className="primary" disabled={seatedCount < 2} onClick={() => send("game:start")}>
             Start dealing
           </button>
-          {addButtons}
+          {addAi}
         </>
       )}
       <details className="menu">
-        <summary>{running ? "Players" : "Remove players"}</summary>
+        <summary>{running ? "Players" : "More"}</summary>
         <div className="menu-body">
-          {running && <div className="menu-row">{addButtons}</div>}
+          <div className="menu-row">
+            {running && addAi}
+            {addLlm}
+          </div>
           {bots.length === 0 && <span className="muted small">No AI players at the table.</span>}
           {bots.map((b) => (
             <div key={b.seat} className="menu-row">

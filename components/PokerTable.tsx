@@ -17,7 +17,7 @@ import {
 } from "@/lib/poker-ui";
 import { play, setSoundOn, soundOn } from "@/lib/sound";
 import Card from "./Card";
-import Seat from "./Seat";
+import Seat, { Avatar } from "./Seat";
 import HostControls from "./HostControls";
 import HandGuide from "./HandGuide";
 import ActionBar from "./ActionBar";
@@ -97,36 +97,71 @@ export default function PokerTable({ code }: { code: string }) {
 
   if (needName && !state?.you) {
     return (
-      <main className="lobby narrow">
-        <h1>Join table {code}</h1>
-        <label>
-          Your name
-          <input autoFocus value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <button
-          className="primary"
-          onClick={() => {
-            setNeedName(false);
-            join(name || "Player");
-          }}
-        >
-          Join
-        </button>
-        {error && <p className="error">{error}</p>}
+      <main className="lobby narrow gate">
+        <div className="home-glow" aria-hidden="true" />
+        <section className="panel gate-card">
+          <span className="gate-felt" aria-hidden="true">
+            <Avatar name={name || "You"} isBot={false} timeLeft={null} />
+          </span>
+          <h1>Join table {code}</h1>
+          <p className="muted">Pick a name the other players will see.</p>
+          <form
+            className="gate-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setNeedName(false);
+              join(name || "Player");
+            }}
+          >
+            <label>
+              Your name
+              <input autoFocus value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+            </label>
+            <button type="submit" className="primary big">
+              Join
+            </button>
+          </form>
+          {error && <p className="error">{error}</p>}
+          <Link href="/" className="muted small">
+            Back to the lobby
+          </Link>
+        </section>
       </main>
     );
   }
 
   if (!state) {
     return (
-      <main className="lobby narrow">
-        <h1>Table {code}</h1>
-        <p className="muted">{connected ? "Joining…" : "Connecting to the game server…"}</p>
-        {error && (
-          <p className="error">
-            {error} <Link href="/">Back to the lobby</Link>
-          </p>
-        )}
+      <main className="lobby narrow gate">
+        <div className="home-glow" aria-hidden="true" />
+        <section className="panel gate-card" aria-busy={!error}>
+          {error ? (
+            <span className="gate-icon" aria-hidden="true">
+              ♠
+            </span>
+          ) : (
+            <span className="loader" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
+          <h1>Table {code}</h1>
+          {error ? (
+            <>
+              <p className="error" role="alert">
+                {error}
+              </p>
+              <Link href="/" className="button primary big">
+                Back to the lobby
+              </Link>
+            </>
+          ) : (
+            <p className="muted" role="status">
+              {connected ? "Joining…" : "Connecting to the game server…"}
+            </p>
+          )}
+        </section>
       </main>
     );
   }
@@ -238,23 +273,25 @@ export default function PokerTable({ code }: { code: string }) {
           Buy-in {settings.minBuyIn}–{settings.maxBuyIn}
         </span>
         <span className="spacer" />
+        <span className={`dot${connected ? " on" : ""}`} role="img" aria-label={connected ? "Connected" : "Reconnecting"} title={connected ? "Connected" : "Reconnecting"} />
         <button
           className="icon-btn invite"
+          aria-label={copied ? "Link copied" : `Invite friends, table code ${room.code}`}
           onClick={async () => {
             await navigator.clipboard.writeText(window.location.href);
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
         >
-          {copied ? "Link copied" : <>Invite <span className="code">{room.code}</span></>}
+          <Icon name={copied ? "check" : "share"} />
+          <span className="btn-text">{copied ? "Copied" : <>Invite <span className="code">{room.code}</span></>}</span>
         </button>
         <button className="icon-btn" aria-pressed={sound} onClick={toggleSound} aria-label={sound ? "Sound on" : "Sound off"} title={sound ? "Sound on" : "Sound off"}>
-          {sound ? "🔊" : "🔇"}
+          <Icon name={sound ? "sound" : "mute"} />
         </button>
-        <button className="icon-btn show-phone" aria-expanded={panelOpen} onClick={() => setPanelOpen(!panelOpen)}>
-          {panelOpen ? "Close" : "Log & chat"}
+        <button className="icon-btn show-phone" aria-expanded={panelOpen} aria-label={panelOpen ? "Close log and chat" : "Log and chat"} onClick={() => setPanelOpen(!panelOpen)}>
+          <Icon name={panelOpen ? "close" : "chat"} />
         </button>
-        <span className={`dot${connected ? " on" : ""}`} role="img" aria-label={connected ? "Connected" : "Reconnecting"} />
       </header>
 
       <div className="stage">
@@ -317,7 +354,7 @@ export default function PokerTable({ code }: { code: string }) {
                         <span className="sit-ring" aria-hidden="true">
                           +
                         </span>
-                        Sit here
+                        <span className="sit-label">Sit</span>
                       </button>
                     ) : (
                       <span className="open-seat" aria-hidden="true" />
@@ -505,5 +542,22 @@ function ChipStack({ amount, bigBlind }: { amount: number; bigBlind: number }) {
         <span key={k} className={`chip c${k % 3}`} style={{ bottom: `${k * 3}px` }} />
       ))}
     </span>
+  );
+}
+
+// Small line icons for the top bar, drawn here so no icon set is needed.
+function Icon({ name }: { name: "share" | "check" | "sound" | "mute" | "chat" | "close" }) {
+  const paths: Record<typeof name, string> = {
+    share: "M16 6l-4-4-4 4M12 2v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7",
+    check: "M5 12l5 5 9-10",
+    sound: "M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12",
+    mute: "M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6",
+    chat: "M4 5h16v11H9l-5 4V5zM8 9h8M8 12h5",
+    close: "M6 6l12 12M18 6L6 18",
+  };
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={paths[name]} />
+    </svg>
   );
 }
