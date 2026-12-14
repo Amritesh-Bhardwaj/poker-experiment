@@ -1,0 +1,23 @@
+// Cloudflare config for the game server, for builds that run from the repo root
+// (Cloudflare's Git build with no root directory set). server/wrangler.jsonc is the same
+// config for builds or `npx wrangler deploy` run inside server/. Keep the two in step.
+// The name must match the Worker in the Cloudflare dashboard.
+{
+  "$schema": "server/node_modules/wrangler/config-schema.json",
+  "name": "poker-experiment",
+  "main": "server/src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "TABLES", "class_name": "PokerTable" }]
+  },
+  // SQLite-backed Durable Objects are the kind the Workers Free plan allows.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerTable"] }],
+  "vars": {
+    // Comma-separated web origins allowed to connect, e.g. https://your-app.vercel.app
+    "CLIENT_ORIGIN": "*",
+    "LLM_MODEL": "openai/gpt-oss-20b"
+  },
+  // LLM_API_KEY is a secret: `npx wrangler secret put LLM_API_KEY`
+  "observability": { "enabled": true }
+}
