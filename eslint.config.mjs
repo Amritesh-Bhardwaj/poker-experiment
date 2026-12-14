@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The game server is a separate CommonJS Node app with its own tests.
+    "server/**",
   ]),
 ]);
 

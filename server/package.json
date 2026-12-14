@@ -1,0 +1,21 @@
+{
+  "name": "poker-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Play-money Texas Hold'em game server on Cloudflare Workers + Durable Objects, with AI seats",
+  "main": "src/worker.mjs",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "pokersolver": "^2.1.4",
+    "wrangler": "^4.173.1"
+  }
+}
