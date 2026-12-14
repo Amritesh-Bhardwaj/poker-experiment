@@ -391,6 +391,9 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
 @keyframes chip-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
 
 /* ---------- Table extras ---------- */
+/* Your own cards stand above your seat, so your bet and the dealer button sit further in. */
+.bet.bet-me { --bet-share: 0.42; }
+.dealer.on-me { --dealer-share: 0.5; --dealer-nudge: 14; }
 .icon { display: block; flex: none; }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .topbar .dot { margin-left: 2px; }

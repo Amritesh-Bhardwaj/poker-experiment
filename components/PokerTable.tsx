@@ -338,7 +338,7 @@ export default function PokerTable({ code }: { code: string }) {
             </div>
 
             {state.button >= 0 && state.seats[state.button] && positions[state.button] && (
-              <span className="dealer" title="Dealer button" style={dealerStyle(positions[state.button])}>
+              <span className={`dealer${state.button === mySeat ? " on-me" : ""}`} title="Dealer button" style={dealerStyle(positions[state.button])}>
                 D
               </span>
             )}
@@ -387,7 +387,7 @@ export default function PokerTable({ code }: { code: string }) {
                   </div>
                   {s.streetBet > 0 && handLive && (
                     <div
-                      className="bet"
+                      className={`bet${i === mySeat ? " bet-me" : ""}`}
                       key={`bet-${hand?.id}-${hand?.board.length}`}
                       style={{ "--sx": pos.left, "--sy": pos.top } as CSSProperties}
                     >
