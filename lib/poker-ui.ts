@@ -136,3 +136,104 @@ export function lobbyDefaults(structure: Structure, bigBlind: number) {
     max: DEFAULT_MAX_BB * bigBlind,
   };
 }
+
+// Avatars are drawn from the player's name: up to two initials on a colour picked from the name,
+// so the same player keeps the same look on every screen and no image files are needed.
+export function initials(name: string): string {
+  const words = (name || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return "?";
+  const letters = words.length === 1 ? [...words[0]].slice(0, 2) : [[...words[0]][0], [...words[words.length - 1]][0]];
+  return letters.join("").toUpperCase();
+}
+
+export function avatarHue(name: string): number {
+  let h = 0;
+  for (const ch of name || "") h = (h * 31 + ch.codePointAt(0)!) >>> 0;
+  return h % 360;
+}
+
+// The pot as the server counts it includes the bets still sitting in front of players this round.
+// The chips in the middle of the table are only what has already been gathered in.
+export function potBreakdown(hand: Pick<HandView, "pot"> | null, seats: { streetBet: number }[]): { total: number; gathered: number } {
+  if (!hand) return { total: 0, gathered: 0 };
+  const out = seats.reduce((s, x) => s + (x?.streetBet || 0), 0);
+  return { total: hand.pot, gathered: Math.max(0, hand.pot - out) };
+}
+
+// A point part of the way from a seat towards the middle of the table, for bets and the dealer button.
+export function towardCentre(pos: { left: number; top: number }, share: number, nudge = 0): { left: number; top: number } {
+  const left = 50 + (pos.left - 50) * share;
+  const top = 50 + (pos.top - 50) * share;
+  // Nudge sideways (along the rail) so the dealer button doesn't sit on top of the bet.
+  const dx = pos.top - 50;
+  const dy = -(pos.left - 50);
+  const len = Math.hypot(dx, dy) || 1;
+  return { left: Math.round((left + (dx / len) * nudge) * 10) / 10, top: Math.round((top + (dy / len) * nudge) * 10) / 10 };
+}
+
+// How many chips to draw in a bet's stack: more for bigger bets, measured in big blinds.
+export function chipCount(amount: number, bigBlind: number): number {
+  if (amount <= 0) return 0;
+  const bbs = amount / Math.max(1, bigBlind);
+  return Math.min(5, Math.max(1, Math.ceil(Math.log2(bbs + 1))));
+}
+
+export type SoundCue = "deal" | "flip" | "chips" | "check" | "fold" | "turn" | "win";
+
+type CueSeat = { streetBet: number; folded: boolean } | null;
+type CueHand = { id: number; board: string[]; toAct: number; street: string; log: { action: string }[] } | null;
+
+// Which sounds to play when the table moves from one state to the next.
+export function soundCues(prev: { hand: CueHand; seats: CueSeat[] } | null, next: { hand: CueHand; seats: CueSeat[] }, mySeat: number): SoundCue[] {
+  const cues: SoundCue[] = [];
+  const a = prev?.hand ?? null;
+  const b = next.hand;
+  if (!b) return cues;
+  if (!a || a.id !== b.id) {
+    cues.push("deal");
+  } else {
+    if (b.board.length > a.board.length) cues.push("flip");
+    const newLog = b.log.slice(a.log.length).map((e) => e.action);
+    if (newLog.some((x) => /^(call|bet|raise|.*blind)/.test(x))) cues.push("chips");
+    else if (newLog.some((x) => x.startsWith("check"))) cues.push("check");
+    if (newLog.some((x) => /fold/.test(x))) cues.push("fold");
+    if (a.street !== "done" && b.street === "done") cues.push("win");
+  }
+  if (b.street !== "done" && b.toAct === mySeat && mySeat >= 0 && (!a || a.toAct !== mySeat || a.id !== b.id)) cues.push("turn");
+  return cues;
+}
+
+const ACTION_WORDS: [RegExp, string][] = [
+  [/^fold/, "Fold"],
+  [/^check/, "Check"],
+  [/^call/, "Call"],
+  [/^bet/, "Bet"],
+  [/^raise/, "Raise"],
+];
+
+// What each player last did in the current betting round, for the label on their seat.
+// `from` is where this round starts in the hand log. Blinds are left out: the seat already
+// shows SB and BB.
+export function lastActions(log: LogEntry[], from: number): Record<number, string> {
+  const out: Record<number, string> = {};
+  for (const e of log.slice(Math.max(0, from))) {
+    if (e.seat === undefined || e.seat < 0) continue;
+    const hit = ACTION_WORDS.find(([re]) => re.test(e.action));
+    if (!hit) continue;
+    out[e.seat] = /all-in/.test(e.action) ? "All-in" : hit[1];
+  }
+  return out;
+}
+
+// The nine kinds of poker hand, weakest first, with a short example of each.
+export const HAND_RANKS: { name: string; example: string }[] = [
+  { name: "High Card", example: "Nothing paired, e.g. A K 9 6 3" },
+  { name: "Pair", example: "Two of a rank, e.g. 8 8" },
+  { name: "Two Pair", example: "Two different pairs, e.g. J J 4 4" },
+  { name: "Three of a Kind", example: "Three of a rank, e.g. 7 7 7" },
+  { name: "Straight", example: "Five in a row, e.g. 5 6 7 8 9" },
+  { name: "Flush", example: "Five of one suit" },
+  { name: "Full House", example: "Three of a kind and a pair" },
+  { name: "Four of a Kind", example: "Four of a rank, e.g. Q Q Q Q" },
+  { name: "Straight Flush", example: "Five in a row, all one suit" },
+];

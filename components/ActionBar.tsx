@@ -27,24 +27,24 @@ export default function ActionBar({ legal, hand, onAct }: Props) {
     <div className="actions" role="group" aria-label="Your action">
       <div className="action-buttons">
         {legal.canFold && (
-          <button className="danger" onClick={() => onAct("fold")}>
+          <button className="danger act-fold" onClick={() => onAct("fold")}>
             Fold
           </button>
         )}
         {legal.canCheck ? (
-          <button onClick={() => onAct("check")}>Check</button>
+          <button className="act-call" onClick={() => onAct("check")}>Check</button>
         ) : (
-          <button onClick={() => onAct("call")}>
+          <button className="act-call" onClick={() => onAct("call")}>
             {legal.allInTo <= hand.currentBet ? `Call all-in ${legal.toCall}` : `Call ${legal.toCall}`}
           </button>
         )}
         {legal.canRaise && fixedSize && (
-          <button className="primary" onClick={() => onAct("raise", min)}>
+          <button className="primary act-raise" onClick={() => onAct("raise", min)}>
             {raiseButtonLabel(legal, min)}
           </button>
         )}
         {legal.canRaise && !fixedSize && (
-          <button className="primary" onClick={() => onAct("raise", raiseTo)}>
+          <button className="primary act-raise" onClick={() => onAct("raise", raiseTo)}>
             {raiseButtonLabel(legal, raiseTo)}
           </button>
         )}

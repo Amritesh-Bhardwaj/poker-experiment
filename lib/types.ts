@@ -83,6 +83,8 @@ export type TableState = {
   mySeat: number;
   legal: Legal | null;
   hand: HandView | null;
+  // Your own best hand right now (only ever yours), for the hand-strength guide.
+  myHand?: MyHand | null;
   room: {
     code: string;
     hostId: string;
@@ -96,4 +98,12 @@ export type TableState = {
     chat: { name: string; text: string; at: number }[];
   };
   you: { id: string; name: string; isHost: boolean } | null;
+};
+
+export type MyHand = {
+  category: number; // 0 High Card .. 8 Straight Flush
+  name: string;
+  detail: string;
+  best: string[];
+  made: string[];
 };

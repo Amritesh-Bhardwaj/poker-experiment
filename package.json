@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:server": "cd server && npm test",
-    "test:all": "npm test && npm run test:server"
+    "test:all": "npm test && npm run test:server",
+    "review:ui": "node review/ui-review.mjs"
   },
   "dependencies": {
     "next": "16.2.4",
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^3.2.7"

@@ -3,6 +3,13 @@ import { createRequire } from "node:module";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  avatarHue,
+  chipCount,
+  initials,
+  lastActions,
+  potBreakdown,
+  soundCues,
+  towardCentre,
   bettingNote,
   buyInChoice,
   cardName,
@@ -179,5 +186,77 @@ describe("buy-ins match the server", () => {
     }
     // Below the minimum you buy in again.
     expect(buyInChoice(settings, 50).fixed).toBe(false);
+  });
+});
+
+describe("table look", () => {
+  it("makes avatar initials from one or more names", () => {
+    expect(initials("Ana Lima")).toBe("AL");
+    expect(initials("ReviewBot")).toBe("RE");
+    expect(initials("  mary  ann  smith ")).toBe("MS");
+    expect(initials("")).toBe("?");
+  });
+
+  it("gives each name its own steady avatar colour", () => {
+    expect(avatarHue("Ana")).toBe(avatarHue("Ana"));
+    expect(avatarHue("Ana")).not.toBe(avatarHue("Bo"));
+    expect(avatarHue("Ana")).toBeGreaterThanOrEqual(0);
+    expect(avatarHue("Ana")).toBeLessThan(360);
+  });
+
+  it("splits the pot into chips gathered in the middle and bets still in front of players", () => {
+    expect(potBreakdown({ pot: 30 }, [{ streetBet: 10 }, { streetBet: 10 }, { streetBet: 10 }])).toEqual({ total: 30, gathered: 0 });
+    expect(potBreakdown({ pot: 130 }, [{ streetBet: 50 }, { streetBet: 0 }])).toEqual({ total: 130, gathered: 80 });
+    expect(potBreakdown(null, [])).toEqual({ total: 0, gathered: 0 });
+  });
+
+  it("places bets and the dealer button between a seat and the middle", () => {
+    const bottom = { left: 50, top: 92 };
+    expect(towardCentre(bottom, 0.5)).toEqual({ left: 50, top: 71 });
+    const button = towardCentre(bottom, 0.5, 6);
+    expect(button.top).toBe(71);
+    expect(button.left).not.toBe(50);
+  });
+
+  it("draws taller chip stacks for bigger bets", () => {
+    expect(chipCount(0, 10)).toBe(0);
+    expect(chipCount(10, 10)).toBe(1);
+    expect(chipCount(100, 10)).toBeGreaterThan(chipCount(20, 10));
+    expect(chipCount(100000, 10)).toBe(5);
+  });
+
+  it("labels what each player last did this round, skipping blinds", () => {
+    const log = [
+      { seat: 1, action: "small blind", amount: 5 },
+      { seat: 2, action: "big blind", amount: 10 },
+      { seat: 0, action: "call", amount: 10 },
+      { seat: 1, action: "fold" },
+      { seat: 2, action: "raise to (all-in)", amount: 400 },
+    ];
+    expect(lastActions(log, 0)).toEqual({ 0: "Call", 1: "Fold", 2: "All-in" });
+    expect(lastActions(log, 4)).toEqual({ 2: "All-in" });
+  });
+});
+
+describe("sounds", () => {
+  const seats = [null];
+  const h = (over: object) => ({ id: 1, board: [] as string[], toAct: 0, street: "preflop", log: [] as { action: string }[], ...over });
+
+  it("deals a new hand and chimes when it is your turn", () => {
+    expect(soundCues(null, { hand: h({}), seats }, 0)).toEqual(["deal", "turn"]);
+    expect(soundCues(null, { hand: h({ toAct: 1 }), seats }, 0)).toEqual(["deal"]);
+  });
+
+  it("flips board cards, clicks chips and plays a win at the end", () => {
+    const a = h({ toAct: 2, log: [{ action: "small blind" }] });
+    const b = h({ toAct: 2, board: ["As", "Kd", "2c"], log: [{ action: "small blind" }, { action: "call" }] });
+    expect(soundCues({ hand: a, seats }, { hand: b, seats }, 0)).toEqual(["flip", "chips"]);
+    const c = h({ toAct: 2, street: "done", log: [...b.log, { action: "check" }] });
+    expect(soundCues({ hand: b, seats }, { hand: c, seats }, 0)).toEqual(["check", "win"]);
+  });
+
+  it("stays quiet when nothing changed", () => {
+    const a = h({ toAct: 1 });
+    expect(soundCues({ hand: a, seats }, { hand: a, seats }, 0)).toEqual([]);
   });
 });

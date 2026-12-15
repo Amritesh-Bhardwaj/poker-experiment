@@ -1,0 +1,118 @@
+# Runs the UI review bot (review/ui-review.mjs): builds the site, starts the game server locally,
+# plays a few hands in headless Chromium at phone and desktop sizes, and checks every screen.
+# The report shows on the run's summary page, and the screenshots are attached to the run.
+#
+# To save the screenshots and report into a branch under docs/ui-review/<label>/, push a commit
+# to that branch whose message contains [ui-review:<label>], or start it by hand from the
+# Actions tab.
+name: UI review
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "review/**"
+      - ".github/workflows/ui-review.yml"
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Name for this run (folder name under docs/ui-review)"
+        default: "latest"
+      commit_shots:
+        description: "Save the screenshots and report into the branch"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ui-review-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    # Pushes only run when the commit asks for a saved review; pull requests always run.
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[ui-review:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      INPUT_LABEL: ${{ inputs.label }}
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      NEXT_PUBLIC_SERVER_URL: http://localhost:8787
+      WRANGLER_SEND_METRICS: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick a label for this run
+        run: |
+          label="$INPUT_LABEL"
+          if [ -z "$label" ]; then label=$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ui-review:\([A-Za-z0-9_-]*\)\].*/\1/p' | head -1); fi
+          label=$(printf '%s' "$label" | tr -cd 'A-Za-z0-9_-')
+          [ -n "$label" ] || label=pr
+          echo "LABEL=$label" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci
+          (cd server && npm ci)
+          npx playwright install --with-deps chromium
+
+      - name: Build the site
+        run: npx next build
+
+      - name: Start the site and the game server
+        run: |
+          nohup npx next start -p 3000 > next.log 2>&1 &
+          (cd server && nohup npx wrangler dev --port 8787 --var CLIENT_ORIGIN:http://localhost:3000 > ../wrangler.log 2>&1 &)
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:3000 >/dev/null && curl -s http://localhost:8787 >/dev/null; then echo "Both up"; exit 0; fi
+            sleep 2
+          done
+          echo "::error::The site or the game server did not start"; tail -50 next.log wrangler.log; exit 1
+
+      - name: Run the review bot
+        env:
+          BASE_URL: http://localhost:3000
+          REVIEW_OUT: review-output
+        run: node review/ui-review.mjs "$LABEL"
+
+      - name: Add the report to the run summary
+        if: always()
+        run: |
+          if [ -f "review-output/$LABEL/report.md" ]; then cat "review-output/$LABEL/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          tail -30 wrangler.log || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-review-${{ env.LABEL }}
+          path: review-output/
+          retention-days: 14
+
+      - name: Save the screenshots into the branch
+        if: (github.event_name == 'workflow_dispatch' && inputs.commit_shots) || github.event_name == 'push'
+        run: |
+          mkdir -p "docs/ui-review/$LABEL"
+          rm -f "docs/ui-review/$LABEL"/*
+          cp "review-output/$LABEL"/* "docs/ui-review/$LABEL/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "docs/ui-review/$LABEL"
+          git commit -m "UI review screenshots: $LABEL" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
