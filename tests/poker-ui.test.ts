@@ -285,9 +285,10 @@ describe("chipStacks", () => {
     expect(chipStacks(0, 10)).toEqual([]);
     expect(chipStacks(3, 10)).toEqual([["white"]]);
   });
-  it("breaks an amount into big-blind chips, biggest colour first", () => {
-    expect(chipStacks(70, 10)).toEqual([["red"], ["white", "white"]]);
-    expect(chipStacks(1300, 10)).toEqual([["black"], ["green"], ["red"]]);
+  it("breaks an amount into quarter-big-blind chips, biggest colour first", () => {
+    expect(chipStacks(10, 10)).toEqual([["white", "white", "white", "white"]]);
+    expect(chipStacks(70, 10)).toEqual([["green"], ["white", "white", "white"]]);
+    expect(chipStacks(1300, 10)).toEqual([["blue"], ["red", "red", "red", "red"]]);
   });
   it("caps the number and height of stacks", () => {
     const s = chipStacks(99_999, 1);

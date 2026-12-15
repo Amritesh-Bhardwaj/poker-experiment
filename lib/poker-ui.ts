@@ -168,7 +168,8 @@ export type ChipColor = "blue" | "black" | "green" | "red" | "white";
 const CHIP_VALUES: [ChipColor, number][] = [["blue", 500], ["black", 100], ["green", 25], ["red", 5], ["white", 1]];
 export function chipStacks(amount: number, bigBlind: number, maxStacks = 3, perStack = 8): ChipColor[][] {
   if (amount <= 0) return [];
-  let left = Math.max(1, Math.round(amount / Math.max(1, bigBlind)));
+  // One chip unit is a quarter of a big blind, so even small bets show a few chips.
+  let left = Math.max(1, Math.round((amount * 4) / Math.max(1, bigBlind)));
   const stacks: ChipColor[][] = [];
   for (const [color, value] of CHIP_VALUES) {
     const n = Math.floor(left / value);

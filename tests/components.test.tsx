@@ -287,7 +287,7 @@ describe("Avatar", () => {
 
 describe("ChipStack", () => {
   it("draws chip images from the licensed chip art, more for bigger amounts", () => {
-    const small = html(<ChipStack amount={10} bigBlind={10} />);
+    const small = html(<ChipStack amount={2} bigBlind={10} />);
     const big = html(<ChipStack amount={4380} bigBlind={10} />);
     expect(small).toContain('src="/chips/white-side.png"');
     expect(count(small, /chip-img/g)).toBe(1);
