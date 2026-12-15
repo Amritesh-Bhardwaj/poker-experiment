@@ -1,0 +1,1531 @@
+{
+  "label": "v2b",
+  "baseUrl": "http://localhost:3000",
+  "average": 94,
+  "runs": [
+    {
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "phone",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "phone-01-lobby.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit 5/10 · 9 seats · buy-\"",
+              "selector": "span.settings-sum \"No-Limit 5/10 · 9 seats · buy-in 400–1,0\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "phone-02-table-empty.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "phone-03-buy-in.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "phone-04-seated.png",
+          "score": 97,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "phone-05-my-turn-preflop.png",
+          "score": 93,
+          "cls": 0.005,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "phone-06-my-turn-flop.png",
+          "score": 93,
+          "cls": 0.002,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "phone-07-my-turn-turn.png",
+          "score": 93,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "phone-08-my-turn-river.png",
+          "score": 93,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "phone-09-hand-result-1.png",
+          "score": 97,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "phone-10-raise-sizing.png",
+          "score": 93,
+          "cls": 0.042,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "phone-11-hand-result-2.png",
+          "score": 96,
+          "cls": 0.004,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Flush, King high\"",
+              "selector": "strong \"Flush, King high\""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table JS7QWN",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "phone-landscape",
+        "width": 844,
+        "height": 390,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "phone-landscape",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "phone-landscape-01-lobby.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "phone-landscape-02-table-empty.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "phone-landscape-03-buy-in.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "phone-landscape-04-seated.png",
+          "score": 97,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "phone-landscape-05-my-turn-preflop.png",
+          "score": 79,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by div.bet \"5\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "79% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "phone-landscape-06-my-turn-flop.png",
+          "score": 93,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "phone-landscape-07-my-turn-turn.png",
+          "score": 65,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by div.bet \"20\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "79% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "57% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by span.tag \"Folded\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "phone-landscape-08-my-turn-river.png",
+          "score": 75,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 50\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by div.bet \"50\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "79% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by span.tag \"Folded\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "phone-landscape-09-hand-result-1.png",
+          "score": 93,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by span.tag \"Folded\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "phone-landscape-10-raise-sizing.png",
+          "score": 71,
+          "cls": 0.009,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by [data-testid=seat-0]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "41% of the smaller one is covered by img.card.card-md \"Ace of diamonds\"",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "22% of the smaller one is covered by div.bet.bet-me \"10\"",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "74% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "phone-landscape-11-hand-result-2.png",
+          "score": 84,
+          "cls": 0.004,
+          "findings": [
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by [data-testid=seat-0]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "41% of the smaller one is covered by img.card.card-md \"Ace of diamonds\"",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "22% of the smaller one is covered by span.tag \"High Card\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Pair of Jacks\"",
+              "selector": "strong \"Pair of Jacks\""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table EQQBCY",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "tablet",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "tablet-01-lobby.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "tablet",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "tablet-02-table-empty.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "tablet",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "tablet-03-buy-in.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "tablet",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "tablet-04-seated.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "tablet-05-my-turn-preflop.png",
+          "score": 81,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "93% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "tablet-06-my-turn-flop.png",
+          "score": 95,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "tablet-07-my-turn-turn.png",
+          "score": 95,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "tablet-08-my-turn-river.png",
+          "score": 95,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "tablet-09-hand-result-1.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "tablet-10-raise-sizing.png",
+          "score": 81,
+          "cls": 0.03,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "93% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "tablet-11-hand-result-2.png",
+          "score": 99,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table QXQLW4",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "tablet-landscape",
+        "width": 1024,
+        "height": 768,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "tablet-landscape",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "tablet-landscape-01-lobby.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "tablet-landscape-02-table-empty.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "tablet-landscape-03-buy-in.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "tablet-landscape-04-seated.png",
+          "score": 98,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "tablet-landscape-05-my-turn-preflop.png",
+          "score": 90,
+          "cls": 0.134,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.134 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "tablet-landscape-06-my-turn-flop.png",
+          "score": 94,
+          "cls": 0.022,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "tablet-landscape-07-my-turn-turn.png",
+          "score": 94,
+          "cls": 0.021,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "tablet-landscape-08-my-turn-river.png",
+          "score": 94,
+          "cls": 0.021,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "tablet-landscape-09-hand-result-1.png",
+          "score": 98,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "tablet-landscape-10-raise-sizing.png",
+          "score": 94,
+          "cls": 0.053,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "tablet-landscape-11-hand-result-2.png",
+          "score": 98,
+          "cls": 0.065,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table X67KFV",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false,
+        "hasTouch": false,
+        "deviceScaleFactor": 1
+      },
+      "shots": [
+        {
+          "viewport": "desktop",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "desktop-01-lobby.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "desktop",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "desktop-02-table-empty.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "desktop-03-buy-in.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "desktop-04-seated.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "desktop-05-my-turn-preflop.png",
+          "score": 95,
+          "cls": 0.097,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "desktop-06-my-turn-flop.png",
+          "score": 95,
+          "cls": 0.007,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "desktop-07-my-turn-turn.png",
+          "score": 95,
+          "cls": 0.007,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "desktop-08-my-turn-river.png",
+          "score": 95,
+          "cls": 0.009,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 50\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "desktop-09-hand-result-1.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "desktop-10-raise-sizing.png",
+          "score": 95,
+          "cls": 0.012,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.39:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "desktop-11-hand-result-2.png",
+          "score": 99,
+          "cls": 0.021,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table BHAFWV",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    }
+  ]
+}
