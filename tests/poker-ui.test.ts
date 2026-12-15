@@ -4,6 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   avatarHue,
+  chipStacks,
+  portraitSrc,
+  PORTRAIT_COUNT,
   chipCount,
   initials,
   lastActions,
@@ -258,5 +261,43 @@ describe("sounds", () => {
   it("stays quiet when nothing changed", () => {
     const a = h({ toAct: 1 });
     expect(soundCues({ hand: a, seats }, { hand: a, seats }, 0)).toEqual([]);
+  });
+});
+
+describe("portraitSrc", () => {
+  it("picks one of the portraits in public/avatars, the same one for the same name", () => {
+    expect(portraitSrc("Ana")).toBe(portraitSrc("Ana"));
+    expect(portraitSrc("Ana")).toMatch(/^\/avatars\/p(0[1-9]|1\d|20)\.svg$/);
+    expect(portraitSrc("")).toMatch(/^\/avatars\/p\d\d\.svg$/);
+  });
+  it("spreads names across the portraits", () => {
+    const seen = new Set(Array.from({ length: 200 }, (_, i) => portraitSrc(`Player ${i}`)));
+    expect(seen.size).toBeGreaterThan(PORTRAIT_COUNT / 2);
+  });
+  it("has a file for every portrait it can pick", async () => {
+    const { existsSync } = await import("node:fs");
+    for (let i = 1; i <= PORTRAIT_COUNT; i++) expect(existsSync(`public/avatars/p${String(i).padStart(2, "0")}.svg`)).toBe(true);
+  });
+});
+
+describe("chipStacks", () => {
+  it("is empty for nothing and one white chip for a small bet", () => {
+    expect(chipStacks(0, 10)).toEqual([]);
+    expect(chipStacks(3, 10)).toEqual([["white"]]);
+  });
+  it("breaks an amount into quarter-big-blind chips, biggest colour first", () => {
+    expect(chipStacks(10, 10)).toEqual([["white", "white", "white", "white"]]);
+    expect(chipStacks(70, 10)).toEqual([["green"], ["white", "white", "white"]]);
+    expect(chipStacks(1300, 10)).toEqual([["blue"], ["red", "red", "red", "red"]]);
+  });
+  it("caps the number and height of stacks", () => {
+    const s = chipStacks(99_999, 1);
+    expect(s.length).toBeLessThanOrEqual(3);
+    for (const col of s) expect(col.length).toBeLessThanOrEqual(8);
+    expect(chipStacks(99_999, 1, 2).length).toBe(2);
+  });
+  it("has art for every chip colour", async () => {
+    const { existsSync } = await import("node:fs");
+    for (const c of ["white", "red", "green", "black", "blue"]) expect(existsSync(`public/chips/${c}-side.png`)).toBe(true);
   });
 });

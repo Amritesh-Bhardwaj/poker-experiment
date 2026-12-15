@@ -152,6 +152,35 @@ export function avatarHue(name: string): number {
   return h % 360;
 }
 
+// Each player gets one of the 20 portraits in public/avatars (see CREDITS.md there), picked from
+// their name so they keep the same face from hand to hand.
+export const PORTRAIT_COUNT = 20;
+export function portraitSrc(name: string): string {
+  let h = 0;
+  for (const ch of name || "") h = (h * 131 + ch.codePointAt(0)!) >>> 0;
+  return `/avatars/p${String((h % PORTRAIT_COUNT) + 1).padStart(2, "0")}.svg`;
+}
+
+// Chips for an amount, counted in big blinds: blue 500, black 100, green 25, red 5, white 1.
+// Returns up to `maxStacks` stacks (biggest chips first) of at most `perStack` chips each, so a
+// bet looks like a real pile without ever drawing hundreds of chips.
+export type ChipColor = "blue" | "black" | "green" | "red" | "white";
+const CHIP_VALUES: [ChipColor, number][] = [["blue", 500], ["black", 100], ["green", 25], ["red", 5], ["white", 1]];
+export function chipStacks(amount: number, bigBlind: number, maxStacks = 3, perStack = 8): ChipColor[][] {
+  if (amount <= 0) return [];
+  // One chip unit is a quarter of a big blind, so even small bets show a few chips.
+  let left = Math.max(1, Math.round((amount * 4) / Math.max(1, bigBlind)));
+  const stacks: ChipColor[][] = [];
+  for (const [color, value] of CHIP_VALUES) {
+    const n = Math.floor(left / value);
+    if (!n) continue;
+    left -= n * value;
+    stacks.push(Array.from({ length: Math.min(n, perStack) }, () => color));
+  }
+  if (!stacks.length) stacks.push(["white"]);
+  return stacks.slice(0, maxStacks);
+}
+
 // The pot as the server counts it includes the bets still sitting in front of players this round.
 // The chips in the middle of the table are only what has already been gathered in.
 export function potBreakdown(hand: Pick<HandView, "pot"> | null, seats: { streetBet: number }[]): { total: number; gathered: number } {

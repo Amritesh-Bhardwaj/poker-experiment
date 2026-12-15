@@ -6,6 +6,7 @@ import { createTable, lastName, saveIdentity } from "@/lib/socket";
 import { STRUCTURE_LABELS, lobbyDefaults, stakesLabel } from "@/lib/poker-ui";
 import Card from "@/components/Card";
 import { Avatar } from "@/components/Seat";
+import ChipStack from "@/components/Chips";
 import type { Structure } from "@/lib/types";
 
 const STRUCTURE_HELP: Record<Structure, string> = {
@@ -83,7 +84,7 @@ export default function Lobby() {
           <section className="panel play-card" aria-labelledby="start-title">
             <h2 id="start-title">Start a table</h2>
             <div className="who">
-              <Avatar name={name || "You"} isBot={false} timeLeft={null} />
+              <Avatar name={name || "You"} isBot={false} size="lg" />
               <label>
                 Your name
                 <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
@@ -171,9 +172,7 @@ export default function Lobby() {
             <div className="felt-line" />
           </div>
           <div className="hero-pot">
-            <span className="chip c1" />
-            <span className="chip c2" />
-            <span className="chip c3" />
+            <ChipStack amount={1265} bigBlind={1} />
           </div>
           <div className="hero-cards">
             {["As", "Kd", "Qh", "Jc", "Ts"].map((c) => (
@@ -181,9 +180,9 @@ export default function Lobby() {
             ))}
           </div>
           <div className="hero-chips">
-            <Avatar name="Ana" isBot={false} timeLeft={null} />
-            <Avatar name="Odds Oracle" isBot timeLeft={0.6} />
-            <Avatar name="Sam Ortiz" isBot={false} timeLeft={null} />
+            <Avatar name="Ana" isBot={false} size="lg" />
+            <Avatar name="Odds Oracle" isBot size="lg" />
+            <Avatar name="Sam Ortiz" isBot={false} size="lg" />
           </div>
         </div>
       </section>
@@ -203,6 +202,17 @@ export default function Lobby() {
         </li>
       </ul>
       <p className="muted small fineprint">All chips are play money. Nothing here can be bought, sold or cashed out.</p>
+      <p className="muted small fineprint credits">
+        Player portraits:{" "}
+        <a href="https://www.figma.com/community/file/1589627891082866389" target="_blank" rel="noreferrer">
+          ToonHead
+        </a>{" "}
+        by Johan Melin, remixed (
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        ). Chips by Kenney (CC0).
+      </p>
     </main>
   );
 }
