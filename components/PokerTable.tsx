@@ -6,7 +6,6 @@ import { call, lastName, loadIdentity, openTable, saveIdentity } from "@/lib/soc
 import type { TableState } from "@/lib/types";
 import {
   buyInChoice,
-  chipCount,
   lastActions,
   logLine,
   potBreakdown,
@@ -18,6 +17,7 @@ import {
 import { play, setSoundOn, soundOn } from "@/lib/sound";
 import Card from "./Card";
 import Seat, { Avatar } from "./Seat";
+import ChipStack from "./Chips";
 import HostControls from "./HostControls";
 import HandGuide from "./HandGuide";
 import ActionBar from "./ActionBar";
@@ -37,6 +37,7 @@ export default function PokerTable({ code }: { code: string }) {
   const [sound, setSound] = useState(() => soundOn());
   const [panel, setPanel] = useState<"log" | "chat">("log");
   const [panelOpen, setPanelOpen] = useState(false);
+  const [logShut, setLogShut] = useState(false);
   const [streetMark, setStreetMark] = useState({ key: "", start: 0 });
   const prevRef = useRef<TableState | null>(null);
 
@@ -101,7 +102,7 @@ export default function PokerTable({ code }: { code: string }) {
         <div className="home-glow" aria-hidden="true" />
         <section className="panel gate-card">
           <span className="gate-felt" aria-hidden="true">
-            <Avatar name={name || "You"} isBot={false} timeLeft={null} />
+            <Avatar name={name || "You"} isBot={false} size="lg" />
           </span>
           <h1>Join table {code}</h1>
           <p className="muted">Pick a name the other players will see.</p>
@@ -221,6 +222,9 @@ export default function PokerTable({ code }: { code: string }) {
         <button role="tab" aria-selected={panel === "chat"} className={panel === "chat" ? "active" : ""} onClick={() => setPanel("chat")}>
           Chat{room.chat.length ? ` (${room.chat.length})` : ""}
         </button>
+        <button className="side-shut hide-phone" aria-label={logShut ? "Show log and chat" : "Hide log and chat"} aria-expanded={!logShut} onClick={() => setLogShut(!logShut)}>
+          <Icon name={logShut ? "chat" : "close"} />
+        </button>
       </div>
       {panel === "log" ? (
         <div className="log" role="tabpanel">
@@ -260,6 +264,13 @@ export default function PokerTable({ code }: { code: string }) {
 
   return (
     <main className={`game${myTurn ? " my-turn" : ""}`}>
+      <div className="room" aria-hidden="true">
+        <span className="room-lamp l1" />
+        <span className="room-lamp l2" />
+        <span className="room-lamp l3" />
+        <span className="curtain left" />
+        <span className="curtain right" />
+      </div>
       <header className="topbar">
         <Link href="/" className="brand" aria-label="Pocket Table lobby">
           <span className="brand-mark" aria-hidden="true">
@@ -298,18 +309,18 @@ export default function PokerTable({ code }: { code: string }) {
         <section className="felt-wrap" aria-label="Table">
           <div className="felt">
             <div className="felt-line" aria-hidden="true" />
+            <span className="felt-diamond d1" aria-hidden="true" />
+            <span className="felt-diamond d2" aria-hidden="true" />
+            <span className="felt-diamond d3" aria-hidden="true" />
             <div className="felt-logo" aria-hidden="true">
               Pocket Table
-            </div>
-            <div className="felt-emblem" aria-hidden="true">
-              ♠ ♥ ♣ ♦
             </div>
             <div className="center">
               <div className={`pot${hand ? "" : " idle"}`} data-testid="pot" key={hand ? `pot-${pot.total}` : "idle"}>
                 {hand ? (
                   <>
                     {pot.gathered > 0 && <ChipStack amount={pot.gathered} bigBlind={state.bigBlind} />}
-                    <span>
+                    <span className="pot-label">
                       Pot <strong>{pot.total.toLocaleString("en-US")}</strong>
                     </span>
                   </>
@@ -351,13 +362,18 @@ export default function PokerTable({ code }: { code: string }) {
                   <div key={i} className="seat-spot empty" style={spot(pos)}>
                     {!me ? (
                       <button onClick={() => setPickedSeat(i)} className={`sit${pickedSeat === i ? " active" : ""}`} aria-label={`Sit here, seat ${i + 1}`}>
-                        <span className="sit-ring" aria-hidden="true">
-                          +
+                        <span className="sit-seat" aria-hidden="true">
+                          Seat {i + 1}
                         </span>
-                        <span className="sit-label">Sit</span>
+                        <span className="sit-label" aria-hidden="true">
+                          Sit here
+                        </span>
                       </button>
                     ) : (
-                      <span className="open-seat" aria-hidden="true" />
+                      <span className="open-seat" aria-hidden="true">
+                        <span className="sit-seat">Seat {i + 1}</span>
+                        <span className="sit-label">Open</span>
+                      </span>
                     )}
                   </div>
                 );
@@ -391,8 +407,8 @@ export default function PokerTable({ code }: { code: string }) {
                       key={`bet-${hand?.id}-${hand?.board.length}`}
                       style={{ "--sx": pos.left, "--sy": pos.top } as CSSProperties}
                     >
-                      <ChipStack amount={s.streetBet} bigBlind={state.bigBlind} />
-                      <span>{s.streetBet.toLocaleString("en-US")}</span>
+                      <ChipStack amount={s.streetBet} bigBlind={state.bigBlind} max={2} />
+                      <span className="bet-amount">{s.streetBet.toLocaleString("en-US")}</span>
                     </div>
                   )}
                 </div>
@@ -401,7 +417,7 @@ export default function PokerTable({ code }: { code: string }) {
           </div>
         </section>
 
-        <aside className={`side${panelOpen ? " open" : ""}`}>{sidePanel}</aside>
+        <aside className={`side${panelOpen ? " open" : ""}${logShut ? " shut" : ""}`}>{sidePanel}</aside>
       </div>
 
       <section className="dock" aria-label="Controls">
@@ -531,18 +547,6 @@ function dealerStyle(p: { left: number; top: number }): CSSProperties {
 
 function spot(p: { left: number; top: number }): CSSProperties {
   return { left: `${p.left}%`, top: `${p.top}%` };
-}
-
-// A small stack of play chips; bigger bets get a taller stack.
-function ChipStack({ amount, bigBlind }: { amount: number; bigBlind: number }) {
-  const n = chipCount(amount, bigBlind);
-  return (
-    <span className="chips" aria-hidden="true">
-      {Array.from({ length: n }, (_, k) => (
-        <span key={k} className={`chip c${k % 3}`} style={{ bottom: `${k * 3}px` }} />
-      ))}
-    </span>
-  );
 }
 
 // Small line icons for the top bar, drawn here so no icon set is needed.

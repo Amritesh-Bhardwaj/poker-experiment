@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { HandView, Legal } from "@/lib/types";
 import { bettingNote, clampInt, raiseButtonLabel, raisePresets } from "@/lib/poker-ui";
 
@@ -23,42 +23,38 @@ export default function ActionBar({ legal, hand, onAct }: Props) {
   const presets = raisePresets(legal, hand);
   const note = bettingNote(legal, hand);
 
+  const sizing = legal.canRaise && !fixedSize;
+  const allInButton = sizing && max === legal.allInTo && raiseTo !== max;
+
   return (
     <div className="actions" role="group" aria-label="Your action">
-      <div className="action-buttons">
-        {legal.canFold && (
-          <button className="danger act-fold" onClick={() => onAct("fold")}>
-            Fold
-          </button>
-        )}
-        {legal.canCheck ? (
-          <button className="act-call" onClick={() => onAct("check")}>Check</button>
-        ) : (
-          <button className="act-call" onClick={() => onAct("call")}>
-            {legal.allInTo <= hand.currentBet ? `Call all-in ${legal.toCall}` : `Call ${legal.toCall}`}
-          </button>
-        )}
-        {legal.canRaise && fixedSize && (
-          <button className="primary act-raise" onClick={() => onAct("raise", min)}>
-            {raiseButtonLabel(legal, min)}
-          </button>
-        )}
-        {legal.canRaise && !fixedSize && (
-          <button className="primary act-raise" onClick={() => onAct("raise", raiseTo)}>
-            {raiseButtonLabel(legal, raiseTo)}
-          </button>
-        )}
-      </div>
-
-      {legal.canRaise && !fixedSize && (
-        <div className="raise">
-          <div className="presets">
-            {presets.map((p) => (
+      {sizing && presets.length > 0 && (
+        <div className="presets">
+          {presets
+            .filter((p) => p.label !== "All-in")
+            .map((p) => (
               <button key={p.label} className={`chip-btn${p.to === raiseTo ? " active" : ""}`} onClick={() => setRaiseTo(p.to)}>
                 {p.label}
               </button>
             ))}
-          </div>
+        </div>
+      )}
+      <div className="action-buttons">
+        {legal.canFold && (
+          <button className="act act-fold" onClick={() => onAct("fold")}>
+            Fold
+          </button>
+        )}
+        {legal.canCheck ? (
+          <button className="act act-call" onClick={() => onAct("check")}>
+            Check
+          </button>
+        ) : (
+          <button className="act act-call" onClick={() => onAct("call")}>
+            {legal.allInTo <= hand.currentBet ? `Call all-in ${legal.toCall}` : `Call ${legal.toCall}`}
+          </button>
+        )}
+        {sizing && (
           <div className="slider">
             <input
               type="range"
@@ -67,6 +63,7 @@ export default function ActionBar({ legal, hand, onAct }: Props) {
               max={max}
               step={1}
               value={raiseTo}
+              style={{ "--fill": `${max > min ? Math.round(((raiseTo - min) / (max - min)) * 100) : 100}%` } as CSSProperties}
               onChange={(e) => setRaiseTo(Number(e.target.value))}
             />
             <input
@@ -80,8 +77,18 @@ export default function ActionBar({ legal, hand, onAct }: Props) {
               onBlur={() => setRaiseTo(raiseTo)}
             />
           </div>
-        </div>
-      )}
+        )}
+        {legal.canRaise && (
+          <button className="act act-raise" onClick={() => onAct("raise", fixedSize ? min : raiseTo)}>
+            {raiseButtonLabel(legal, fixedSize ? min : raiseTo)}
+          </button>
+        )}
+        {allInButton && (
+          <button className="act act-allin" onClick={() => onAct("raise", max)}>
+            All-in
+          </button>
+        )}
+      </div>
       {note && <p className="muted small note">{note}</p>}
     </div>
   );

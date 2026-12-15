@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ActionBar from "@/components/ActionBar";
 import BuyInForm from "@/components/BuyInForm";
 import Card from "@/components/Card";
-import Seat from "@/components/Seat";
+import Seat, { Avatar } from "@/components/Seat";
+import ChipStack from "@/components/Chips";
 import HostControls from "@/components/HostControls";
 import HandGuide from "@/components/HandGuide";
 import type { HandView, Legal, SeatView, TableState } from "@/lib/types";
@@ -157,12 +158,13 @@ describe("Seat", () => {
     mucked: false, winningCards: new Set<string>(),
   } as const;
 
-  it("shows name, stack, an avatar with initials, blind and two face-down cards", () => {
+  it("shows name, stack, a portrait, blind and two face-down cards", () => {
     const out = html(<Seat seat={{ ...base, name: "Ana Lima" }} {...props} blind="BB" />);
     expect(out).toContain("Ana Lima");
     expect(out).toContain("1,234");
-    expect(out).toContain(">AL<");
+    expect(out).toMatch(/src="\/avatars\/p\d\d\.svg"/);
     expect(out).toContain(">BB<");
+    expect(out).toContain("blind-bb");
     expect(count(out, /back\.webp/g)).toBe(2);
   });
 
@@ -176,8 +178,9 @@ describe("Seat", () => {
     const out = html(<Seat seat={{ ...base, cards: ["Ah", "Ad"] }} {...props} winner handName="Three of a Kind" acting timeLeft={0.5} />);
     expect(out).toContain("Three of a Kind");
     expect(out).toContain("winner");
-    // The clock runs as a ring around the avatar.
+    // The clock runs down as a bar under the name plate.
     expect(out).toContain('role="timer"');
+    expect(out).toContain("seat-clock");
     expect(out).toContain("--left:50%");
   });
 
@@ -186,18 +189,26 @@ describe("Seat", () => {
     expect(html(<Seat seat={base} {...props} acting timeLeft={0.6} />)).not.toContain("hurry");
   });
 
-  it("labels AI players with a robot avatar and no remove button on the felt", () => {
+  it("labels AI players with a robot badge and no remove button on the felt", () => {
     const out = html(<Seat seat={{ ...base, isBot: true, botType: "llm" }} {...props} />);
     expect(out).toContain(">LLM<");
-    expect(out).toContain("<svg");
+    expect(out).toContain("avatar-bot");
+    expect(html(<Seat seat={base} {...props} />)).not.toContain("avatar-bot");
     expect(out).not.toContain("Remove");
   });
 
-  it("shows what the player just did this round", () => {
-    expect(html(<Seat seat={base} {...props} lastAction="Raise" />)).toContain(">Raise<");
+  it("shows what the player just did this round, coloured by the kind of action", () => {
+    const raised = html(<Seat seat={base} {...props} lastAction="Raise" />);
+    expect(raised).toContain(">Raise<");
+    expect(raised).toContain("act-raise");
+    expect(html(<Seat seat={base} {...props} lastAction="Call" />)).toContain("act-call");
     // A status such as folded wins over the last action.
     const folded = html(<Seat seat={{ ...base, folded: true }} {...props} lastAction="Fold" />);
     expect(count(folded, />Fold(ed)?</g)).toBe(1);
+  });
+
+  it("has no clock when the player isn't acting", () => {
+    expect(html(<Seat seat={base} {...props} />)).not.toContain('role="timer"');
   });
 
   it("draws your own cards larger than other players'", () => {
@@ -261,5 +272,29 @@ describe("HostControls", () => {
     expect(out).not.toContain("Start dealing");
     expect(out).toContain("<details");
     expect(out).toContain(">Remove Odds Oracle<");
+  });
+});
+
+describe("Avatar", () => {
+  it("gives a name the same portrait every time, and the robot badge only to AI players", () => {
+    const a = html(<Avatar name="Ana" isBot={false} />);
+    expect(a).toBe(html(<Avatar name="Ana" isBot={false} />));
+    expect(a).toMatch(/src="\/avatars\/p\d\d\.svg"/);
+    expect(a).not.toContain("avatar-bot");
+    expect(html(<Avatar name="Ana" isBot />)).toContain("avatar-bot");
+  });
+});
+
+describe("ChipStack", () => {
+  it("draws chip images from the licensed chip art, more for bigger amounts", () => {
+    const small = html(<ChipStack amount={10} bigBlind={10} />);
+    const big = html(<ChipStack amount={4380} bigBlind={10} />);
+    expect(small).toContain('src="/chips/white-side.png"');
+    expect(count(small, /chip-img/g)).toBe(1);
+    expect(count(big, /chip-img/g)).toBeGreaterThan(count(small, /chip-img/g));
+    expect(count(big, /chip-col/g)).toBeLessThanOrEqual(3);
+  });
+  it("draws nothing for an empty amount", () => {
+    expect(html(<ChipStack amount={0} bigBlind={10} />)).not.toContain("chip-img");
   });
 });
