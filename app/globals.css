@@ -588,7 +588,7 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .act { flex: 1; min-width: 0; min-height: 48px; padding: 8px 4px; font-size: 15px; }
   .slider { order: 10; flex-basis: 100%; }
   .amount { width: 88px; }
-  .bet.bet-me { --bet-share: 0.28; }
+  .center { top: 42%; }
   .hand-now .muted { display: none; }
 }
 
@@ -622,7 +622,8 @@ a.button.primary { background: linear-gradient(#ffd56e, var(--accent)); color: #
   .curtain { width: 22px; }
   .felt { --w: min(94cqw, 170cqh); aspect-ratio: 2 / 1; --bet-share: 0.48; --dealer-share: 0.64; --dealer-nudge: 10; }
   .avatar-bot svg { width: 8px; height: 8px; }
-  .bet.bet-me { --bet-share: 0.26; }
+  /* Your bet sits beside your cards: there is no room between them and the board. */
+  .bet.bet-me { left: 63%; top: 80%; }
   .game { --plate-av: 24px; --card-md: clamp(24px, 5.6cqw, 40px); --card-sm: clamp(16px, 3.4cqw, 26px); --card-hero: clamp(30px, 7cqw, 46px); --chip: 14px; }
   .plate { min-width: 0; padding: 2px 8px 2px 2px; gap: 5px; border-radius: 8px; }
   .name { max-width: 56px; font-size: 10.5px; }
