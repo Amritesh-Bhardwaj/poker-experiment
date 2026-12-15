@@ -1,0 +1,3004 @@
+{
+  "label": "v2a",
+  "baseUrl": "http://localhost:3000",
+  "average": 71,
+  "runs": [
+    {
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "phone",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "phone-01-lobby.png",
+          "score": 91,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x17px, smaller than 44x44px",
+              "selector": "a \"ToonHead\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "258x36px, smaller than 44x44px",
+              "selector": "a \"CC BY 4.0\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit 5/10 · 9 seats · buy-\"",
+              "selector": "span.settings-sum \"No-Limit 5/10 · 9 seats · buy-in 400–1,0\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "phone-02-table-empty.png",
+          "score": 63,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 1\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 2\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 3\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 4\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 5\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 6\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 7\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 8\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 9\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "phone-03-buy-in.png",
+          "score": 63,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit.active \"Sit here, seat 1\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 2\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 3\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 4\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 5\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 6\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 7\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 8\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "58x40px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 9\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "phone-04-seated.png",
+          "score": 87,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.13:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "phone-05-my-turn-preflop.png",
+          "score": 45,
+          "cls": 0.084,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 20\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "41% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "phone-06-my-turn-flop.png",
+          "score": 36,
+          "cls": 0.075,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 40\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "41% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "41% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Two Pair, Nines and Fives\"",
+              "selector": "strong \"Two Pair, Nines and Fives\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "phone-07-my-turn-turn.png",
+          "score": 48,
+          "cls": 0.072,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Bet 10\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Two Pair, Nines and Fives\"",
+              "selector": "strong \"Two Pair, Nines and Fives\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "phone-08-my-turn-river.png",
+          "score": 48,
+          "cls": 0.072,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Bet 10\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "85x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Two Pair, Nines and Fives\"",
+              "selector": "strong \"Two Pair, Nines and Fives\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "phone-09-hand-result-1.png",
+          "score": 96,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Two Pair, Nines and Fives\"",
+              "selector": "strong \"Two Pair, Nines and Fives\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "phone-10-raise-sizing.png",
+          "score": 49,
+          "cls": 0.027,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Call\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 30\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "115x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "115x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "115x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "40% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "phone-11-hand-result-2.png",
+          "score": 92,
+          "cls": 0.211,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"No-Limit Hold'em 5/10\"",
+              "selector": "span.game-name \"No-Limit Hold'em 5/10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Two Pair, Queens and Twos\"",
+              "selector": "strong \"Two Pair, Queens and Twos\""
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.211 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table EB38RL",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "phone-landscape",
+        "width": 844,
+        "height": 390,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "phone-landscape",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "phone-landscape-01-lobby.png",
+          "score": 92,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x17px, smaller than 44x44px",
+              "selector": "a \"ToonHead\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "60x17px, smaller than 44x44px",
+              "selector": "a \"CC BY 4.0\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "phone-landscape-02-table-empty.png",
+          "score": 64,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 1\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 2\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 3\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 4\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 5\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 6\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 7\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 8\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 9\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "phone-landscape-03-buy-in.png",
+          "score": 64,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit.active \"Sit here, seat 1\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 2\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 3\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 4\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 5\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 6\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 7\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 8\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "64x36px, smaller than 44x44px",
+              "selector": "button.sit \"Sit here, seat 9\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "phone-landscape-04-seated.png",
+          "score": 87,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.10:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "phone-landscape-05-my-turn-preflop.png",
+          "score": 51,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 20\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "17% of the smaller one is covered by div.bet \"5\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "79% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "phone-landscape-06-my-turn-flop.png",
+          "score": 65,
+          "cls": 0.002,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 40\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "phone-landscape-07-my-turn-turn.png",
+          "score": 65,
+          "cls": 0.002,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 30\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 60\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "phone-landscape-08-my-turn-river.png",
+          "score": 65,
+          "cls": 0.002,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Bet 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "phone-landscape-09-hand-result-1.png",
+          "score": 96,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Pair of Queens\"",
+              "selector": "strong \"Pair of Queens\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "phone-landscape-10-raise-sizing.png",
+          "score": 43,
+          "cls": 0.002,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Call\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 30\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by [data-testid=seat-0]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "41% of the smaller one is covered by img.card.card-md \"Ace of diamonds\"",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "22% of the smaller one is covered by div.bet.bet-me \"10\"",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "74% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "phone-landscape",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "phone-landscape-11-hand-result-2.png",
+          "score": 84,
+          "cls": 0.003,
+          "findings": [
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "37% of the smaller one is covered by [data-testid=seat-0]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "26% of the smaller one is covered by img.card.card-md \"Ace of diamonds\"",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "21% of the smaller one is covered by span.tag.win \"Two Pair\"",
+              "selector": "[data-testid=seat-1]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot phone-landscape\"",
+              "selector": "span.name \"Bot phone-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Pair of Queens\"",
+              "selector": "strong \"Pair of Queens\""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table PPSGC7",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "tablet",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "tablet-01-lobby.png",
+          "score": 92,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x17px, smaller than 44x44px",
+              "selector": "a \"ToonHead\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "60x17px, smaller than 44x44px",
+              "selector": "a \"CC BY 4.0\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "tablet-02-table-empty.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "tablet",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "tablet-03-buy-in.png",
+          "score": 100,
+          "cls": 0,
+          "findings": []
+        },
+        {
+          "viewport": "tablet",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "tablet-04-seated.png",
+          "score": 89,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.13:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "tablet-05-my-turn-preflop.png",
+          "score": 31,
+          "cls": 0.001,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 20\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "97% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "tablet-06-my-turn-flop.png",
+          "score": 17,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Call\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 40\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "97% of the smaller one is covered by div.bet \"20\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "tablet-07-my-turn-turn.png",
+          "score": 7,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 70\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 140\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "83% of the smaller one is covered by div.bet \"70\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "tablet-08-my-turn-river.png",
+          "score": 0,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 170\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 340\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"½ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "179x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "81% of the smaller one is covered by div.bet \"170\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "tablet-09-hand-result-1.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "tablet-10-raise-sizing.png",
+          "score": 31,
+          "cls": 0.024,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Call\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 30\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "241x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"Min\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "241x40px, smaller than 44x44px",
+              "selector": "button.chip-btn \"¾ pot\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "241x40px, smaller than 44x44px",
+              "selector": "button.chip-btn.active \"Pot\""
+            },
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "34% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "97% of the smaller one is covered by div.bet \"10\"",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "overlap",
+              "severity": "high",
+              "message": "100% of the smaller one is covered by img.chip-img in chip-col (<img class=\"chip-img\" alt=\"\" width=\"64\" height=\"38\" draggabl)",
+              "selector": "[data-testid=seat-2]"
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "tablet-11-hand-result-2.png",
+          "score": 95,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "overlap",
+              "severity": "medium",
+              "message": "34% of the smaller one is covered by [data-testid=seat-1]",
+              "selector": "span.dealer \"D\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table FV4XCH",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "tablet-landscape",
+        "width": 1024,
+        "height": 768,
+        "isMobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "shots": [
+        {
+          "viewport": "tablet-landscape",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "tablet-landscape-01-lobby.png",
+          "score": 92,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "62x17px, smaller than 44x44px",
+              "selector": "a \"ToonHead\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "60x17px, smaller than 44x44px",
+              "selector": "a \"CC BY 4.0\""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "tablet-landscape-02-table-empty.png",
+          "score": 95,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "tablet-landscape-03-buy-in.png",
+          "score": 95,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "tablet-landscape-04-seated.png",
+          "score": 82,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.13:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "tablet-landscape-05-my-turn-preflop.png",
+          "score": 56,
+          "cls": 0.122,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 20\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.122 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "tablet-landscape-06-my-turn-flop.png",
+          "score": 60,
+          "cls": 0.022,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 20\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 40\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "tablet-landscape-07-my-turn-turn.png",
+          "score": 60,
+          "cls": 0.021,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 60\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 120\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "tablet-landscape-08-my-turn-river.png",
+          "score": 60,
+          "cls": 0.021,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 110\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 220\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "tablet-landscape-09-hand-result-1.png",
+          "score": 92,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "tablet-landscape-10-raise-sizing.png",
+          "score": 60,
+          "cls": 0.054,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Call\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 30\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "tablet-landscape",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "tablet-landscape-11-hand-result-2.png",
+          "score": 92,
+          "cls": 0.064,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "medium",
+              "message": "36x44px, smaller than 44x44px",
+              "selector": "button.side-shut.hide-phone \"Hide log and chat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Bot tablet-landscape\"",
+              "selector": "span.name \"Bot tablet-landscape\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Odds Oracle\"",
+              "selector": "span.name \"Odds Oracle\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table V5BYCE",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 0 preflop (0-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false,
+        "hasTouch": false,
+        "deviceScaleFactor": 1
+      },
+      "shots": [
+        {
+          "viewport": "desktop",
+          "name": "lobby",
+          "note": "The lobby on first visit",
+          "file": "desktop-01-lobby.png",
+          "score": 98,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "62x17px, smaller than 24x24px",
+              "selector": "a \"ToonHead\""
+            },
+            {
+              "check": "tap-target",
+              "severity": "low",
+              "message": "60x17px, smaller than 24x24px",
+              "selector": "a \"CC BY 4.0\""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "table-empty",
+          "note": "A new table before anyone sits",
+          "file": "desktop-02-table-empty.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "buy-in",
+          "note": "Choosing a buy-in for a seat",
+          "file": "desktop-03-buy-in.png",
+          "score": 99,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "seated",
+          "note": "Seated with two AI players, before dealing",
+          "file": "desktop-04-seated.png",
+          "score": 88,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 1.13:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.primary \"Start dealing\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand -\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-preflop",
+          "note": "Your turn, preflop",
+          "file": "desktop-05-my-turn-preflop.png",
+          "score": 62,
+          "cls": 0.105,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.75:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-fold \"Fold\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Call 10\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 20\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            },
+            {
+              "check": "layout-shift",
+              "severity": "medium",
+              "message": "Layout shift score 0.105 (good is under 0.1)",
+              "selector": ""
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-flop",
+          "note": "Your turn, flop",
+          "file": "desktop-06-my-turn-flop.png",
+          "score": 66,
+          "cls": 0.007,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Bet 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-turn",
+          "note": "Your turn, turn",
+          "file": "desktop-07-my-turn-turn.png",
+          "score": 66,
+          "cls": 0.007,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Bet 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "my-turn-river",
+          "note": "Your turn, river",
+          "file": "desktop-08-my-turn-river.png",
+          "score": 66,
+          "cls": 0.007,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Bet 10\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-1",
+          "note": "End of a hand",
+          "file": "desktop-09-hand-result-1.png",
+          "score": 98,
+          "cls": 0,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 1\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "raise-sizing",
+          "note": "Picking a raise size",
+          "file": "desktop-10-raise-sizing.png",
+          "score": 66,
+          "cls": 0.009,
+          "findings": [
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.21:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-bb \"BB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.89:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "span.blind.blind-sb \"SB\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 4.38:1, needs 4.5:1",
+              "selector": "span.tag.action \"Call\""
+            },
+            {
+              "check": "contrast",
+              "severity": "high",
+              "message": "Contrast 2.56:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-call \"Check\""
+            },
+            {
+              "check": "contrast",
+              "severity": "medium",
+              "message": "Contrast 3.59:1, needs 4.5:1 (background is a gradient, approximate)",
+              "selector": "button.act.act-raise \"Raise to 30\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "name": "hand-result-2",
+          "note": "End of a hand",
+          "file": "desktop-11-hand-result-2.png",
+          "score": 98,
+          "cls": 0.021,
+          "findings": [
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Calculator Cat\"",
+              "selector": "span.name \"Calculator Cat\""
+            },
+            {
+              "check": "truncated",
+              "severity": "low",
+              "message": "Text is cut off: \"Hand 2\"",
+              "selector": "[data-testid=hand-number]"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Created table LZE3RU",
+        "Sat down",
+        "Added two AI players",
+        "Started dealing",
+        "Hand 1 preflop (1-preflop): acted",
+        "Hand 1 flop (1-flop): acted",
+        "Hand 1 turn (1-turn): acted",
+        "Hand 1 river (1-river): acted",
+        "Hand 2: raised with a preset",
+        "Hand 2 flop (2-flop): acted",
+        "Hand 2 turn (2-turn): acted",
+        "Hand 2 river (2-river): acted",
+        "Hand 3 preflop (3-preflop): acted",
+        "Hand 3 flop (3-flop): acted",
+        "Hand 3 turn (3-turn): acted",
+        "Hand 3 river (3-river): acted",
+        "Played to hand 4"
+      ],
+      "consoleErrors": []
+    }
+  ]
+}
