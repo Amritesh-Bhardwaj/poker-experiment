@@ -6,6 +6,8 @@ const crypto = require('crypto');
 const { Table, STRUCTURES } = require('./table');
 const equityBot = require('./bots/equity');
 const llmBot = require('./bots/llm');
+const { spotFor } = require('./bots/spot');
+const { TableStats } = require('./bots/stats');
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from({ length: 6 }, () => CODE_ALPHABET[crypto.randomInt(CODE_ALPHABET.length)]).join('');
@@ -72,6 +74,7 @@ class Room {
     this.chat = [];
     this.lastActivity = Date.now();
     this.lastEquity = {}; // seat -> equity the bot saw, shown after the hand for curiosity
+    this.playerStats = new TableStats(); // what the AI seats have noticed about each player
   }
 
   touch() { this.lastActivity = Date.now(); }
@@ -322,6 +325,8 @@ class Room {
   handDone() {
     const h = this.table.hand;
     h.persisted = true;
+    // Record before anyone who left is unseated, so their actions still count.
+    this.playerStats.record(h, this.table.seats);
     // Players who left mid-hand take their remaining chips back to the rail.
     this.table.seats.forEach((s, i) => {
       if (s && s.leaving) {
@@ -390,27 +395,7 @@ class Room {
   }
 
   spotFor(seat) {
-    const t = this.table;
-    const h = t.hand;
-    const p = h.players.get(seat);
-    const legal = t.legalActions(seat);
-    const live = [...h.players.values()].filter((q) => !q.folded).length;
-    const name = (i) => (t.seats[i] ? t.seats[i].name : 'seat ' + i);
-    return {
-      hole: p.holeCards,
-      board: h.board,
-      opponents: live - 1,
-      pot: t.potTotal(),
-      toCall: legal.toCall,
-      currentBet: h.currentBet,
-      stack: t.seats[seat].stack,
-      legal,
-      bigBlind: t.bigBlind,
-      structure: t.structure,
-      street: h.street,
-      position: seat === t.button ? 'button' : seat === h.sbSeat ? 'small blind' : seat === h.bbSeat ? 'big blind' : 'not in the blinds',
-      history: h.log.filter((e) => e.seat !== undefined).map((e) => `${name(e.seat)} ${e.action}${e.amount ? ' ' + e.amount : ''}`).join(', '),
-    };
+    return spotFor(this.table, seat, this.playerStats);
   }
 
   async botMove(key, seat) {

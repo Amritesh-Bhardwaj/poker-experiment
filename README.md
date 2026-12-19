@@ -27,7 +27,9 @@ Refreshing the page or a dropped phone connection rejoins your seat (your identi
 - `room.js`: rooms, seats, shot clock, rebuys, AI turns, and the snapshot that is saved between hands.
 - `host.js`: one table's connections and the JSON message protocol (join, sit, act, chat, ...). Runs the same in Node tests and on Cloudflare.
 - `worker.mjs`: the Cloudflare Worker and the `PokerTable` Durable Object that wraps `host.js`.
-- `bots/equity.js`: the default AI. Monte Carlo win probability against random hands, compared with pot odds, with some randomized bet sizing and occasional bluffs. Fast and free, and beatable.
+- `bots/equity.js` and `bots/strategy.js`: the default AI. Preflop it plays a hand chart that widens with position and 3-bets strong hands. After the flop it estimates each opponent's likely hands from what they did this hand (and, through `bots/stats.js`, from what they have done and shown in earlier hands), measures its odds against those hands, prices calls against the pot, and sizes bets for value with some semi-bluffs and river bluffs. Short stacks play push-or-fold. A decision takes well under 5 ms of CPU, inside Cloudflare's free plan.
+- `fasteval.js`: a bitmask hand scorer that returns exactly the same scores as `evaluator.js` but much faster, for the AI's simulations.
+- `bots/spot.js`: what an AI seat sees on its turn. The room and the benchmark both use it.
 - `bots/llm.js`: the LLM seat. Sends the spot to an OpenAI-compatible API (default `openai/gpt-oss-20b` on Groq) and asks for a JSON action. Any timeout, rate limit, error or illegal answer falls back to the equity bot, and the table shows how many decisions the LLM really made versus fell back.
 
 ## Rules the game follows
@@ -58,6 +60,31 @@ The cards are ready-made open-source art: the faces are Byron Knoll's public-dom
 npm test                    # front end: helpers and components, checked against the real game server state
 cd server && npm test       # engine rules, evaluator, bots, rooms and the table protocol
 ```
+
+## Measuring the AI (`server/bench`)
+
+`cd server && npm run bench` plays the AI against simple opponents (a calling station, a random player, a maniac and a tight-aggressive rule bot) and against a frozen copy of the earlier AI (`bench/equity-v1.js`), on the real table engine, and prints big blinds won per 100 hands with 95% error bars plus thinking time per decision. Heads-up deals are played twice with the seats swapped and 6-handed deals six times with the AI in every seat, so luck mostly cancels out. Add `--deals 3000` for tighter numbers.
+
+Results at 3,000 deals (December 2026):
+
+| Match | New AI | Earlier AI |
+|---|---:|---:|
+| Heads-up vs tight-aggressive rules | +31.6 ± 20.3 | -3.2 ± 44.0 |
+| 6-handed vs 5 tight-aggressive | +29.4 ± 23.3 | -40.2 ± 35.7 |
+| Fixed-limit heads-up vs tight-aggressive | +57.1 ± 14.8 | +8.8 ± 20.5 |
+| Heads-up vs calling station | +897.0 ± 61.0 | +193.8 ± 13.5 |
+| Heads-up vs random | +469.5 ± 56.4 | +517.0 ± 52.0 |
+| Heads-up vs maniac | +1265.7 ± 111.6 | +1536.4 ± 99.1 |
+
+Head to head the new AI wins +292.8 ± 39.4 bb/100 heads-up and +256.1 ± 49.5 bb/100 against five copies of the earlier one. The earlier AI still does better against the random player and a heads-up maniac, because calling down with any odds is close to ideal against players who don't care about their cards.
+
+## Automation (all free)
+
+- **CI** (`.github/workflows/ci.yml`): every pull request runs the game server tests, a dry-run bundle of the Worker, and the website's tests, lint, build and type check.
+- **AI benchmark** (`.github/workflows/ai-benchmark.yml`): on pull requests that touch the game server, every Monday, and by hand from the Actions tab. It posts the results table on the pull request and fails if the AI gets too slow for Cloudflare's free plan.
+- **Deploy** (`.github/workflows/deploy-game-server.yml`): pushes to `main` deploy the Worker after the tests pass; Vercel deploys the site.
+
+Public repositories get unlimited GitHub Actions minutes on standard runners, and none of this needs a paid service.
 
 ## Why the default AI is not an LLM
 
