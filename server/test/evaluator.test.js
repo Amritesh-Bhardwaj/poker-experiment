@@ -56,3 +56,19 @@ test('agrees with pokersolver on 20,000 random 7-card matchups', () => {
     assert.equal(evaluate(a).name, ha.name === 'Royal Flush' ? 'Straight Flush' : ha.name, a.join(' '));
   }
 });
+
+test('the fast Monte Carlo scorer agrees with pokersolver on 20,000 random matchups', () => {
+  const fast = require('../src/fasteval');
+  for (let i = 0; i < 20000; i++) {
+    const d = shuffle(fullDeck());
+    const board = d.slice(0, 5);
+    const a = [...board, d[5], d[6]];
+    const b = [...board, d[7], d[8]];
+    const ours = Math.sign(fast.score(a) - fast.score(b));
+    const ha = Hand.solve(a);
+    const hb = Hand.solve(b);
+    const winners = Hand.winners([ha, hb]);
+    const theirs = winners.length === 2 ? 0 : winners[0] === ha ? 1 : -1;
+    assert.equal(ours, theirs, `${a.join(' ')} vs ${b.join(' ')}`);
+  }
+});

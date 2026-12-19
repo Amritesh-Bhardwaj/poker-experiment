@@ -1,0 +1,67 @@
+# Bot-vs-bot benchmark for the AI player (server/bench). It plays thousands of hands
+# against simple opponents and against the old AI, reports big blinds won per 100 hands
+# and thinking time, and fails if a decision gets too slow for Cloudflare's free plan.
+#
+# Runs on pull requests that touch the game server, every Monday, and by hand from the
+# Actions tab (where you can ask for more deals). Needs no installs and no secrets.
+name: AI benchmark
+
+on:
+  pull_request:
+    paths:
+      - "server/src/**"
+      - "server/bench/**"
+      - ".github/workflows/ai-benchmark.yml"
+  schedule:
+    - cron: "30 3 * * 1" # Mondays 03:30 UTC (09:00 in India)
+  workflow_dispatch:
+    inputs:
+      deals:
+        description: "Heads-up deals per match (more = tighter error bars, slower)"
+        default: "3000"
+
+concurrency:
+  group: ai-benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Play the matches
+        working-directory: server
+        env:
+          DEALS: ${{ inputs.deals || '1500' }}
+        run: |
+          deals=$(printf '%s' "$DEALS" | tr -cd '0-9')
+          [ -n "$deals" ] || deals=1500
+          node bench/run.js --deals "$deals" --md ../bench.md --json ../bench.json --max-mean-ms 4
+      - name: Add the results to the run summary
+        if: always()
+        run: if [ -f bench.md ]; then cat bench.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-benchmark
+          path: |
+            bench.md
+            bench.json
+      # Post the table on the pull request (only for branches in this repository; pull
+      # requests from forks get a read-only token, and their results stay in the summary).
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file bench.md --edit-last 2>/dev/null \
+            || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file bench.md

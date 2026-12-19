@@ -13,7 +13,8 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "node --test test/*.test.js",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "bench": "node bench/run.js"
   },
   "devDependencies": {
     "pokersolver": "^2.1.4",
