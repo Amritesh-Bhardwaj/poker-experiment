@@ -8,7 +8,7 @@ const { TableStats } = require('../src/bots/stats');
 const strategy = require('../src/bots/strategy');
 const equityBot = require('../src/bots/equity');
 const { match, timingSummary } = require('../bench/harness');
-const { randomBot, callingStation, tag, maniac } = require('../bench/baselines');
+const { randomBot, callingStation, tag, maniac, jammer } = require('../bench/baselines');
 const v1 = require('../bench/equity-v1');
 const { seeded } = require('../bench/rng');
 
@@ -99,4 +99,24 @@ test('thinks for only a few milliseconds even at a full nine-seat table', () => 
 test('beats the old AI player heads-up', () => {
   const r = match(bot, { name: 'v1', ...v1 }, { deals: 300, players: 2, seed: 2026 });
   assert.ok(r.bb100 > 0, `${r.bb100.toFixed(1)} ± ${r.ci95.toFixed(1)} bb/100`);
+});
+
+test('calls a player who shoves every hand often enough, instead of folding to every all-in', () => {
+  let faced = 0;
+  let called = 0;
+  const watcher = {
+    name: 'AI',
+    decide(spot, rng) {
+      const d = equityBot.decide(spot, rng);
+      if (spot.toCall > 0 && spot.toCall >= spot.stack) {
+        faced++;
+        if (d.type === 'call') called++;
+      }
+      return d;
+    },
+  };
+  const r = match(watcher, jammer, { deals: 300, players: 2, seed: 9 });
+  // Against any two cards a 100 big blind shove is worth calling with roughly half of hands.
+  assert.ok(called / faced > 0.4 && called / faced < 0.75, `called ${called} of ${faced}`);
+  assert.ok(r.bb100 > 0, `${r.bb100.toFixed(1)} bb/100`);
 });

@@ -10,7 +10,7 @@
 // "v1" is a frozen copy of the AI player from before the December 2026 rewrite.
 const fs = require('fs');
 const { match, timingSummary } = require('./harness');
-const { callingStation, randomBot, maniac, tag } = require('./baselines');
+const { callingStation, randomBot, maniac, tag, jammer } = require('./baselines');
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -30,6 +30,7 @@ const suite = [
   { label: 'Heads-up vs random', villain: randomBot, players: 2 },
   { label: 'Heads-up vs maniac', villain: maniac, players: 2 },
   { label: 'Heads-up vs tight-aggressive rules', villain: tag, players: 2 },
+  { label: 'Heads-up vs all-in jammer', villain: jammer, players: 2 },
   { label: '6-handed vs 5 calling stations', villain: callingStation, players: 6, dealsScale: 1 / 3 },
   { label: '6-handed vs 5 tight-aggressive', villain: tag, players: 6, dealsScale: 1 / 3 },
   { label: '6-handed vs 5 maniacs', villain: maniac, players: 6, dealsScale: 1 / 3 },

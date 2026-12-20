@@ -63,7 +63,7 @@ cd server && npm test       # engine rules, evaluator, bots, rooms and the table
 
 ## Measuring the AI (`server/bench`)
 
-`cd server && npm run bench` plays the AI against simple opponents (a calling station, a random player, a maniac and a tight-aggressive rule bot) and against a frozen copy of the earlier AI (`bench/equity-v1.js`), on the real table engine, and prints big blinds won per 100 hands with 95% error bars plus thinking time per decision. Heads-up deals are played twice with the seats swapped and 6-handed deals six times with the AI in every seat, so luck mostly cancels out. Add `--deals 3000` for tighter numbers.
+`cd server && npm run bench` plays the AI against simple opponents (a calling station, a random player, a maniac, a player who moves all in every hand, and a tight-aggressive rule bot) and against a frozen copy of the earlier AI (`bench/equity-v1.js`), on the real table engine, and prints big blinds won per 100 hands with 95% error bars plus thinking time per decision. Heads-up deals are played twice with the seats swapped and 6-handed deals six times with the AI in every seat, so luck mostly cancels out. Add `--deals 3000` for tighter numbers.
 
 Results at 3,000 deals (December 2026):
 
@@ -75,6 +75,7 @@ Results at 3,000 deals (December 2026):
 | Heads-up vs calling station | +897.0 ± 61.0 | +193.8 ± 13.5 |
 | Heads-up vs random | +469.5 ± 56.4 | +517.0 ± 52.0 |
 | Heads-up vs maniac | +1265.7 ± 111.6 | +1536.4 ± 99.1 |
+| Heads-up vs all-in jammer (after the all-in fix, 2,000 deals) | +732.9 ± 150.6 | +744.6 ± 147.2 |
 
 Head to head the new AI wins +292.8 ± 39.4 bb/100 heads-up and +256.1 ± 49.5 bb/100 against five copies of the earlier one. The earlier AI still does better against the random player and a heads-up maniac, because calling down with any odds is close to ideal against players who don't care about their cards.
 

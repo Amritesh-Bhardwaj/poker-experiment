@@ -66,4 +66,14 @@ const tag = {
   },
 };
 
-module.exports = { callingStation, randomBot, maniac, tag };
+// Goes all in at every chance: tests whether the AI calls shoves often enough.
+const jammer = {
+  name: 'all-in jammer',
+  about: 'moves all in whenever it can',
+  decide(spot) {
+    if (spot.legal.canRaise) return { type: 'raise', amount: spot.legal.maxRaiseTo };
+    return spot.legal.canCheck ? { type: 'check' } : { type: 'call' };
+  },
+};
+
+module.exports = { callingStation, randomBot, maniac, tag, jammer };
