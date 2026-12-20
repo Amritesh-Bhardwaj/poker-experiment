@@ -332,6 +332,14 @@ function decide(spot, rng = cryptoRandom) {
 
     const raisers = live.filter((m) => m.raisedPre);
     const villainRange = raisers.length ? Math.min(...raisers.map((m) => m.range)) : 0.3;
+
+    // Facing an all-in: there is nothing left to play for after the call, so it is pure
+    // odds. Call when the odds against the shover's likely hands beat the price.
+    if (toCall >= spot.stack) {
+      if (pct > 0.85 && villainRange < 0.5) return out(fold(), pct);
+      const eq = eqVs(raisers.length ? raisers : live);
+      return out(eq >= potOdds + 0.01 ? call() : fold(), eq);
+    }
     if (raises === 1) {
       const valueThr = Math.max(0.035, villainRange * 0.16);
       if (pct <= valueThr) return out(sizeOrJam(raiseTo(currentBet * (inPosition ? 3 : 3.6))), pct);
