@@ -1,0 +1,94 @@
+# Trains the heads-up CFR player on GitHub's free runners (public repositories get
+# unlimited Actions minutes on standard runners). Several jobs train in parallel with
+# different seeds, then a last job merges them into cfr-strategy.json, plays the benchmark
+# with it, and uploads the strategy as the "cfr-strategy" artifact.
+#
+# Start it by pushing a change to server/cfr/train-request.json (minutes per job and the
+# seeds), or from the Actions tab. A job may run up to 6 hours.
+name: Train CFR player
+
+on:
+  push:
+    paths:
+      - "server/cfr/train-request.json"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Training minutes per job (up to 330)"
+        default: "330"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      minutes: ${{ steps.read.outputs.minutes }}
+      seeds: ${{ steps.read.outputs.seeds }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        env:
+          INPUT_MINUTES: ${{ inputs.minutes }}
+        run: |
+          node -e '
+            const r = require("./server/cfr/train-request.json");
+            let m = parseInt(process.env.INPUT_MINUTES || r.minutes, 10);
+            if (!(m > 0)) m = 330;
+            m = Math.min(330, m);
+            const seeds = (r.seeds || [101, 202, 303, 404]).map(Number).filter(Number.isInteger).slice(0, 16);
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `minutes=${m}\nseeds=${JSON.stringify(seeds)}\n`);
+          '
+
+  train:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      matrix:
+        seed: ${{ fromJSON(needs.plan.outputs.seeds) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Train
+        working-directory: server
+        env:
+          MINUTES: ${{ needs.plan.outputs.minutes }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          node --max-old-space-size=6000 cfr/hunl-train.js --minutes "$MINUTES" --seed "$SEED" \
+            --edges-from cfr/edges.json --checkpoint "../ck-$SEED.json" --out "../s-$SEED.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfr-checkpoint-${{ matrix.seed }}
+          path: ck-${{ matrix.seed }}.json
+          retention-days: 30
+
+  merge:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cfr-checkpoint-*
+          merge-multiple: true
+          path: checkpoints
+      - name: Merge and benchmark
+        working-directory: server
+        run: |
+          node --max-old-space-size=6000 cfr/merge.js src/bots/cfr-strategy.json ../checkpoints/ck-*.json
+          node bench/run.js --deals 1500 --md ../bench.md --max-mean-ms 4
+          cat ../bench.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfr-strategy
+          path: server/src/bots/cfr-strategy.json
+          retention-days: 90
