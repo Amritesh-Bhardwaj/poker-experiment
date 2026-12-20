@@ -292,7 +292,7 @@ class Table {
     p.streetBet += paid;
     p.total += paid;
     if (s.stack === 0) p.allIn = true;
-    this.hand.log.push({ seat, action: label + (p.allIn ? ' (all-in)' : ''), amount: paid });
+    this.hand.log.push({ seat, street: 'preflop', action: label + (p.allIn ? ' (all-in)' : ''), amount: paid });
     return paid;
   }
 
@@ -397,7 +397,7 @@ class Table {
     }
     if (type === 'check') {
       if (!legal.canCheck) throw new Error('cannot check, there is a bet');
-      h.log.push({ seat, action: 'check' });
+      h.log.push({ seat, street: h.street, action: 'check' });
       p.actedLevel = h.currentBet;
       h.pending.delete(seat);
       return this._advance(seat);
@@ -405,7 +405,7 @@ class Table {
     if (type === 'call') {
       if (legal.toCall === 0) throw new Error('nothing to call');
       this._putIn(seat, legal.toCall);
-      h.log.push({ seat, action: s.stack === 0 ? 'call (all-in)' : 'call', amount: legal.toCall });
+      h.log.push({ seat, street: h.street, action: s.stack === 0 ? 'call (all-in)' : 'call', amount: legal.toCall });
       p.actedLevel = h.currentBet;
       h.pending.delete(seat);
       return this._advance(seat);
@@ -449,7 +449,7 @@ class Table {
       // may raise again is decided by how far the bet moved since they last acted.
       for (const [i, q] of h.players) if (i !== seat && !q.folded && !q.allIn && q.streetBet < h.currentBet) h.pending.add(i);
       const label = (wasBet ? 'bet' : 'raise to') + (isAllIn ? ' (all-in)' : '') + (h.capped ? ' (capped)' : '');
-      h.log.push({ seat, action: label, amount: to });
+      h.log.push({ seat, street: h.street, action: label, amount: to });
       return this._advance(seat);
     }
     throw new Error('unknown action');
@@ -469,7 +469,7 @@ class Table {
     const h = this.hand;
     h.players.get(seat).folded = true;
     h.pending.delete(seat);
-    h.log.push({ seat, action: label });
+    h.log.push({ seat, street: h.street, action: label });
     if (h.toAct === seat) this._advance(seat);
     else this._afterAction();
   }

@@ -1,9 +1,11 @@
 'use strict';
-// Equity bot: Monte Carlo win probability against random opponent hands, compared with
-// pot odds. It is fast, free and beatable, which is the point: it gives friends a fair
-// sparring partner and a baseline the LLM seat has to beat.
+// The AI player. decide() is the strategy in ./strategy.js (hand charts by position,
+// odds against each opponent's likely hands, priced calls and sized bets). equity() is the
+// plain odds against random hands, still used by the LLM seat's tests and as a quick tool.
+// The benchmark in bench/ measures this file against simple opponents and the old version.
 const { fullDeck, cryptoRandom } = require('../cards');
-const { score } = require('../evaluator');
+const { score } = require('../fasteval');
+const strategy = require('./strategy');
 
 function equity(hole, board, opponents, sims = 600, rng = cryptoRandom) {
   const used = new Set([...hole, ...board]);
@@ -32,39 +34,29 @@ function equity(hole, board, opponents, sims = 600, rng = cryptoRandom) {
   return won / sims;
 }
 
-function roundTo(x, unit) {
-  return Math.max(unit, Math.round(x / unit) * unit);
+// spot: see bots/spot.js. Returns { type, amount?, equity? }.
+function decide(spot, rng = cryptoRandom) {
+  return strategy.decide(normalize(spot), rng);
 }
 
-// spot: { hole, board, opponents, pot, toCall, currentBet, legal, bigBlind, street }
-function decide(spot, rng = cryptoRandom) {
-  const { hole, board, opponents, pot, toCall, legal, bigBlind, currentBet = 0 } = spot;
-  // Fewer samples with more opponents keeps each decision quick on a tiny free-tier CPU.
-  const sims = Math.max(250, Math.round(1500 / (opponents + 1)));
-  const eq = equity(hole, board, Math.max(1, opponents), sims, rng);
-  const fair = 1 / (opponents + 1);
-  const valueRaise = fair + (1 - fair) * 0.45;
-  const valueBet = fair + (1 - fair) * 0.25;
-  const potOdds = toCall > 0 ? toCall / (pot + toCall) : 0;
-
-  const raiseTo = (fraction) => {
-    const target = currentBet + roundTo((pot + toCall) * fraction, bigBlind);
-    return Math.min(legal.maxRaiseTo, Math.max(legal.minRaiseTo, target));
+// Older callers (and tests) pass a smaller spot; fill in what the strategy needs.
+function normalize(spot) {
+  if (spot.actions && spot.dealt) return spot;
+  const opponents = Math.max(1, spot.opponents || 1);
+  const opponentSeats = Array.from({ length: opponents }, (_, i) => ({ seat: i + 1, stack: spot.stack != null ? spot.stack : 100000, streetBet: 0, allIn: false }));
+  return {
+    seat: 0,
+    dealt: Array.from({ length: opponents + 1 }, (_, i) => i),
+    maxSeats: opponents + 1,
+    button: 0,
+    sbSeat: 0,
+    bbSeat: 1,
+    actions: [],
+    streetBet: Math.max(0, (spot.currentBet || 0) - (spot.toCall || 0)),
+    stack: 100000,
+    ...spot,
+    opponentSeats: spot.opponentSeats || opponentSeats,
   };
-
-  let action;
-  if (legal.canRaise && eq > valueRaise && rng() < 0.85) {
-    action = { type: 'raise', amount: raiseTo(0.5 + rng() * 0.5) };
-  } else if (toCall === 0) {
-    const bluff = board.length >= 3 && board.length < 5 && rng() < 0.08;
-    if (legal.canRaise && (eq > valueBet || bluff) && rng() < 0.7) action = { type: 'raise', amount: raiseTo(0.33 + rng() * 0.4) };
-    else action = { type: 'check' };
-  } else if (eq >= potOdds + 0.04) {
-    action = { type: 'call' };
-  } else {
-    action = { type: 'fold' };
-  }
-  return { ...action, equity: eq };
 }
 
 module.exports = { decide, equity };

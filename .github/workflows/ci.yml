@@ -1,0 +1,67 @@
+# Checks every pull request (and every push to main) before anything goes live:
+# game server tests, a dry-run bundle of the Cloudflare Worker, and the website's tests,
+# type check, lint and build. Free: public repositories get unlimited GitHub Actions
+# minutes on standard runners.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Game server
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install
+        working-directory: server
+        run: npm ci
+      - name: Tests
+        working-directory: server
+        run: npm test
+      - name: Bundle the Worker (dry run, nothing is deployed)
+        working-directory: server
+        run: npx wrangler deploy --dry-run --config ../wrangler.jsonc --outdir ../worker-dry-run
+
+  web:
+    name: Website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Lint
+        run: npx eslint
+      - name: Build
+        run: npx next build
+      - name: Type check
+        run: npx tsc --noEmit
