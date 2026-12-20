@@ -47,3 +47,6 @@ next-env.d.ts
 
 # UI review bot output
 /review-output/
+
+# CFR training checkpoints (large, local only)
+server/cfr/checkpoint*.json

@@ -87,6 +87,17 @@ Head to head the new AI wins +292.8 ± 39.4 bb/100 heads-up and +256.1 ± 49.5 b
 
 Public repositories get unlimited GitHub Actions minutes on standard runners, and none of this needs a paid service.
 
+## Game-theory (CFR) experiment (`server/cfr`)
+
+The repo also has a counterfactual regret minimisation (CFR) toolkit, the method family behind Libratus, Pluribus and DeepStack:
+
+- `cfr/kuhn.js` and `cfr/leduc.js` solve Kuhn poker and Leduc Hold'em with CFR+. The tests check them against known answers: Kuhn's game value of -1/18, and Leduc's value of about -0.0856 with an exact best response showing under 0.003 chips per hand of exploitability (0.0004 after 1,000 iterations).
+- `cfr/hunl-train.js` trains heads-up no-limit Hold'em on a simplified game (`src/bots/hunl-abstract.js`: half-pot, pot and all-in bets; the 169 starting-hand classes; 16 strength buckets per street after the flop, by expected squared hand strength) with external-sampling Monte Carlo CFR. `cfr/merge.js` combines parallel runs.
+- `src/bots/cfrplayer.js` plays a trained strategy in the real game, translating any real bet size into the trained sizes with pseudo-harmonic mapping.
+- `.github/workflows/cfr-train.yml` trains on GitHub's free runners: change `cfr/train-request.json` (or start it from the Actions tab) and 8 jobs train for up to 5.5 hours each, then the result is benchmarked against the current AI.
+
+**Result so far (December 2026): not good enough to switch on.** A run of 445 million training hands, with heads-up hands played by the CFR strategy and everything else by the regular AI, came out worse than the regular AI alone against the earlier AI (+182.9 ± 44.1 against +317.8 ± 52.9 bb/100) and the random bot (+169.8 ± 59.4 against +473.5 ± 78.8), and level against the tight-aggressive bot (+45.2 against +49.4). An equilibrium strategy doesn't try to exploit weak players, which is where the regular AI earns most, and this abstraction is coarse. So the live game doesn't use it. Finer card buckets, more bet sizes, and exploiting opponents on top of the equilibrium are the next things to try.
+
 ## Why the default AI is not an LLM
 
 The original plan was to run the AI on gpt-oss. The published evidence doesn't support an LLM being the strongest option:

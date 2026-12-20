@@ -1,7 +1,8 @@
 # Trains the heads-up CFR player on GitHub's free runners (public repositories get
 # unlimited Actions minutes on standard runners). Several jobs train in parallel with
-# different seeds, then a last job merges them into cfr-strategy.json, plays the benchmark
-# with it, and uploads the strategy as the "cfr-strategy" artifact.
+# different seeds, then a last job merges them into cfr-strategy.json, benchmarks the CFR
+# player against the current AI (head to head and against the usual opponents), and
+# uploads the strategy as the "cfr-strategy" artifact.
 #
 # Start it by pushing a change to server/cfr/train-request.json (minutes per job and the
 # seeds), or from the Actions tab. A job may run up to 6 hours.
@@ -85,7 +86,7 @@ jobs:
         working-directory: server
         run: |
           node --max-old-space-size=6000 cfr/merge.js src/bots/cfr-strategy.json ../checkpoints/ck-*.json
-          node bench/run.js --deals 1500 --md ../bench.md --max-mean-ms 4
+          node bench/run.js --deals 1500 --heroes cfr,current --md ../bench.md --max-mean-ms 4
           cat ../bench.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

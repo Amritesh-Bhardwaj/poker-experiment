@@ -6,7 +6,6 @@
 const { fullDeck, cryptoRandom } = require('../cards');
 const { score } = require('../fasteval');
 const strategy = require('./strategy');
-const cfrPlayer = require('./cfrplayer');
 
 function equity(hole, board, opponents, sims = 600, rng = cryptoRandom) {
   const used = new Set([...hole, ...board]);
@@ -36,23 +35,12 @@ function equity(hole, board, opponents, sims = 600, rng = cryptoRandom) {
 }
 
 // spot: see bots/spot.js. Returns { type, amount?, equity? }.
-// Heads-up, the trained game-theory (CFR) strategy plays, unless the opponent has shown a
-// clear leak (never folds, raises nearly every hand, plays nearly every hand): then the
-// rule-based strategy, which adapts to such players, takes over to punish it.
+// spot: see bots/spot.js. Returns { type, amount?, equity? }.
+// (The heads-up CFR player in ./cfrplayer.js is not used here: in December 2026 testing it
+// did worse than this strategy against the benchmark opponents. bench/run.js --heroes
+// cfr,current measures a newly trained strategy against it.)
 function decide(spot, rng = cryptoRandom) {
-  const full = normalize(spot);
-  if (full.dealt.length === 2 && !obviousLeak(full)) {
-    const d = cfrPlayer.decide(full, rng);
-    if (d) return d;
-  }
-  return strategy.decide(full, rng);
-}
-
-function obviousLeak(spot) {
-  const o = spot.opponentSeats[0];
-  const st = o && o.stats;
-  if (!st || st.hands < 30) return false;
-  return st.foldVsBet < 0.2 || st.pfr > 0.6 || st.vpip > 0.85;
+  return strategy.decide(normalize(spot), rng);
 }
 
 // Older callers (and tests) pass a smaller spot; fill in what the strategy needs.
