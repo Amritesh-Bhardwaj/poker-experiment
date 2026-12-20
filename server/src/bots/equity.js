@@ -35,6 +35,10 @@ function equity(hole, board, opponents, sims = 600, rng = cryptoRandom) {
 }
 
 // spot: see bots/spot.js. Returns { type, amount?, equity? }.
+// spot: see bots/spot.js. Returns { type, amount?, equity? }.
+// (The heads-up CFR player in ./cfrplayer.js is not used here: in December 2026 testing it
+// did worse than this strategy against the benchmark opponents. bench/run.js --heroes
+// cfr,current measures a newly trained strategy against it.)
 function decide(spot, rng = cryptoRandom) {
   return strategy.decide(normalize(spot), rng);
 }

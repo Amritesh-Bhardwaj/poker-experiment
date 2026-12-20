@@ -23,7 +23,17 @@ const heroes = (opt('heroes', 'current,v1')).split(',');
 
 const current = { name: 'current AI', ...require('../src/bots/equity') };
 const v1 = { name: 'v1 AI (before)', ...require('./equity-v1') };
-const HEROES = { current, v1 };
+// "cfr": heads-up hands from the trained CFR strategy (src/bots/cfr-strategy.json), the
+// regular strategy everywhere else. Used to judge a training run before switching it on.
+const cfrPlayer = require('../src/bots/cfrplayer');
+const cfr = {
+  name: 'CFR player',
+  decide(spot, rng) {
+    return (spot.dealt.length === 2 && cfrPlayer.decide(spot, rng)) || current.decide(spot, rng);
+  },
+};
+const HEROES = { current, v1, cfr };
+const LABEL = { current: 'This version', v1: 'Before (v1)', cfr: 'CFR player' };
 
 const suite = [
   { label: 'Heads-up vs calling station', villain: callingStation, players: 2 },
@@ -60,6 +70,9 @@ if (heroes.includes('current') && heroes.includes('v1')) {
   results.headToHead = match(current, v1, { deals, players: 2, seed: seed + 1 });
   results.headToHead6 = match(current, v1, { deals: Math.round(deals / 3), players: 6, seed: seed + 2 });
 }
+if (heroes.includes('cfr') && heroes.includes('current')) {
+  results.cfrVsCurrent = match(cfr, current, { deals, players: 2, seed: seed + 5 });
+}
 
 for (const h of heroes) {
   const timing = { bot: HEROES[h], samples: [] };
@@ -75,7 +88,7 @@ lines.push('### AI player benchmark');
 lines.push('');
 lines.push(`Big blinds won per 100 hands by the AI player (± is a 95% confidence range). ${deals} heads-up deals, each played twice with seats swapped; 6-handed deals are played six times so the AI sits in every seat. Stacks are 100 big blinds.`);
 lines.push('');
-lines.push('| Match | ' + heroes.map((h) => (h === 'current' ? 'This version' : 'Before (v1)')).join(' | ') + ' |');
+lines.push('| Match | ' + heroes.map((h) => LABEL[h]).join(' | ') + ' |');
 lines.push('|---|' + heroes.map(() => '---:').join('|') + '|');
 for (const r of results.rows) lines.push(`| ${r.label} | ${heroes.map((h) => fmt(r[h])).join(' | ')} |`);
 if (results.headToHead) {
@@ -83,11 +96,14 @@ if (results.headToHead) {
   lines.push(`**This version vs before (v1), heads-up:** ${fmt(results.headToHead)} bb/100 over ${results.headToHead.hands} hands.`);
   lines.push(`**This version vs five copies of v1, 6-handed:** ${fmt(results.headToHead6)} bb/100 over ${results.headToHead6.hands} hands.`);
 }
+if (results.cfrVsCurrent) {
+  lines.push(`**CFR player vs this version, heads-up:** ${fmt(results.cfrVsCurrent)} bb/100 over ${results.cfrVsCurrent.hands} hands.`);
+}
 lines.push('');
 lines.push('**Thinking time per decision** (Cloudflare Workers free plan allows about 10 ms of CPU per request):');
 for (const h of heroes) {
   const t = results.timing[h];
-  lines.push(`- ${h === 'current' ? 'This version' : 'Before (v1), measured with the fast scorer'}: mean ${t.mean.toFixed(2)} ms, 95th percentile ${t.p95.toFixed(2)} ms, max ${t.max.toFixed(2)} ms over ${t.decisions} decisions.`);
+  lines.push(`- ${h === 'v1' ? 'Before (v1), measured with the fast scorer' : LABEL[h]}: mean ${t.mean.toFixed(2)} ms, 95th percentile ${t.p95.toFixed(2)} ms, max ${t.max.toFixed(2)} ms over ${t.decisions} decisions.`);
 }
 const illegal = results.rows.reduce((a, r) => a + heroes.reduce((b, h) => b + r[h].illegal, 0), 0);
 lines.push('');
