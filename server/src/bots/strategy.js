@@ -252,7 +252,39 @@ function equityVsRanges(hole, board, models, sims, rng) {
 
 // ---------- decision ----------
 
-function decide(spot, rng = cryptoRandom) {
+// Every tunable number in the strategy, in one place. The values are the result of
+// bench/tune.js (47 rounds of cross-entropy search, December 2026); the comments describe
+// what each one does. The live game uses these.
+const DEFAULTS = {
+  openMul: 1.307, // multiplier on the opening ranges
+  bbRaise: 0.109, // big blind raises this share of hands after limps
+  threeBetMul: 0.171, // value 3-bet range as a share of the raiser's range
+  threeBetMin: 0.035,
+  lightThreeIP: 0.249, // chance of a light 3-bet just outside the value range, in position
+  lightThreeOOP: 0.073,
+  realizeBB: 0.919, // share of its odds a hand realizes when calling a raise preflop
+  realizeIP: 0.919,
+  realizeOOP: 0.774,
+  cheapFrac: 0.131, // largest preflop call, as a share of the stack
+  valueThr: 0.54, // odds needed to bet for value heads-up
+  valueMulti: 0.038, // extra odds needed per extra opponent
+  betSmall: 0.618, // value bet sizes (share of the pot) before the river
+  betBig: 0.978,
+  riverSmall: 0.481,
+  riverBig: 1.173,
+  semiBluff: 0.295, // chance of betting a strong draw
+  cbetFreq: 0.381,
+  cbetSize: 0.328,
+  bluffBase: 0.415, // river bluff chance against a typical opponent
+  raiseThr: 0.79, // odds needed to raise a bet before the river
+  riverRaiseThr: 0.814,
+  raiseSize: 0.851,
+  postRealizeIP: 0.912, // share of odds realized when calling a bet after the flop
+  postRealizeOOP: 0.668,
+  implied: 0.057, // extra odds credited to strong draws with deep stacks
+};
+
+function decide(spot, rng = cryptoRandom, P = DEFAULTS) {
   const { hole, board, legal, bigBlind: bb, pot, toCall, currentBet, street } = spot;
   const read = readOpponents(spot);
   const live = read.models;
@@ -317,10 +349,10 @@ function decide(spot, rng = cryptoRandom) {
     if (raises === 0) {
       if (legal.canCheck) {
         // Big blind after limps or a completed small blind: raise good hands, else check.
-        if (pct <= 0.12 * jitter) return out(raiseTo(bb * (3 + limpers)), pct);
+        if (pct <= P.bbRaise * jitter) return out(raiseTo(bb * (3 + limpers)), pct);
         return out(check(), pct);
       }
-      const thr = Math.max(0.05, openRange(behind, order.length) - 0.04 * limpers);
+      const thr = Math.max(0.05, openRange(behind, order.length) * P.openMul - 0.04 * limpers);
       if (pct <= thr * jitter) {
         const size = order.length === 2 ? 2.5 : spot.seat === spot.sbSeat ? 3 : 2.5;
         return out(raiseTo(bb * (size + limpers)), pct);
@@ -341,16 +373,16 @@ function decide(spot, rng = cryptoRandom) {
       return out(eq >= potOdds + 0.01 ? call() : fold(), eq);
     }
     if (raises === 1) {
-      const valueThr = Math.max(0.035, villainRange * 0.16);
+      const valueThr = Math.max(P.threeBetMin, villainRange * P.threeBetMul);
       if (pct <= valueThr) return out(sizeOrJam(raiseTo(currentBet * (inPosition ? 3 : 3.6))), pct);
       // A few light 3-bets with hands just outside the value range, mostly in position.
-      if (pct > valueThr && pct <= valueThr + 0.07 && rng() < (inPosition ? 0.18 : 0.08)) {
+      if (pct > valueThr && pct <= valueThr + 0.07 && rng() < (inPosition ? P.lightThreeIP : P.lightThreeOOP)) {
         return out(raiseTo(currentBet * (inPosition ? 3 : 3.6)), pct);
       }
       if (pct > 0.55 && villainRange < 0.5) return out(fold(), pct);
       const eq = eqVs(raisers.length ? raisers : live);
-      const realize = spot.seat === spot.bbSeat ? 0.85 : inPosition ? 0.95 : 0.78;
-      const cheapEnough = toCall <= 0.12 * myTotal;
+      const realize = spot.seat === spot.bbSeat ? P.realizeBB : inPosition ? P.realizeIP : P.realizeOOP;
+      const cheapEnough = toCall <= P.cheapFrac * myTotal;
       if (cheapEnough && eq * realize >= potOdds) return out(call(), eq);
       return out(fold(), eq);
     }
@@ -380,18 +412,18 @@ function decide(spot, rng = cryptoRandom) {
   // How readily the opponents fold to a bet: bluff the folders, value-bet the callers.
   const foldy = Math.min(...live.map((m) => m.stats.foldVsBet));
   const station = foldy < 0.25;
-  const valueThr = 0.6 + 0.07 * (n - 1) - (station ? 0.07 : 0);
+  const valueThr = P.valueThr + P.valueMulti * (n - 1) - (station ? 0.07 : 0);
   const sizeUp = station ? 0.15 : 0;
-  const bluffRate = station ? 0 : foldy > 0.55 ? 0.45 : 0.25;
+  const bluffRate = station ? 0 : foldy > 0.55 ? P.bluffBase + 0.2 : P.bluffBase;
 
   if (toCall === 0) {
     if (eq >= valueThr) {
       if (eq >= 0.9 && street === 'flop' && n === 1 && rng() < 0.15) return out(check(), eq); // slow-play the nuts now and then
-      const frac = (river ? (eq >= 0.82 ? 0.85 : 0.55) : eq >= 0.8 ? 0.75 : 0.6) + sizeUp;
+      const frac = (river ? (eq >= 0.82 ? P.riverBig : P.riverSmall) : eq >= 0.8 ? P.betBig : P.betSmall) + sizeUp;
       return out(sizeOrJam(potRaise(frac)), eq);
     }
-    if (!river && strongDraw && n <= 2 && rng() < (comboDraw ? 0.8 : 0.5)) return out(sizeOrJam(potRaise(0.6)), eq);
-    if (street === 'flop' && iRaisedPreflop && n === 1 && (eq >= 0.35 || rng() < bluffRate * 1.4) && rng() < 0.7) return out(potRaise(0.33), eq);
+    if (!river && strongDraw && n <= 2 && rng() < (comboDraw ? Math.min(1, P.semiBluff + 0.3) : P.semiBluff)) return out(sizeOrJam(potRaise(P.betSmall)), eq);
+    if (street === 'flop' && iRaisedPreflop && n === 1 && (eq >= 0.35 || rng() < bluffRate * 1.4) && rng() < P.cbetFreq) return out(potRaise(P.cbetSize), eq);
     if (river && n === 1 && eq < 0.15) {
       const iBetTurn = spot.actions.some((a) => a.street === 'turn' && a.seat === spot.seat && (kindOf(a.action) === 'bet' || kindOf(a.action) === 'raise'));
       if ((iBetTurn || inPosition) && rng() < bluffRate) return out(potRaise(0.7), eq);
@@ -401,15 +433,15 @@ function decide(spot, rng = cryptoRandom) {
 
   // Facing a bet.
   const allInCall = toCall >= spot.stack;
-  const realize = river || allInCall ? 1 : inPosition ? 0.95 : 0.85;
-  const implied = !river && strongDraw && effChips > 5 * toCall ? 0.05 : 0;
-  const raiseThr = (river ? 0.88 : 0.78) + 0.05 * (n - 1) - (station ? 0.08 : 0);
-  if (eq >= raiseThr && legal.canRaise) return out(sizeOrJam(potRaise(0.8)), eq);
+  const realize = river || allInCall ? 1 : inPosition ? P.postRealizeIP : P.postRealizeOOP;
+  const implied = !river && strongDraw && effChips > 5 * toCall ? P.implied : 0;
+  const raiseThr = (river ? P.riverRaiseThr : P.raiseThr) + 0.05 * (n - 1) - (station ? 0.08 : 0);
+  if (eq >= raiseThr && legal.canRaise) return out(sizeOrJam(potRaise(P.raiseSize)), eq);
   if (street === 'flop' && n === 1 && legal.canRaise && (comboDraw || (info.flushDraw && eq > 0.4)) && rng() < 0.3) {
-    return out(sizeOrJam(potRaise(0.8)), eq);
+    return out(sizeOrJam(potRaise(P.raiseSize)), eq);
   }
   if (eq * realize + implied >= potOdds) return out(call(), eq);
   return out(fold(), eq);
 }
 
-module.exports = { decide, equityVsRanges, readOpponents, connect, boardInfo, openRange, PCT };
+module.exports = { decide, DEFAULTS, equityVsRanges, readOpponents, connect, boardInfo, openRange, PCT };
