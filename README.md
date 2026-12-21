@@ -79,10 +79,15 @@ Results at 3,000 deals (December 2026):
 
 Head to head the new AI wins +292.8 ± 39.4 bb/100 heads-up and +256.1 ± 49.5 bb/100 against five copies of the earlier one. The earlier AI still does better against the random player and a heads-up maniac, because calling down with any odds is close to ideal against players who don't care about their cards.
 
+## Tuned settings (`server/bench/tune.js`)
+
+Every number the AI uses to decide (how wide it opens, when it bets for value, how big, how often it bluffs, how much of its odds it expects to realize when calling) sits in `DEFAULTS` in `src/bots/strategy.js`. `bench/tune.js` searches them with the cross-entropy method: each round it plays 20 variations on the same deals against the live AI itself, the tight-aggressive bot (heads-up and 6-handed), the earlier AI and the easy opponents, and moves toward the best. The current values come from 47 rounds (December 2026). Checked afterwards on 2,000 fresh deals, the tuned AI beat the previous version by +83.1 ± 33.7 bb/100 heads-up and +36.4 ± 25.6 against five copies 6-handed.
+
 ## Automation (all free)
 
 - **CI** (`.github/workflows/ci.yml`): every pull request runs the game server tests, a dry-run bundle of the Worker, and the website's tests, lint, build and type check.
 - **AI benchmark** (`.github/workflows/ai-benchmark.yml`): on pull requests that touch the game server, every Monday, and by hand from the Actions tab. It posts the results table on the pull request and fails if the AI gets too slow for Cloudflare's free plan.
+- **Tuning** (`.github/workflows/ai-tune.yml`): runs the settings search from the Actions tab and uploads the best settings found.
 - **Deploy** (`.github/workflows/deploy-game-server.yml`): pushes to `main` deploy the Worker after the tests pass; Vercel deploys the site.
 
 Public repositories get unlimited GitHub Actions minutes on standard runners, and none of this needs a paid service.

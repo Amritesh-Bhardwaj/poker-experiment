@@ -1,0 +1,37 @@
+# Searches the AI player's settings (server/bench/tune.js) on GitHub's free runners and
+# uploads the search state, whose "params" are the best settings found. Copy them into
+# DEFAULTS in server/src/bots/strategy.js only after the benchmark confirms they win.
+# Start it from the Actions tab.
+name: Tune AI settings
+
+on:
+  workflow_dispatch:
+    inputs:
+      generations:
+        description: "Search rounds"
+        default: "60"
+
+permissions:
+  contents: read
+
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Search
+        working-directory: server
+        env:
+          GENS: ${{ inputs.generations }}
+        run: |
+          gens=$(printf '%s' "$GENS" | tr -cd '0-9')
+          [ -n "$gens" ] || gens=60
+          node bench/tune.js --gens "$gens" --pop 20 --scale 1.5 --state ../tune-state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tune-state
+          path: tune-state.json
